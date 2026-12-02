@@ -1,4 +1,5 @@
 'use client';
+import { inrUsd, inrUsdM } from '@/lib/inr';
 import { Suspense, useCallback, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import {
@@ -6,7 +7,7 @@ import {
   AreaChart, Area, ResponsiveContainer,
 } from 'recharts';
 import {
-  DollarSign, BarChart2, Briefcase, Zap, CheckCircle2, TrendingUp,
+  IndianRupee, BarChart2, Briefcase, Zap, CheckCircle2, TrendingUp,
   Filter, Download, ChevronDown, ChevronUp, Leaf, Users, Shield,
   MapPin, Layers, Wallet, Gauge, Plus, Bell, AlertTriangle,
   FileSpreadsheet, FileText, FileDown, Snowflake,
@@ -304,7 +305,7 @@ function FinKpiCard({ label, value, sublabel, deltaText, deltaGood, Icon, iconCo
 }
 
 // Clickable donut legend row (used for Cost by Category / Emissions by Scope)
-function DonutLegendRow({ item, unitPrefix = '', unitSuffix = '', isActive, isDimmed, onClick }) {
+function DonutLegendRow({ item, unitPrefix = '', unitSuffix = '', format, isActive, isDimmed, onClick }) {
   return (
     <button
       type="button"
@@ -326,7 +327,7 @@ function DonutLegendRow({ item, unitPrefix = '', unitSuffix = '', isActive, isDi
         <span style={{ color: '#6B7280' }}>{item.name}</span>
       </div>
       <div style={{ display: 'flex', gap: 6 }}>
-        <span style={{ fontWeight: 700, color: '#1A1F36', fontFamily: 'monospace' }}>{unitPrefix}{item.value.toLocaleString()}{unitSuffix}</span>
+        <span style={{ fontWeight: 700, color: '#1A1F36', fontFamily: 'monospace' }}>{format ? format(item.value) : `${unitPrefix}${item.value.toLocaleString()}${unitSuffix}`}</span>
         <span style={{ color: '#9CA3AF', fontSize: 9 }}>({item.pct}%)</span>
       </div>
     </button>
@@ -400,7 +401,7 @@ function BudgetAlertForm({ onClose, showToast, categories }) {
 
   function submit() {
     if (!threshold) return;
-    showToast(`Budget alert set for ${category} at $${threshold}M`, 'success');
+    showToast(`Budget alert set for ${category} at ${inrUsdM(threshold)}`, 'success');
     onClose();
   }
 
@@ -592,28 +593,28 @@ function FinOpsEsgPageInner() {
         {/* 6 KPI cards */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: 12 }}>
           <FinKpiCard
-            label="Total Cost (May)" value={`$${totalCostDisplay.toFixed(2)}M`}
+            label="Total Cost (May)" value={inrUsdM(totalCostDisplay.toFixed(2))}
             deltaText={`↓${Math.abs(FINOPS_KPIS.totalCostDelta.pct)}% ${FINOPS_KPIS.totalCostDelta.label}`}
             deltaGood={true}
-            Icon={DollarSign} iconColor="#0077C8" iconBg="rgba(0,119,200,0.15)"
+            Icon={IndianRupee} iconColor="#0077C8" iconBg="rgba(0,119,200,0.15)"
             onClick={() => openDrawer('kpi', { key: 'total-cost' })}
           />
           <FinKpiCard
-            label="CapEx (YTD)" value={`$${FINOPS_KPIS.capexYtdM.toFixed(2)}M`}
+            label="CapEx (YTD)" value={inrUsdM(FINOPS_KPIS.capexYtdM.toFixed(2))}
             deltaText={`↑${Math.abs(FINOPS_KPIS.capexDelta.pct)}% ${FINOPS_KPIS.capexDelta.label}`}
             deltaGood={false}
             Icon={BarChart2} iconColor="#7C3AED" iconBg="rgba(124,58,237,0.15)"
             onClick={() => openDrawer('kpi', { key: 'capex' })}
           />
           <FinKpiCard
-            label="OpEx (Monthly)" value={`$${FINOPS_KPIS.opexMonthlyM.toFixed(2)}M`}
+            label="OpEx (Monthly)" value={inrUsdM(FINOPS_KPIS.opexMonthlyM.toFixed(2))}
             deltaText={`↓${Math.abs(FINOPS_KPIS.opexDelta.pct)}% ${FINOPS_KPIS.opexDelta.label}`}
             deltaGood={true}
             Icon={Briefcase} iconColor="#0077C8" iconBg="rgba(0,119,200,0.15)"
             onClick={() => openDrawer('kpi', { key: 'opex' })}
           />
           <FinKpiCard
-            label="Cost / kW (Monthly)" value={`$${FINOPS_KPIS.costPerKw.toFixed(2)}`}
+            label="Cost / kW (Monthly)" value={inrUsd(FINOPS_KPIS.costPerKw.toFixed(2))}
             deltaText={`↓${Math.abs(FINOPS_KPIS.costPerKwDelta.pct)}% ${FINOPS_KPIS.costPerKwDelta.label}`}
             deltaGood={true}
             Icon={Zap} iconColor="#F59E0B" iconBg="rgba(245,158,11,0.15)"
@@ -627,7 +628,7 @@ function FinOpsEsgPageInner() {
             onClick={() => openDrawer('kpi', { key: 'budget-variance' })}
           />
           <FinKpiCard
-            label="Forecast (FY2025)" value={`$${FINOPS_KPIS.forecastFY2025M.toFixed(1)}M`}
+            label="Forecast (FY2025)" value={inrUsdM(FINOPS_KPIS.forecastFY2025M.toFixed(1))}
             deltaText={`↑${Math.abs(FINOPS_KPIS.forecastDelta.pct)}% ${FINOPS_KPIS.forecastDelta.label}`}
             deltaGood={false}
             Icon={TrendingUp} iconColor="#0077C8" iconBg="rgba(0,119,200,0.15)"
@@ -647,10 +648,10 @@ function FinOpsEsgPageInner() {
                   <LineChart data={filteredCostTrend} margin={{ top: 4, right: 8, bottom: 0, left: 0 }}>
                     <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
                     <XAxis dataKey="month" tick={{ fontSize: 8, fill: '#6B7280' }} axisLine={false} tickLine={false} />
-                    <YAxis tickFormatter={v => `$${v}M`} tick={{ fontSize: 8, fill: '#6B7280' }} axisLine={false} tickLine={false} width={38} domain={[0, 16]} />
+                    <YAxis tickFormatter={v => inrUsdM(v)} tick={{ fontSize: 8, fill: '#6B7280' }} axisLine={false} tickLine={false} width={38} domain={[0, 16]} />
                     <Tooltip
                       contentStyle={{ background: '#FFFFFF', border: '1px solid #E2E8F0', borderRadius: 8, fontSize: 10, color: '#1A1F36', boxShadow: '0 2px 8px rgba(16,24,40,0.08)' }}
-                      formatter={(v, n) => [`$${v}M`, n]}
+                      formatter={(v, n) => [inrUsdM(v), n]}
                       labelStyle={{ color: '#6B7280' }}
                     />
                     <Legend wrapperStyle={{ fontSize: 9, color: '#6B7280' }} iconSize={8} />
@@ -669,7 +670,7 @@ function FinOpsEsgPageInner() {
             <div style={{ padding: '8px 14px 12px', flex: 1, overflowY: 'auto' }}>
               <DonutChart
                 data={COST_BY_CATEGORY}
-                centerLabel={`$${totalCostDisplay.toFixed(2)}M`}
+                centerLabel={inrUsdM(totalCostDisplay.toFixed(2)).replace(' crore', ' Cr')}
                 centerSublabel={filters.categories.length === 1 ? filters.categories[0] : 'Total'}
                 height={140}
                 innerRadius={46}
@@ -683,7 +684,7 @@ function FinOpsEsgPageInner() {
                   <DonutLegendRow
                     key={item.name}
                     item={item}
-                    unitPrefix="$" unitSuffix="M"
+                    format={inrUsdM}
                     isActive={filters.categories.length === 1 && filters.categories[0] === item.name}
                     isDimmed={filters.categories.length === 1 && filters.categories[0] !== item.name}
                     onClick={() => toggleSingleFilter('categories', item.name)}
@@ -700,8 +701,7 @@ function FinOpsEsgPageInner() {
               <HorizontalBarList
                 items={COST_BY_LOCATION}
                 maxValue={COST_BY_LOCATION[0].value}
-                prefix="$"
-                unit="M"
+                format={inrUsdM}
                 labelWidth={86}
                 activeLabel={filters.locations.length === 1 ? filters.locations[0] : undefined}
                 onItemClick={item => { toggleSingleFilter('locations', item.label); openDrawer('location-cost', item); }}
@@ -760,7 +760,7 @@ function FinOpsEsgPageInner() {
                 >
                   <span style={{ fontSize: 10, color: '#1A1F36', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', paddingRight: 6 }}>{row.driver}</span>
                   <span style={{ fontSize: 9, color: '#6B7280', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', paddingRight: 4 }}>{row.category}</span>
-                  <span style={{ fontSize: 10, fontWeight: 700, color: '#1A1F36', fontFamily: 'ui-monospace,monospace' }}>${row.impactM.toFixed(2)}M</span>
+                  <span style={{ fontSize: 10, fontWeight: 700, color: '#1A1F36', fontFamily: 'ui-monospace,monospace' }}>{inrUsdM(row.impactM)}</span>
                   <span style={{ fontSize: 9, fontWeight: 700, color: row.up ? '#EF4444' : '#00A36C' }}>
                     {row.up ? '↑' : '↓'}{Math.abs(row.trendPct)}%
                   </span>
@@ -1076,23 +1076,23 @@ function FinOpsEsgPageInner() {
     if (kind === 'kpi') {
       const map = {
         'total-cost': {
-          title: 'Total Cost', subtitle: rangeLabel(range), icon: <DollarSign size={16} color="#0077C8" />, accent: '#0077C8',
+          title: 'Total Cost', subtitle: rangeLabel(range), icon: <IndianRupee size={16} color="#0077C8" />, accent: '#0077C8',
           body: (
             <>
               <DrawerStatRow items={[
-                { label: 'Total Cost', value: `$${totalCostDisplay.toFixed(2)}M` },
+                { label: 'Total Cost', value: inrUsdM(totalCostDisplay.toFixed(2)) },
                 { label: 'MoM Change', value: `${FINOPS_KPIS.totalCostDelta.pct}%`, color: FINOPS_KPIS.totalCostDelta.pct <= 0 ? '#00A36C' : '#EF4444' },
               ]} />
               <p style={{ fontSize: 10, fontWeight: 700, color: '#1A1F36', marginBottom: 8 }}>By Category</p>
               <DrawerTable columns={[
                 { key: 'name', label: 'Category' },
-                { key: 'value', label: 'Cost', align: 'right', render: r => `$${r.value}M` },
+                { key: 'value', label: 'Cost', align: 'right', render: r => inrUsdM(r.value) },
                 { key: 'pct', label: 'Share', align: 'right', render: r => `${r.pct}%` },
               ]} rows={COST_BY_CATEGORY} keyField="name" />
               <p style={{ fontSize: 10, fontWeight: 700, color: '#1A1F36', margin: '16px 0 8px' }}>By Location</p>
               <DrawerTable columns={[
                 { key: 'label', label: 'Location' },
-                { key: 'value', label: 'Cost', align: 'right', render: r => `$${r.value}M` },
+                { key: 'value', label: 'Cost', align: 'right', render: r => inrUsdM(r.value) },
               ]} rows={COST_BY_LOCATION} keyField="label" />
             </>
           ),
@@ -1102,7 +1102,7 @@ function FinOpsEsgPageInner() {
           body: (
             <>
               <DrawerStatRow items={[
-                { label: 'CapEx YTD', value: `$${FINOPS_KPIS.capexYtdM.toFixed(2)}M` },
+                { label: 'CapEx YTD', value: inrUsdM(FINOPS_KPIS.capexYtdM.toFixed(2)) },
                 { label: 'vs YTD Apr', value: `+${FINOPS_KPIS.capexDelta.pct}%`, color: '#EF4444' },
               ]} />
               <p style={{ fontSize: 10, fontWeight: 700, color: '#1A1F36', marginBottom: 8 }}>Monthly CapEx Trend</p>
@@ -1115,7 +1115,7 @@ function FinOpsEsgPageInner() {
           body: (
             <>
               <DrawerStatRow items={[
-                { label: 'OpEx', value: `$${FINOPS_KPIS.opexMonthlyM.toFixed(2)}M` },
+                { label: 'OpEx', value: inrUsdM(FINOPS_KPIS.opexMonthlyM.toFixed(2)) },
                 { label: 'vs Apr', value: `${FINOPS_KPIS.opexDelta.pct}%`, color: '#00A36C' },
               ]} />
               <p style={{ fontSize: 10, fontWeight: 700, color: '#1A1F36', marginBottom: 8 }}>Monthly OpEx Trend</p>
@@ -1127,7 +1127,7 @@ function FinOpsEsgPageInner() {
           title: 'Cost / kW (Monthly)', subtitle: FINOPS_KPIS.costPerKwDelta.label, icon: <Zap size={16} color="#F59E0B" />, accent: '#F59E0B',
           body: (
             <DrawerStatRow items={[
-              { label: 'Cost / kW', value: `$${FINOPS_KPIS.costPerKw.toFixed(2)}` },
+              { label: 'Cost / kW', value: inrUsd(FINOPS_KPIS.costPerKw.toFixed(2)) },
               { label: 'vs Apr', value: `${FINOPS_KPIS.costPerKwDelta.pct}%`, color: '#00A36C' },
             ]} />
           ),
@@ -1152,7 +1152,7 @@ function FinOpsEsgPageInner() {
           title: 'Forecast (FY2025)', subtitle: FINOPS_KPIS.forecastDelta.label, icon: <TrendingUp size={16} color="#0077C8" />, accent: '#0077C8',
           body: (
             <DrawerStatRow items={[
-              { label: 'Forecast', value: `$${FINOPS_KPIS.forecastFY2025M.toFixed(1)}M` },
+              { label: 'Forecast', value: inrUsdM(FINOPS_KPIS.forecastFY2025M.toFixed(1)) },
               { label: 'vs FY2024', value: `+${FINOPS_KPIS.forecastDelta.pct}%`, color: '#EF4444' },
             ]} />
           ),
@@ -1172,13 +1172,13 @@ function FinOpsEsgPageInner() {
       return (
         <DetailDrawer open title={item.label} subtitle="Cost Detail" icon={<MapPin size={16} color="#0077C8" />} accentColor="#0077C8" onClose={closeDrawer}>
           <DrawerStatRow items={[
-            { label: 'Monthly Cost', value: `$${item.value}M` },
+            { label: 'Monthly Cost', value: inrUsdM(item.value) },
             { label: 'Share of Total', value: `${((item.value / totalLoc) * 100).toFixed(1)}%` },
           ]} />
           <p style={{ fontSize: 10, fontWeight: 700, color: '#1A1F36', marginBottom: 8 }}>All Locations</p>
           <DrawerTable columns={[
             { key: 'label', label: 'Location' },
-            { key: 'value', label: 'Cost', align: 'right', render: r => `$${r.value}M` },
+            { key: 'value', label: 'Cost', align: 'right', render: r => inrUsdM(r.value) },
           ]} rows={COST_BY_LOCATION} keyField="label" />
         </DetailDrawer>
       );
@@ -1208,7 +1208,7 @@ function FinOpsEsgPageInner() {
       return (
         <DetailDrawer open title={row.driver} subtitle={row.category} icon={<Layers size={16} color={color} />} accentColor={color} onClose={closeDrawer}>
           <DrawerStatRow items={[
-            { label: 'Impact', value: `$${row.impactM.toFixed(2)}M` },
+            { label: 'Impact', value: inrUsdM(row.impactM.toFixed(2)) },
             { label: 'Trend', value: `${row.up ? '↑' : '↓'}${Math.abs(row.trendPct)}%`, color },
           ]} />
           <p style={{ fontSize: 10, fontWeight: 700, color: '#1A1F36', marginBottom: 8 }}>6-Month Trend</p>
@@ -1224,12 +1224,12 @@ function FinOpsEsgPageInner() {
       return (
         <DetailDrawer open title={row.category} subtitle="Budget vs Actual" icon={<Wallet size={16} color={color} />} accentColor={color} onClose={closeDrawer}>
           <DrawerStatRow items={[
-            { label: 'Budget', value: `$${row.budgetM.toFixed(2)}M` },
-            { label: 'Actual', value: `$${row.actualM.toFixed(2)}M` },
+            { label: 'Budget', value: inrUsdM(row.budgetM.toFixed(2)) },
+            { label: 'Actual', value: inrUsdM(row.actualM.toFixed(2)) },
             { label: 'Variance', value: `${row.variancePct > 0 ? '+' : ''}${row.variancePct.toFixed(1)}%`, color },
           ]} />
           <p style={{ fontSize: 11, color: '#6B7280', lineHeight: 1.6 }}>
-            {row.category} spent ${row.actualM.toFixed(2)}M against a ${row.budgetM.toFixed(2)}M budget — {Math.abs(row.variancePct).toFixed(1)}% {isUnder ? 'under' : 'over'} budget for the period.
+            {row.category} spent {inrUsdM(row.actualM)} against a {inrUsdM(row.budgetM)} budget — {Math.abs(row.variancePct).toFixed(1)}% {isUnder ? 'under' : 'over'} budget for the period.
           </p>
         </DetailDrawer>
       );

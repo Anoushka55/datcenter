@@ -2,7 +2,7 @@
 export const KPIS = [
   { label: 'Total Assets',      value: '21,342', unit: '',     sublabel: '',         delta: '↑4.8% vs Apr \'25', up: true,  iconKey: 'layers',      color: '#7C3AED', bg: 'rgba(124,58,237,0.15)',  seed: 71 },
   { label: 'Total Locations',   value: 128,       unit: '',     sublabel: '',         delta: '↑2 vs Apr \'25',    up: true,  iconKey: 'building',    color: '#0077C8', bg: 'rgba(0,119,200,0.15)',   seed: 72 },
-  { label: 'Total Value (USD)', value: '$2.46B',  unit: '',     sublabel: '',         delta: '↑6.2% vs Apr \'25', up: true,  iconKey: 'activity',    color: '#00A36C', bg: 'rgba(0,163,108,0.15)',   seed: 73 },
+  { label: 'Total Value (INR)', value: '₹20,664 crore',  unit: '',     sublabel: '',         delta: '↑6.2% vs Apr \'25', up: true,  iconKey: 'activity',    color: '#00A36C', bg: 'rgba(0,163,108,0.15)',   seed: 73 },
   { label: 'Utilization Rate',  value: '72.6',    unit: '%',    sublabel: '',         delta: '↑3.6% vs Apr \'25', up: true,  iconKey: 'timer',       color: '#F59E0B', bg: 'rgba(245,158,11,0.15)',  seed: 74 },
   { label: 'Availability',      value: '98.9',    unit: '%',    sublabel: '',         delta: '↑0.7% vs Apr \'25', up: true,  iconKey: 'zap',         color: '#00A36C', bg: 'rgba(0,163,108,0.15)',   seed: 75 },
   { label: 'MTTR Incidents',    value: '3.6',     unit: ' hrs', sublabel: '',         delta: '↓0.6 hrs vs Apr \'25', up: false, iconKey: 'shieldAlert', color: '#EF4444', bg: 'rgba(239,68,68,0.15)', seed: 76 },
@@ -65,9 +65,9 @@ export const TOP_LOCATIONS_BY_VALUE = [
   { label: 'Sydney DC',     value: 198.2, color: '#0077C8' },
 ];
 
-// ─── Cost Overview (USD) ───────────────────────────────────────────────────────
+// ─── Cost Overview (INR) ───────────────────────────────────────────────────────
 export const COST_OVERVIEW = {
-  totalCostYtd: '$45.28M',
+  totalCostYtd: '₹380.4 crore',
   deltaPct: '+8.4%',
   deltaLabel: 'vs YTD Apr \'25',
   deltaUp: false,
@@ -82,7 +82,7 @@ export const COST_OVERVIEW = {
 
 // ─── Cost per kW Monthly ──────────────────────────────────────────────────────
 export const COST_PER_KW = {
-  value: '$2.38',
+  value: '₹200',
   delta: '↓4.8% vs Apr \'25',
   deltaUp: true,
   trend: [

@@ -1,0 +1,187 @@
+{
+ "asof": "2026-12-02",
+ "synthetic": true,
+ "findings": [
+  {
+   "id": "M01",
+   "title": "Assets with no location",
+   "count": 180,
+   "planted": 180,
+   "sample": [
+    "A100022",
+    "A100070",
+    "A100103",
+    "A100125",
+    "A100135",
+    "A100151",
+    "A100235",
+    "A100243"
+   ]
+  },
+  {
+   "id": "M02",
+   "title": "Assets in a decommissioned location",
+   "count": 26,
+   "planted": 26,
+   "sample": [
+    "A100018",
+    "A100906",
+    "A100934",
+    "A101168",
+    "A101237",
+    "A101239",
+    "A101484",
+    "A101514"
+   ]
+  },
+  {
+   "id": "M03",
+   "title": "Assets sharing one default serial number",
+   "count": 14,
+   "planted": 14,
+   "sample": [
+    "A100915",
+    "A101222",
+    "A101493",
+    "A101658",
+    "A101899",
+    "A101934",
+    "A102086",
+    "A102101"
+   ]
+  },
+  {
+   "id": "M04",
+   "title": "Assets with no classification",
+   "count": 95,
+   "planted": 95,
+   "sample": [
+    "A100026",
+    "A100039",
+    "A100077",
+    "A100127",
+    "A100135",
+    "A100171",
+    "A100178",
+    "A100188"
+   ]
+  },
+  {
+   "id": "M05",
+   "title": "Assets naming a parent that does not exist",
+   "count": 31,
+   "planted": 31,
+   "sample": [
+    "A100071",
+    "A100188",
+    "A100258",
+    "A100374",
+    "A100383",
+    "A100549",
+    "A100908",
+    "A100932"
+   ]
+  },
+  {
+   "id": "M06",
+   "title": "Assets with an install date in the future",
+   "count": 12,
+   "planted": 12,
+   "sample": [
+    "A100381",
+    "A100456",
+    "A101270",
+    "A101758",
+    "A102019",
+    "A102083",
+    "A102084",
+    "A102195"
+   ]
+  },
+  {
+   "id": "M07",
+   "title": "Assets with no serial number",
+   "count": 58,
+   "planted": 58,
+   "sample": [
+    "A100019",
+    "A100020",
+    "A100023",
+    "A100097",
+    "A100170",
+    "A100424",
+    "A100455",
+    "A100469"
+   ]
+  },
+  {
+   "id": "M08",
+   "title": "Work orders against an asset that does not exist",
+   "count": 120,
+   "planted": 120,
+   "sample": [
+    "WO1007571",
+    "WO1007572",
+    "WO1007573",
+    "WO1007574",
+    "WO1007575",
+    "WO1007576",
+    "WO1007577",
+    "WO1007578"
+   ]
+  },
+  {
+   "id": "M09",
+   "title": "Asset numbers reused across two sites",
+   "count": 40,
+   "planted": 40,
+   "sample": [
+    "A100001",
+    "A100002",
+    "A100003",
+    "A100004",
+    "A100005",
+    "A100006",
+    "A100007",
+    "A100008"
+   ]
+  },
+  {
+   "id": "M10",
+   "title": "Stock lines below reorder point",
+   "count": 235,
+   "planted": 69,
+   "sample": [
+    "EIA01/EIA-T2-STR-ELEC/BEARING-001",
+    "EIA01/EIA-T3-STR-MECH/BEARING-007",
+    "EIA01/EIA-T1-STR-ELEC/BEARING-009",
+    "EIA01/EIA-T2-STR-ELEC/BEARING-010",
+    "EIA01/EIA-T2-STR-ELEC/BEARING-013",
+    "EIA01/EIA-T2-STR-ELEC/BEARING-015",
+    "EIA01/EIA-T1-STR-MECH/BEARING-015",
+    "EIA01/EIA-T2-STR-ELEC/BEARING-018"
+   ]
+  },
+  {
+   "id": "M11",
+   "title": "Assets whose location does not exist at their site",
+   "count": 40,
+   "planted": null,
+   "sample": [
+    "A100001",
+    "A100002",
+    "A100003",
+    "A100004",
+    "A100005",
+    "A100006",
+    "A100007",
+    "A100008"
+   ]
+  }
+ ],
+ "join_trap": {
+  "work_orders": 75,
+  "note": "work orders that would join to two assets if SITEID were left out of the join"
+ },
+ "note_M10": "The pack README plants 69, but gen_maximo.py picks lines with fewer than 8 units on hand. Against Maximo's own test (current balance below reorder point) the extract has 235; that is the figure reported."
+}

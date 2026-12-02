@@ -1,0 +1,6231 @@
+{
+ "synthetic": true,
+ "sheets": {
+  "Contact": [
+   "Email",
+   "CreatedBy",
+   "CreatedOn",
+   "Category",
+   "Company",
+   "Phone",
+   "ExtSystem",
+   "ExtObject",
+   "ExtIdentifier",
+   "Department",
+   "OrganizationCode",
+   "GivenName",
+   "FamilyName",
+   "Street",
+   "PostalBox",
+   "Town",
+   "StateRegion",
+   "PostalCode",
+   "Country"
+  ],
+  "Facility": [
+   "Name",
+   "CreatedBy",
+   "CreatedOn",
+   "Category",
+   "ProjectName",
+   "SiteName",
+   "LinearUnits",
+   "AreaUnits",
+   "VolumeUnits",
+   "CurrencyUnit",
+   "AreaMeasurement",
+   "ExternalSystem",
+   "ExternalProjectObject",
+   "ExternalProjectIdentifier",
+   "ExternalSiteObject",
+   "ExternalSiteIdentifier",
+   "ExternalFacilityObject",
+   "ExternalFacilityIdentifier",
+   "Description",
+   "ProjectDescription",
+   "SiteDescription",
+   "Phase"
+  ],
+  "Floor": [
+   "Name",
+   "CreatedBy",
+   "CreatedOn",
+   "Category",
+   "ExtSystem",
+   "ExtObject",
+   "ExtIdentifier",
+   "Description",
+   "Elevation",
+   "Height"
+  ],
+  "Space": [
+   "Name",
+   "CreatedBy",
+   "CreatedOn",
+   "Category",
+   "FloorName",
+   "Description",
+   "ExtSystem",
+   "ExtObject",
+   "ExtIdentifier",
+   "RoomTag",
+   "UsableHeight",
+   "GrossArea",
+   "NetArea"
+  ],
+  "Zone": [
+   "Name",
+   "CreatedBy",
+   "CreatedOn",
+   "Category",
+   "SpaceNames",
+   "ExtSystem",
+   "ExtObject",
+   "ExtIdentifier",
+   "Description"
+  ],
+  "Type": [
+   "Name",
+   "CreatedBy",
+   "CreatedOn",
+   "Category",
+   "Description",
+   "AssetType",
+   "Manufacturer",
+   "ModelNumber",
+   "WarrantyGuarantorParts",
+   "WarrantyDurationParts",
+   "WarrantyGuarantorLabor",
+   "WarrantyDurationLabor",
+   "WarrantyDurationUnit",
+   "ExtSystem",
+   "ExtObject",
+   "ExtIdentifier",
+   "ReplacementCost",
+   "ExpectedLife",
+   "DurationUnit",
+   "WarrantyDescription",
+   "NominalLength",
+   "NominalWidth",
+   "NominalHeight",
+   "ModelReference",
+   "Shape",
+   "Size",
+   "Color",
+   "Finish",
+   "Grade",
+   "Material",
+   "Constituents",
+   "Features",
+   "AccessibilityPerformance",
+   "CodePerformance",
+   "SustainabilityPerformance"
+  ],
+  "Component": [
+   "Name",
+   "CreatedBy",
+   "CreatedOn",
+   "TypeName",
+   "Space",
+   "Description",
+   "ExtSystem",
+   "ExtObject",
+   "ExtIdentifier",
+   "SerialNumber",
+   "InstallationDate",
+   "WarrantyStartDate",
+   "TagNumber",
+   "BarCode",
+   "AssetIdentifier"
+  ],
+  "System": [
+   "Name",
+   "CreatedBy",
+   "CreatedOn",
+   "Category",
+   "ComponentNames",
+   "ExtSystem",
+   "ExtObject",
+   "ExtIdentifier",
+   "Description"
+  ],
+  "Assembly": [
+   "Name",
+   "CreatedBy",
+   "CreatedOn",
+   "SheetName",
+   "ParentName",
+   "ChildNames",
+   "AssemblyType",
+   "ExtSystem",
+   "ExtObject",
+   "ExtIdentifier",
+   "Description"
+  ],
+  "Connection": [
+   "Name",
+   "CreatedBy",
+   "CreatedOn",
+   "ConnectionType",
+   "SheetName",
+   "RowName1",
+   "RowName2",
+   "RealizingElement",
+   "PortName1",
+   "PortName2",
+   "ExtSystem",
+   "ExtObject",
+   "ExtIdentifier",
+   "Description"
+  ],
+  "Spare": [
+   "Name",
+   "CreatedBy",
+   "CreatedOn",
+   "Category",
+   "TypeName",
+   "Suppliers",
+   "ExtSystem",
+   "ExtObject",
+   "ExtIdentifier",
+   "Description",
+   "SetNumber",
+   "PartNumber"
+  ],
+  "Resource": [
+   "Name",
+   "CreatedBy",
+   "CreatedOn",
+   "Category",
+   "ExtSystem",
+   "ExtObject",
+   "ExtIdentifier",
+   "Description"
+  ],
+  "Job": [
+   "Name",
+   "CreatedBy",
+   "CreatedOn",
+   "Category",
+   "Status",
+   "TypeName",
+   "Description",
+   "Duration",
+   "DurationUnit",
+   "Start",
+   "TaskStartUnit",
+   "Frequency",
+   "FrequencyUnit",
+   "ExtSystem",
+   "ExtObject",
+   "ExtIdentifier",
+   "TaskNumber",
+   "Priors",
+   "ResourceNames"
+  ],
+  "Impact": [
+   "Name",
+   "CreatedBy",
+   "CreatedOn",
+   "ImpactType",
+   "ImpactStage",
+   "SheetName",
+   "RowName",
+   "Value",
+   "ImpactUnit",
+   "LeadInTime",
+   "Duration",
+   "LeadOutTime",
+   "ExtSystem",
+   "ExtObject",
+   "ExtIdentifier",
+   "Description"
+  ],
+  "Document": [
+   "Name",
+   "CreatedBy",
+   "CreatedOn",
+   "Category",
+   "ApprovalBy",
+   "Stage",
+   "SheetName",
+   "RowName",
+   "Directory",
+   "File",
+   "ExtSystem",
+   "ExtObject",
+   "ExtIdentifier",
+   "Description",
+   "Reference"
+  ],
+  "Attribute": [
+   "Name",
+   "CreatedBy",
+   "CreatedOn",
+   "Category",
+   "SheetName",
+   "RowName",
+   "Value",
+   "Unit",
+   "ExtSystem",
+   "ExtObject",
+   "ExtIdentifier",
+   "Description",
+   "AllowedValues"
+  ],
+  "Coordinate": [
+   "Name",
+   "CreatedBy",
+   "CreatedOn",
+   "Category",
+   "SheetName",
+   "RowName",
+   "CoordinateXAxis",
+   "CoordinateYAxis",
+   "CoordinateZAxis",
+   "ExtSystem",
+   "ExtObject",
+   "ExtIdentifier",
+   "ClockwiseRotation",
+   "ElevationalRotation",
+   "YawRotation"
+  ],
+  "Issue": [
+   "Name",
+   "CreatedBy",
+   "CreatedOn",
+   "Type",
+   "Risk",
+   "Chance",
+   "Impact",
+   "SheetName1",
+   "RowName1",
+   "SheetName2",
+   "RowName2",
+   "Description",
+   "Owner",
+   "Mitigation",
+   "ExtSystem",
+   "ExtObject",
+   "ExtIdentifier"
+  ]
+ },
+ "key": {
+  "Contact": "Email",
+  "Facility": "Name",
+  "Floor": "Name",
+  "Space": "Name",
+  "Zone": "Name",
+  "Type": "Name",
+  "Component": "Name",
+  "System": "Name",
+  "Assembly": "Name",
+  "Connection": "Name",
+  "Spare": "Name",
+  "Resource": "Name",
+  "Job": "Name",
+  "Impact": "Name",
+  "Document": "Name",
+  "Attribute": "Name",
+  "Coordinate": "Name",
+  "Issue": "Name"
+ },
+ "kind_by_category": {
+  "Chiller": "chiller",
+  "Air handling unit": "air_handling_unit",
+  "Pump": "pump",
+  "LV switchboard": "lv_switchboard",
+  "Escalator": "escalator",
+  "Lift": "lift",
+  "Baggage conveyor": "baggage_conveyor",
+  "Baggage carousel": "baggage_carousel",
+  "Flight information display": "fids_screen",
+  "Passenger boarding bridge": "jet_bridge",
+  "Ground power unit": "ground_power_unit",
+  "Pre-conditioned air unit": "pre_conditioned_air",
+  "Transformer": "transformer",
+  "HV switchgear": "switchgear",
+  "Uninterruptible power supply": "ups",
+  "Battery cabinet": "battery_string",
+  "Power distribution unit": "pdu",
+  "Busway": "busway",
+  "Rack PDU": "rack_pdu",
+  "Generator": "generator",
+  "Fuel tank": "fuel_tank",
+  "Cooling tower": "cooling_tower",
+  "Dry cooler": "dry_cooler",
+  "Computer room air handler": "crah",
+  "Coolant distribution unit": "cdu",
+  "Containment": "aisle_containment",
+  "Fire alarm panel": "fire_alarm_panel",
+  "Aspirating detection": "aspirating_detector",
+  "Gas suppression": "gas_suppression",
+  "BMS controller": "bms_controller",
+  "Power meter": "meter",
+  "Travelator": "travelator",
+  "Passenger lift": "lift",
+  "Hold baggage screening machine": "baggage_scanner",
+  "Baggage reclaim carousel": "baggage_carousel",
+  "LV switchgear": "lv_switchboard"
+ },
+ "supply_medium": {
+  "Electrical supply": "power",
+  "Chilled water flow": "cooling",
+  "Electrical": "power",
+  "Fluid flow": "cooling"
+ },
+ "contributes": {
+  "Coordinate": "geometry",
+  "Facility": "asset",
+  "Floor": "asset",
+  "Space": "asset",
+  "Zone": "asset",
+  "Type": "asset",
+  "Component": "asset",
+  "Spare": "asset",
+  "Attribute": "asset",
+  "Document": "asset",
+  "Contact": "asset",
+  "Issue": "asset",
+  "System": "connectivity",
+  "Assembly": "connectivity",
+  "Connection": "connectivity",
+  "Job": "behaviour",
+  "Resource": "behaviour",
+  "Impact": null
+ },
+ "checks": {
+  "C01": "Component type exists",
+  "C02": "Component space exists",
+  "C03": "Space floor exists",
+  "C04": "Zone spaces exist",
+  "C05": "System components exist",
+  "C06": "Assembly parts exist",
+  "C07": "Connection ends exist",
+  "C08": "Spare type exists",
+  "C09": "Job type, prior tasks and resources exist",
+  "C10": "Attribute, document, coordinate, impact and issue targets exist",
+  "C11": "Creator is a listed contact",
+  "C12": "Names are unique within a sheet",
+  "C13": "Exactly one facility",
+  "C14": "Component serial number and warranty start are recorded"
+ },
+ "siteid": "NBI",
+ "rack_categories": [
+  "Equipment rack"
+ ],
+ "hall_categories": [
+  "data hall"
+ ],
+ "maximo_class_kind": {
+  "AHU": "air_handling_unit",
+  "CHILLER": "chiller",
+  "COOLING-TOWER": "cooling_tower",
+  "PUMP-CHW": "pump",
+  "PUMP-CW": "pump",
+  "FCU": "fan_coil_unit",
+  "CRAH": "crah",
+  "VAV": "vav_box",
+  "EXHAUST-FAN": "exhaust_fan",
+  "HUMIDIFIER": "humidifier",
+  "TRANSFORMER": "transformer",
+  "SWITCHGEAR-HV": "switchgear",
+  "SWITCHGEAR-LV": "lv_switchboard",
+  "UPS": "ups",
+  "GENERATOR": "generator",
+  "PDU": "pdu",
+  "ATS": "transfer_switch",
+  "BATTERY-STRING": "battery_string",
+  "LIGHTING-PANEL": "lighting_panel",
+  "GPU-400HZ": "ground_power_unit",
+  "PUMP-DOMESTIC": "domestic_pump",
+  "WATER-HEATER": "water_heater",
+  "BOOSTER-SET": "booster_pump",
+  "SUMP-PUMP": "sump_pump",
+  "WATER-TREATMENT": "water_treatment",
+  "GREASE-TRAP": "grease_trap",
+  "FIRE-PANEL": "fire_alarm_panel",
+  "SPRINKLER-VALVE": "sprinkler_valve",
+  "FIRE-PUMP": "fire_pump",
+  "GAS-SUPPRESSION": "gas_suppression",
+  "SMOKE-DAMPER": "smoke_damper",
+  "DETECTOR-LOOP": "detector_loop",
+  "ROOF-SECTION": "roof_section",
+  "FACADE-PANEL": "facade_panel",
+  "DOOR-AUTOMATIC": "automatic_door",
+  "GLAZING-UNIT": "glazing_unit",
+  "ESCALATOR": "escalator",
+  "TRAVELATOR": "travelator",
+  "LIFT-PASSENGER": "lift",
+  "LIFT-GOODS": "goods_lift",
+  "CONVEYOR-BELT": "baggage_conveyor",
+  "CONVEYOR-DCV": "dcv_conveyor",
+  "SORTER": "sortation_unit",
+  "HBS-SCANNER": "baggage_scanner",
+  "CAROUSEL": "baggage_carousel",
+  "MAKEUP-UNIT": "makeup_unit",
+  "CHUTE": "baggage_chute",
+  "JETBRIDGE": "jet_bridge",
+  "PCA-UNIT": "pre_conditioned_air",
+  "GATE-READER": "boarding_gate_reader",
+  "BOARDING-DOOR": "boarding_door",
+  "FIDS-DISPLAY": "fids_screen",
+  "PA-AMPLIFIER": "pa_amplifier",
+  "WAYFINDING-SIGN": "wayfinding_sign",
+  "KIOSK-CHECKIN": "checkin_kiosk",
+  "SECURITY-LANE": "security_lane",
+  "XRAY-CABIN": "xray_cabinet",
+  "WTMD": "walkthrough_metal_detector",
+  "BODY-SCANNER": "body_scanner",
+  "CCTV-CAMERA": "cctv_camera",
+  "ACCESS-READER": "access_control_door",
+  "AMBULIFT": "ambulift",
+  "WHEELCHAIR-POWERED": "wheelchair",
+  "HEARING-LOOP": "hearing_loop",
+  "RACK": "server_rack",
+  "CRAH-DC": "crah",
+  "PDU-RACK": "rack_pdu",
+  "UPS-DC": "ups",
+  "FIRE-SUPPRESSION-DC": "gas_suppression",
+  "SWITCH-CORE": "network_switch",
+  "SWITCH-ACCESS": "network_switch",
+  "ROUTER": "router",
+  "FIREWALL": "firewall",
+  "WIFI-AP": "wifi_access_point",
+  "SERVER-RACK": "server_unit",
+  "STORAGE-ARRAY": "storage_array",
+  "BELT-LOADER": "belt_loader",
+  "PUSHBACK-TUG": "pushback_tug",
+  "WATER-TRUCK": "water_truck",
+  "LAVATORY-TRUCK": "lavatory_truck",
+  "STAIRS-MOBILE": "mobile_stairs"
+ },
+ "kinds": {
+  "utility_feed": {
+   "layer": "DC2",
+   "term": "eaiq:UtilityFeed",
+   "group": "ELEC-HV"
+  },
+  "transformer": {
+   "layer": "DC2",
+   "term": "brick:Transformer",
+   "group": "ELEC-HV"
+  },
+  "switchgear": {
+   "layer": "DC2",
+   "term": "brick:Switchgear",
+   "group": "ELEC-HV"
+  },
+  "transfer_switch": {
+   "layer": "DC2",
+   "term": "brick:Transfer_Switch",
+   "group": "ELEC-LV"
+  },
+  "circuit_breaker": {
+   "layer": "DC2",
+   "term": "brick:Circuit_Breaker",
+   "group": "ELEC-LV"
+  },
+  "ups": {
+   "layer": "DC2",
+   "term": "eaiq:UPS",
+   "group": "ELEC-STANDBY"
+  },
+  "battery_string": {
+   "layer": "DC2",
+   "term": "brick:Battery",
+   "group": "ELEC-STANDBY"
+  },
+  "generator": {
+   "layer": "DC2",
+   "term": "eaiq:Generator",
+   "group": "ELEC-STANDBY"
+  },
+  "fuel_tank": {
+   "layer": "DC2",
+   "term": "eaiq:FuelTank",
+   "group": "ELEC-STANDBY"
+  },
+  "busway": {
+   "layer": "DC2",
+   "term": "eaiq:Busway",
+   "group": "ELEC-LV"
+  },
+  "pdu": {
+   "layer": "DC2",
+   "term": "eaiq:FloorPDU",
+   "group": "ELEC-LV"
+  },
+  "rack_pdu": {
+   "layer": "DC2",
+   "term": "eaiq:RackPDU",
+   "group": "ELEC-LV"
+  },
+  "meter": {
+   "layer": "DC2",
+   "term": "brick:Electrical_Meter",
+   "group": "ELEC-METER"
+  },
+  "cooling_tower": {
+   "layer": "DC3",
+   "term": "brick:Cooling_Tower",
+   "group": "MECH-COOL"
+  },
+  "chiller": {
+   "layer": "DC3",
+   "term": "brick:Chiller",
+   "group": "MECH-COOL"
+  },
+  "pump": {
+   "layer": "DC3",
+   "term": "brick:Pump",
+   "group": "MECH-COOL"
+  },
+  "cooling_loop": {
+   "layer": "DC3",
+   "term": "brick:Chilled_Water_Loop",
+   "group": "MECH-COOL"
+  },
+  "crah": {
+   "layer": "DC3",
+   "term": "brick:CRAH",
+   "group": "MECH-DCCOOL"
+  },
+  "crac": {
+   "layer": "DC3",
+   "term": "brick:CRAC",
+   "group": "MECH-DCCOOL"
+  },
+  "in_row_cooler": {
+   "layer": "DC3",
+   "term": "eaiq:InRowCooler",
+   "group": "MECH-DCCOOL"
+  },
+  "cdu": {
+   "layer": "DC3",
+   "term": "eaiq:CDU",
+   "group": "MECH-DCCOOL"
+  },
+  "rear_door_hx": {
+   "layer": "DC3",
+   "term": "eaiq:RearDoorHX",
+   "group": "MECH-DCCOOL"
+  },
+  "air_handling_unit": {
+   "layer": "FM2",
+   "term": "brick:Air_Handling_Unit",
+   "group": "MECH-AIR"
+  },
+  "fan_coil_unit": {
+   "layer": "FM2",
+   "term": "brick:Fan_Coil_Unit",
+   "group": "MECH-AIR"
+  },
+  "boiler": {
+   "layer": "FM2",
+   "term": "brick:Boiler",
+   "group": "MECH-HEAT"
+  },
+  "exhaust_fan": {
+   "layer": "FM2",
+   "term": "eaiq:ExhaustFan",
+   "group": "MECH-AIR"
+  },
+  "heat_pump": {
+   "layer": "FM2",
+   "term": "eaiq:HeatPump",
+   "group": "MECH-COOL"
+  },
+  "lv_switchboard": {
+   "layer": "FM2",
+   "term": "eaiq:LVSwitchboard",
+   "group": "ELEC-LV"
+  },
+  "distribution_board": {
+   "layer": "FM2",
+   "term": "eaiq:DistributionBoard",
+   "group": "ELEC-LV"
+  },
+  "lighting_panel": {
+   "layer": "FM2",
+   "term": "eaiq:LightingPanel",
+   "group": "ELEC-LV"
+  },
+  "escalator": {
+   "layer": "FM2",
+   "term": "eaiq:Escalator",
+   "group": "VERTICAL"
+  },
+  "lift": {
+   "layer": "FM2",
+   "term": "eaiq:Lift",
+   "group": "VERTICAL"
+  },
+  "travelator": {
+   "layer": "FM2",
+   "term": "eaiq:Travelator",
+   "group": "VERTICAL"
+  },
+  "baggage_conveyor": {
+   "layer": "FM2",
+   "term": "eaiq:BaggageConveyor",
+   "group": "BAGGAGE"
+  },
+  "baggage_scanner": {
+   "layer": "FM2",
+   "term": "eaiq:BaggageScanner",
+   "group": "BAGGAGE"
+  },
+  "baggage_carousel": {
+   "layer": "FM2",
+   "term": "eaiq:BaggageCarousel",
+   "group": "BAGGAGE"
+  },
+  "sortation_unit": {
+   "layer": "FM2",
+   "term": "eaiq:SortationUnit",
+   "group": "BAGGAGE"
+  },
+  "jet_bridge": {
+   "layer": "FM2",
+   "term": "eaiq:PassengerBoardingBridge",
+   "group": "AIRSIDE"
+  },
+  "ground_power_unit": {
+   "layer": "FM2",
+   "term": "eaiq:GroundPowerUnit",
+   "group": "AIRSIDE"
+  },
+  "pre_conditioned_air": {
+   "layer": "FM2",
+   "term": "eaiq:PreConditionedAirUnit",
+   "group": "AIRSIDE"
+  },
+  "visual_docking": {
+   "layer": "FM2",
+   "term": "eaiq:VisualDockingGuidance",
+   "group": "AIRSIDE"
+  },
+  "fids_screen": {
+   "layer": "FM2",
+   "term": "eaiq:FIDSScreen",
+   "group": "PASSENGER"
+  },
+  "checkin_kiosk": {
+   "layer": "FM2",
+   "term": "eaiq:CheckInKiosk",
+   "group": "PASSENGER"
+  },
+  "security_lane": {
+   "layer": "FM2",
+   "term": "eaiq:SecurityLane",
+   "group": "PASSENGER"
+  },
+  "boarding_gate_reader": {
+   "layer": "FM2",
+   "term": "eaiq:BoardingGateReader",
+   "group": "PASSENGER"
+  },
+  "prm_lift": {
+   "layer": "FM2",
+   "term": "eaiq:PRMLift",
+   "group": "PRM"
+  },
+  "prm_vehicle": {
+   "layer": "FM2",
+   "term": "eaiq:PRMVehicle",
+   "group": "PRM"
+  },
+  "wheelchair": {
+   "layer": "FM2",
+   "term": "eaiq:Wheelchair",
+   "group": "PRM"
+  },
+  "fire_alarm_panel": {
+   "layer": "FM2",
+   "term": "eaiq:FireAlarmPanel",
+   "group": "FIRE-SEC"
+  },
+  "sprinkler_valve": {
+   "layer": "FM2",
+   "term": "eaiq:SprinklerValveSet",
+   "group": "FIRE-SEC"
+  },
+  "cctv_camera": {
+   "layer": "FM2",
+   "term": "eaiq:CCTVCamera",
+   "group": "FIRE-SEC"
+  },
+  "access_control_door": {
+   "layer": "FM2",
+   "term": "eaiq:AccessControlDoor",
+   "group": "FIRE-SEC"
+  },
+  "water_heater": {
+   "layer": "FM2",
+   "term": "eaiq:WaterHeater",
+   "group": "PLUMBING"
+  },
+  "booster_pump": {
+   "layer": "FM2",
+   "term": "eaiq:BoosterPumpSet",
+   "group": "PLUMBING"
+  },
+  "toilet_block": {
+   "layer": "FM2",
+   "term": "eaiq:WashroomBlock",
+   "group": "PLUMBING"
+  },
+  "server_rack": {
+   "layer": "FM2",
+   "term": "eaiq:ServerRack",
+   "group": "IT"
+  },
+  "dry_cooler": {
+   "layer": "DC3",
+   "term": "eaiq:DryCooler",
+   "group": "MECH-COOL"
+  },
+  "aisle_containment": {
+   "layer": "FM2",
+   "term": "eaiq:AisleContainment",
+   "group": "MECH-DCCOOL"
+  },
+  "aspirating_detector": {
+   "layer": "FM2",
+   "term": "eaiq:AspiratingSmokeDetector",
+   "group": "FIRE-SEC"
+  },
+  "gas_suppression": {
+   "layer": "FM2",
+   "term": "eaiq:GasSuppressionSystem",
+   "group": "FIRE-SEC"
+  },
+  "bms_controller": {
+   "layer": "FM2",
+   "term": "brick:Controller",
+   "group": "CONTROLS"
+  },
+  "vav_box": {
+   "layer": "FM2",
+   "term": "brick:Variable_Air_Volume_Box",
+   "group": "MECH-AIR"
+  },
+  "humidifier": {
+   "layer": "FM2",
+   "term": "brick:Humidifier",
+   "group": "MECH-AIR"
+  },
+  "domestic_pump": {
+   "layer": "FM2",
+   "term": "eaiq:DomesticWaterPump",
+   "group": "PLUMBING"
+  },
+  "sump_pump": {
+   "layer": "FM2",
+   "term": "eaiq:SumpPump",
+   "group": "PLUMBING"
+  },
+  "water_treatment": {
+   "layer": "FM2",
+   "term": "eaiq:WaterTreatmentPlant",
+   "group": "PLUMBING"
+  },
+  "grease_trap": {
+   "layer": "FM2",
+   "term": "eaiq:GreaseTrap",
+   "group": "PLUMBING"
+  },
+  "fire_pump": {
+   "layer": "FM2",
+   "term": "eaiq:FirePump",
+   "group": "FIRE-SEC"
+  },
+  "smoke_damper": {
+   "layer": "FM2",
+   "term": "brick:Damper",
+   "group": "FIRE-SEC"
+  },
+  "detector_loop": {
+   "layer": "FM2",
+   "term": "eaiq:DetectorLoop",
+   "group": "FIRE-SEC"
+  },
+  "roof_section": {
+   "layer": "FM2",
+   "term": "eaiq:RoofSection",
+   "group": "FABRIC"
+  },
+  "facade_panel": {
+   "layer": "FM2",
+   "term": "eaiq:FacadePanel",
+   "group": "FABRIC"
+  },
+  "automatic_door": {
+   "layer": "FM2",
+   "term": "eaiq:AutomaticDoor",
+   "group": "FABRIC"
+  },
+  "glazing_unit": {
+   "layer": "FM2",
+   "term": "eaiq:GlazingUnit",
+   "group": "FABRIC"
+  },
+  "goods_lift": {
+   "layer": "FM2",
+   "term": "eaiq:GoodsLift",
+   "group": "VERTICAL"
+  },
+  "dcv_conveyor": {
+   "layer": "FM2",
+   "term": "eaiq:DestinationCodedVehicle",
+   "group": "BAGGAGE"
+  },
+  "makeup_unit": {
+   "layer": "FM2",
+   "term": "eaiq:BaggageMakeupUnit",
+   "group": "BAGGAGE"
+  },
+  "baggage_chute": {
+   "layer": "FM2",
+   "term": "eaiq:BaggageChute",
+   "group": "BAGGAGE"
+  },
+  "boarding_door": {
+   "layer": "FM2",
+   "term": "eaiq:BoardingDoor",
+   "group": "AIRSIDE"
+  },
+  "pa_amplifier": {
+   "layer": "FM2",
+   "term": "eaiq:PublicAddressAmplifier",
+   "group": "PASSENGER"
+  },
+  "wayfinding_sign": {
+   "layer": "FM2",
+   "term": "eaiq:WayfindingSign",
+   "group": "PASSENGER"
+  },
+  "xray_cabinet": {
+   "layer": "FM2",
+   "term": "eaiq:XRayCabinet",
+   "group": "SECURITY"
+  },
+  "walkthrough_metal_detector": {
+   "layer": "FM2",
+   "term": "eaiq:WalkThroughMetalDetector",
+   "group": "SECURITY"
+  },
+  "body_scanner": {
+   "layer": "FM2",
+   "term": "eaiq:BodyScanner",
+   "group": "SECURITY"
+  },
+  "ambulift": {
+   "layer": "FM2",
+   "term": "eaiq:Ambulift",
+   "group": "PRM"
+  },
+  "hearing_loop": {
+   "layer": "FM2",
+   "term": "eaiq:HearingLoop",
+   "group": "PRM"
+  },
+  "belt_loader": {
+   "layer": "FM2",
+   "term": "eaiq:BeltLoader",
+   "group": "GSE"
+  },
+  "pushback_tug": {
+   "layer": "FM2",
+   "term": "eaiq:PushbackTug",
+   "group": "GSE"
+  },
+  "water_truck": {
+   "layer": "FM2",
+   "term": "eaiq:PotableWaterTruck",
+   "group": "GSE"
+  },
+  "lavatory_truck": {
+   "layer": "FM2",
+   "term": "eaiq:LavatoryServiceTruck",
+   "group": "GSE"
+  },
+  "mobile_stairs": {
+   "layer": "FM2",
+   "term": "eaiq:MobileStairs",
+   "group": "GSE"
+  },
+  "network_switch": {
+   "layer": "FM2",
+   "term": "eaiq:NetworkSwitch",
+   "group": "NETWORK"
+  },
+  "router": {
+   "layer": "FM2",
+   "term": "eaiq:Router",
+   "group": "NETWORK"
+  },
+  "firewall": {
+   "layer": "FM2",
+   "term": "eaiq:Firewall",
+   "group": "NETWORK"
+  },
+  "wifi_access_point": {
+   "layer": "FM2",
+   "term": "eaiq:WifiAccessPoint",
+   "group": "NETWORK"
+  },
+  "server_unit": {
+   "layer": "FM2",
+   "term": "eaiq:ServerHardware",
+   "group": "IT"
+  },
+  "storage_array": {
+   "layer": "FM2",
+   "term": "eaiq:StorageArray",
+   "group": "IT"
+  },
+  "unclassified": {
+   "layer": "FM2",
+   "term": "eaiq:Unclassified",
+   "group": "UNCLASSIFIED"
+  }
+ },
+ "class_groups": {
+  "ELECTRICAL": {
+   "parent": null,
+   "label": "Electrical"
+  },
+  "ELEC-HV": {
+   "parent": "ELECTRICAL",
+   "label": "High voltage and supply"
+  },
+  "ELEC-LV": {
+   "parent": "ELECTRICAL",
+   "label": "Low voltage distribution"
+  },
+  "ELEC-STANDBY": {
+   "parent": "ELECTRICAL",
+   "label": "Standby and uninterruptible power"
+  },
+  "ELEC-METER": {
+   "parent": "ELECTRICAL",
+   "label": "Metering"
+  },
+  "MECHANICAL": {
+   "parent": null,
+   "label": "Mechanical"
+  },
+  "MECH-COOL": {
+   "parent": "MECHANICAL",
+   "label": "Cooling plant"
+  },
+  "MECH-AIR": {
+   "parent": "MECHANICAL",
+   "label": "Air handling"
+  },
+  "MECH-HEAT": {
+   "parent": "MECHANICAL",
+   "label": "Heating"
+  },
+  "MECH-DCCOOL": {
+   "parent": "MECHANICAL",
+   "label": "Data centre cooling"
+  },
+  "PLUMBING": {
+   "parent": null,
+   "label": "Plumbing and water"
+  },
+  "VERTICAL": {
+   "parent": null,
+   "label": "Vertical transport"
+  },
+  "BAGGAGE": {
+   "parent": null,
+   "label": "Baggage handling"
+  },
+  "AIRSIDE": {
+   "parent": null,
+   "label": "Airside and stands"
+  },
+  "PASSENGER": {
+   "parent": null,
+   "label": "Passenger processing"
+  },
+  "PRM": {
+   "parent": null,
+   "label": "Passengers with reduced mobility"
+  },
+  "FIRE-SEC": {
+   "parent": null,
+   "label": "Fire and security"
+  },
+  "IT": {
+   "parent": null,
+   "label": "IT and data centre"
+  },
+  "FABRIC": {
+   "parent": null,
+   "label": "Building fabric"
+  },
+  "CONTROLS": {
+   "parent": null,
+   "label": "Building controls and monitoring"
+  },
+  "SECURITY": {
+   "parent": "PASSENGER",
+   "label": "Security screening"
+  },
+  "GSE": {
+   "parent": "AIRSIDE",
+   "label": "Ground support equipment"
+  },
+  "NETWORK": {
+   "parent": "IT",
+   "label": "Network"
+  },
+  "UNCLASSIFIED": {
+   "parent": null,
+   "label": "Not yet classified"
+  }
+ },
+ "node_types": [
+  "AIModel",
+  "Advisory",
+  "AgentIdentity",
+  "Alert",
+  "Answer",
+  "ApiEndpoint",
+  "Application",
+  "ApplicationFunction",
+  "Approval",
+  "ApprovalRequest",
+  "ArchitectureRule",
+  "Asset",
+  "AssetMeter",
+  "AssetModel",
+  "AssetMove",
+  "AssetSystem",
+  "AuditEvent",
+  "BatchJob",
+  "Booking",
+  "BusinessProcess",
+  "BusinessRule",
+  "BusinessService",
+  "Capability",
+  "CarrierCircuit",
+  "Change",
+  "ChangeWindow",
+  "Chunk",
+  "CloudAccount",
+  "CloudRegion",
+  "CloudResource",
+  "Cluster",
+  "CodeFile",
+  "CommissioningTest",
+  "Component",
+  "Contract",
+  "Control",
+  "CostCentre",
+  "DataCategory",
+  "DataStore",
+  "DbTable",
+  "Decision",
+  "Deployment",
+  "Document",
+  "Enterprise",
+  "EquipmentClass",
+  "Evidence",
+  "Exception",
+  "Fact",
+  "FailureMode",
+  "Finding",
+  "Forecast",
+  "FreezePeriod",
+  "Gate",
+  "GateResult",
+  "Hall",
+  "Incident",
+  "IngestFile",
+  "InventoryBalance",
+  "InventoryTransaction",
+  "Item",
+  "JobPlan",
+  "JobTask",
+  "KPIDefinition",
+  "KPIObservation",
+  "LabourLine",
+  "Library",
+  "Licence",
+  "Location",
+  "LogSource",
+  "MaintenanceRecord",
+  "Measure",
+  "MeasureValue",
+  "Meter",
+  "MeterReading",
+  "MigrationWave",
+  "NetworkDevice",
+  "Obligation",
+  "OnCall",
+  "Opportunity",
+  "PMSchedule",
+  "Person",
+  "Pipeline",
+  "PipelineRun",
+  "Point",
+  "Problem",
+  "ProposedLink",
+  "PullRequest",
+  "Rack",
+  "Recommendation",
+  "RedundancyGroup",
+  "Regulation",
+  "ReplayRun",
+  "Repo",
+  "Reservation",
+  "Review",
+  "Risk",
+  "Role",
+  "Rollback",
+  "Row",
+  "Runbook",
+  "RunbookStep",
+  "SLA",
+  "SLO",
+  "Sensor",
+  "Server",
+  "Site",
+  "Snag",
+  "SourceRecord",
+  "SourceSystem",
+  "SparePart",
+  "Specification",
+  "Standard",
+  "StateVersion",
+  "StorageSystem",
+  "Symbol",
+  "Target",
+  "Tariff",
+  "Team",
+  "Technology",
+  "Tenant",
+  "TestSuite",
+  "Threshold",
+  "Tool",
+  "ToolCall",
+  "Vendor",
+  "VirtualMachine",
+  "Volume",
+  "Vulnerability",
+  "Warranty",
+  "WorkOrder",
+  "Zone"
+ ],
+ "node_props": {
+  "Site": [
+   "area_unit",
+   "currency",
+   "grid_zone",
+   "jurisdiction",
+   "length_unit",
+   "name",
+   "project",
+   "time_zone"
+  ],
+  "Hall": [
+   "cooling_method",
+   "design_cooling_kw",
+   "design_kw",
+   "max_density_kw",
+   "name"
+  ],
+  "Row": [
+   "containment",
+   "name"
+  ],
+  "Rack": [
+   "load_kw",
+   "name",
+   "rated_kw",
+   "rotation_deg",
+   "siteid",
+   "u_free",
+   "u_total",
+   "weight_limit_kg",
+   "x_m",
+   "y_m",
+   "z_m"
+  ],
+  "Tenant": [
+   "name",
+   "sector"
+  ],
+  "Contract": [
+   "annual_value_inr",
+   "name",
+   "notice_days",
+   "penalty_inr_per_hour",
+   "renewal_date"
+  ],
+  "Booking": [
+   "ends_at",
+   "name",
+   "starts_at",
+   "status"
+  ],
+  "Asset": [
+   "asset_type",
+   "assetnum",
+   "classstructure_id",
+   "conducting",
+   "failure_code",
+   "flow_lpm",
+   "install_date",
+   "load_kw",
+   "name",
+   "priority",
+   "rated_kw",
+   "replace_cost",
+   "rotation_deg",
+   "serial_number",
+   "side",
+   "siteid",
+   "status",
+   "tag",
+   "total_cost",
+   "voltage_v",
+   "x_m",
+   "y_m",
+   "z_m"
+  ],
+  "AssetModel": [
+   "category",
+   "design_life_years",
+   "manufacturer",
+   "model_number",
+   "name",
+   "replacement_cost",
+   "warranty_months"
+  ],
+  "MaintenanceRecord": [
+   "name",
+   "performed_on",
+   "result"
+  ],
+  "Alert": [
+   "name",
+   "raised_at",
+   "scenario",
+   "severity"
+  ],
+  "Incident": [
+   "failure_class",
+   "name",
+   "opened_at",
+   "priority",
+   "resolution",
+   "resolved_at"
+  ],
+  "Runbook": [
+   "name",
+   "procedure_kind",
+   "version"
+  ],
+  "RunbookStep": [
+   "name",
+   "seq"
+  ],
+  "Enterprise": [
+   "name"
+  ],
+  "Application": [
+   "annual_cost_inr",
+   "app_tier",
+   "name",
+   "users"
+  ],
+  "Capability": [
+   "name"
+  ],
+  "Component": [
+   "component_kind",
+   "environment",
+   "language",
+   "name"
+  ],
+  "Server": [
+   "cpu_cores",
+   "gpu_count",
+   "memory_gb",
+   "name",
+   "power_kw",
+   "psu_count",
+   "psu_side",
+   "serial_number",
+   "server_kind"
+  ],
+  "Repo": [
+   "name"
+  ],
+  "Pipeline": [
+   "name"
+  ],
+  "Technology": [
+   "eol_date",
+   "name"
+  ],
+  "Library": [
+   "name",
+   "version",
+   "vulnerable"
+  ],
+  "CloudAccount": [
+   "name"
+  ],
+  "CloudResource": [
+   "idle",
+   "monthly_cost_inr",
+   "name"
+  ],
+  "Decision": [
+   "name",
+   "seven_r"
+  ],
+  "Regulation": [
+   "confirmed",
+   "name"
+  ],
+  "Standard": [
+   "confirmed",
+   "name"
+  ],
+  "Fact": [
+   "computed_at",
+   "computed_by",
+   "fact_key",
+   "input_hash",
+   "kind",
+   "name",
+   "unit",
+   "value"
+  ],
+  "Answer": [
+   "asked_at",
+   "check_result",
+   "model",
+   "name",
+   "question",
+   "text"
+  ],
+  "Approval": [
+   "decided_at",
+   "name",
+   "outcome",
+   "reason"
+  ],
+  "Person": [
+   "email",
+   "name",
+   "role_title",
+   "user_id"
+  ],
+  "Team": [
+   "kind",
+   "name"
+  ],
+  "OnCall": [
+   "ends_at",
+   "name",
+   "starts_at"
+  ],
+  "Role": [
+   "name",
+   "scope_kind"
+  ],
+  "AgentIdentity": [
+   "name"
+  ],
+  "Tool": [
+   "name"
+  ],
+  "Deployment": [
+   "deployed_at",
+   "environment",
+   "name",
+   "release_version",
+   "result"
+  ],
+  "Gate": [
+   "kind",
+   "name"
+  ],
+  "GateResult": [
+   "duration_min",
+   "name",
+   "ran_at",
+   "reason",
+   "verdict"
+  ],
+  "Rollback": [
+   "name",
+   "proposed_at",
+   "scope",
+   "status"
+  ],
+  "Measure": [
+   "area",
+   "formula",
+   "higher_is_better",
+   "name",
+   "unit"
+  ],
+  "MeasureValue": [
+   "as_of",
+   "data_status",
+   "name"
+  ],
+  "Target": [
+   "agreed_on",
+   "name",
+   "target_value"
+  ],
+  "Opportunity": [
+   "area",
+   "effort",
+   "name",
+   "status",
+   "value_inr"
+  ],
+  "ProposedLink": [
+   "confidence",
+   "evidence",
+   "link_kind",
+   "name"
+  ],
+  "Review": [
+   "decided_at",
+   "name",
+   "status"
+  ],
+  "Change": [
+   "change_kind",
+   "name",
+   "planned_start",
+   "status"
+  ],
+  "PullRequest": [
+   "name",
+   "status"
+  ],
+  "PipelineRun": [
+   "name",
+   "result",
+   "started_at"
+  ],
+  "ApprovalRequest": [
+   "action",
+   "name",
+   "proposal",
+   "requested_at",
+   "status"
+  ],
+  "AuditEvent": [
+   "action",
+   "at",
+   "name"
+  ],
+  "Obligation": [
+   "confirmed",
+   "name"
+  ],
+  "Control": [
+   "name"
+  ],
+  "Evidence": [
+   "collected_on",
+   "name",
+   "valid_until"
+  ],
+  "Zone": [
+   "name",
+   "zone_kind"
+  ],
+  "Reservation": [
+   "expires_at",
+   "kw",
+   "name",
+   "racks",
+   "status"
+  ],
+  "RedundancyGroup": [
+   "name",
+   "required_units",
+   "scheme"
+  ],
+  "NetworkDevice": [
+   "name",
+   "net_role",
+   "port_count"
+  ],
+  "CarrierCircuit": [
+   "bandwidth_gbps",
+   "carrier",
+   "name"
+  ],
+  "StorageSystem": [
+   "name",
+   "usable_tb",
+   "used_tb"
+  ],
+  "Volume": [
+   "name",
+   "size_tb"
+  ],
+  "VirtualMachine": [
+   "memory_gb",
+   "name",
+   "vcpu"
+  ],
+  "Cluster": [
+   "cluster_kind",
+   "name"
+  ],
+  "CloudRegion": [
+   "country",
+   "name",
+   "provider"
+  ],
+  "ApplicationFunction": [
+   "name"
+  ],
+  "ApiEndpoint": [
+   "name",
+   "protocol"
+  ],
+  "DataStore": [
+   "engine",
+   "name",
+   "residency_country"
+  ],
+  "DataCategory": [
+   "is_personal",
+   "name"
+  ],
+  "CodeFile": [
+   "name",
+   "path"
+  ],
+  "Symbol": [
+   "name",
+   "symbol_kind"
+  ],
+  "DbTable": [
+   "name"
+  ],
+  "BatchJob": [
+   "name",
+   "schedule"
+  ],
+  "BusinessRule": [
+   "name",
+   "statement"
+  ],
+  "TestSuite": [
+   "last_result",
+   "name"
+  ],
+  "ReplayRun": [
+   "compared",
+   "mismatches",
+   "name"
+  ],
+  "BusinessService": [
+   "criticality",
+   "name",
+   "revenue_inr_per_hour"
+  ],
+  "BusinessProcess": [
+   "name"
+  ],
+  "SLA": [
+   "availability_target_pct",
+   "name",
+   "rpo_min",
+   "rto_min"
+  ],
+  "CostCentre": [
+   "budget_inr",
+   "name"
+  ],
+  "Tariff": [
+   "inr_per_kwh",
+   "name"
+  ],
+  "Licence": [
+   "annual_cost_inr",
+   "entitled",
+   "licence_kind",
+   "name",
+   "renewal_date",
+   "used"
+  ],
+  "Vendor": [
+   "name",
+   "vendor_kind"
+  ],
+  "MigrationWave": [
+   "name",
+   "starts_on"
+  ],
+  "ArchitectureRule": [
+   "confirmed",
+   "name",
+   "rule_domain"
+  ],
+  "Problem": [
+   "name",
+   "status"
+  ],
+  "ChangeWindow": [
+   "ends_at",
+   "name",
+   "starts_at"
+  ],
+  "FreezePeriod": [
+   "ends_at",
+   "name",
+   "reason",
+   "starts_at"
+  ],
+  "EquipmentClass": [
+   "classstructure_id",
+   "description",
+   "medium",
+   "name",
+   "standard_term"
+  ],
+  "WorkOrder": [
+   "actual_finish",
+   "actual_start",
+   "due_date",
+   "failure_code",
+   "labour_cost",
+   "labour_hours",
+   "material_cost",
+   "name",
+   "reported_date",
+   "siteid",
+   "status",
+   "wo_priority",
+   "wonum",
+   "worktype"
+  ],
+  "FailureMode": [
+   "code_level",
+   "detection_signal",
+   "failure_code",
+   "name"
+  ],
+  "SparePart": [
+   "lead_time_days",
+   "name",
+   "part_number",
+   "stock"
+  ],
+  "Warranty": [
+   "expires_on",
+   "name"
+  ],
+  "CommissioningTest": [
+   "level",
+   "name",
+   "result",
+   "tested_on"
+  ],
+  "Snag": [
+   "issue_kind",
+   "name",
+   "severity",
+   "status"
+  ],
+  "Sensor": [
+   "name",
+   "quantity"
+  ],
+  "Point": [
+   "name",
+   "timeseries_ref",
+   "unit"
+  ],
+  "KPIDefinition": [
+   "formula",
+   "name",
+   "unit"
+  ],
+  "KPIObservation": [
+   "name",
+   "observed_at",
+   "observed_value"
+  ],
+  "Threshold": [
+   "approved",
+   "direction",
+   "limit_value",
+   "name"
+  ],
+  "Forecast": [
+   "act_by",
+   "confidence",
+   "method",
+   "metric",
+   "name"
+  ],
+  "LogSource": [
+   "name",
+   "retention_days",
+   "storage_region"
+  ],
+  "SLO": [
+   "attained_pct",
+   "name",
+   "target_pct"
+  ],
+  "Finding": [
+   "name",
+   "severity",
+   "status"
+  ],
+  "Risk": [
+   "impact_rating",
+   "likelihood",
+   "name"
+  ],
+  "Exception": [
+   "expires_on",
+   "name",
+   "status"
+  ],
+  "Vulnerability": [
+   "known_exploited",
+   "name",
+   "severity",
+   "vuln_ref"
+  ],
+  "AIModel": [
+   "name",
+   "version"
+  ],
+  "Recommendation": [
+   "issued_at",
+   "name",
+   "rationale",
+   "status"
+  ],
+  "ToolCall": [
+   "called_at",
+   "name",
+   "query_name"
+  ],
+  "Document": [
+   "doc_kind",
+   "name",
+   "source_uri",
+   "valid_from"
+  ],
+  "Chunk": [
+   "chunk_text",
+   "embedding_ref",
+   "name"
+  ],
+  "Advisory": [
+   "name",
+   "published_on",
+   "severity",
+   "source_url"
+  ],
+  "SourceSystem": [
+   "authority_rank",
+   "name"
+  ],
+  "SourceRecord": [
+   "name",
+   "serial_seen",
+   "source_key"
+  ],
+  "StateVersion": [
+   "ended_at",
+   "name",
+   "started_at",
+   "state"
+  ],
+  "Location": [
+   "area_m2",
+   "decommissioned",
+   "elevation_m",
+   "height_m",
+   "location_type",
+   "name",
+   "siteid",
+   "status",
+   "storeroom",
+   "x_m",
+   "y_m",
+   "z_m"
+  ],
+  "AssetSystem": [
+   "name",
+   "siteid",
+   "system_category"
+  ],
+  "AssetMove": [
+   "moved_at",
+   "name",
+   "siteid"
+  ],
+  "JobPlan": [
+   "duration_hours",
+   "jpnum",
+   "name",
+   "siteid"
+  ],
+  "JobTask": [
+   "duration_hours",
+   "name",
+   "task_number"
+  ],
+  "PMSchedule": [
+   "frequency",
+   "frequency_unit",
+   "last_completed",
+   "meter_based",
+   "name",
+   "next_due",
+   "pmnum",
+   "siteid",
+   "status"
+  ],
+  "LabourLine": [
+   "craft",
+   "hours",
+   "laborcode",
+   "line_cost",
+   "name",
+   "siteid"
+  ],
+  "Meter": [
+   "meter_type",
+   "name",
+   "unit"
+  ],
+  "AssetMeter": [
+   "last_read_at",
+   "last_reading",
+   "name",
+   "siteid"
+  ],
+  "MeterReading": [
+   "name",
+   "read_at",
+   "reading",
+   "siteid"
+  ],
+  "Specification": [
+   "attribute",
+   "name",
+   "unit",
+   "value"
+  ],
+  "Item": [
+   "abc",
+   "commodity",
+   "consumable",
+   "item_kind",
+   "itemnum",
+   "name",
+   "order_unit",
+   "rotating"
+  ],
+  "InventoryBalance": [
+   "bin",
+   "curbal",
+   "eoq",
+   "issue_unit",
+   "name",
+   "physical_count",
+   "reorder_point",
+   "reorder_qty",
+   "reserved",
+   "siteid",
+   "unit_cost"
+  ],
+  "InventoryTransaction": [
+   "name",
+   "quantity",
+   "siteid",
+   "txn_date",
+   "txn_type",
+   "unit_cost"
+  ],
+  "IngestFile": [
+   "file_format",
+   "input_class",
+   "loaded_at",
+   "name",
+   "parser",
+   "rows",
+   "size_bytes",
+   "state",
+   "synthetic"
+  ]
+ },
+ "edge_props": [
+  [
+   "Advisory",
+   "AFFECTS_MODEL",
+   "AssetModel",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Advisory",
+   "AFFECTS_TECH",
+   "Technology",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "AgentIdentity",
+   "INVOKED",
+   "ToolCall",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "AgentIdentity",
+   "MAY_USE",
+   "Tool",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "AgentIdentity",
+   "PROPOSED",
+   "Recommendation",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "AgentIdentity",
+   "USES_MODEL",
+   "AIModel",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Alert",
+   "GROUPED_INTO",
+   "Incident",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Alert",
+   "RAISED_ON_ASSET",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Alert",
+   "RAISED_ON_NETWORK",
+   "NetworkDevice",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Alert",
+   "RAISED_ON_RACK",
+   "Rack",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Alert",
+   "RAISED_ON_SERVER",
+   "Server",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Answer",
+   "ASKED_BY",
+   "Person",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Answer",
+   "CITES",
+   "Fact",
+   [
+    "end_pos",
+    "loaded_at",
+    "rendered",
+    "source_file",
+    "start_pos"
+   ]
+  ],
+  [
+   "Application",
+   "CHARGED_TO",
+   "CostCentre",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Application",
+   "DELIVERS",
+   "BusinessService",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Application",
+   "DR_AT",
+   "Site",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Application",
+   "HAS_REPO",
+   "Repo",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Application",
+   "IN_WAVE",
+   "MigrationWave",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Application",
+   "LICENSED_UNDER",
+   "Licence",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Application",
+   "PART_OF",
+   "Enterprise",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Application",
+   "PRIMARY_AT",
+   "Site",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Application",
+   "PROVIDES_FUNCTION",
+   "ApplicationFunction",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Application",
+   "SUBJECT_TO",
+   "Regulation",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Application",
+   "SUPPORTS_CAPABILITY",
+   "Capability",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Approval",
+   "DECIDED_BY",
+   "Person",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Approval",
+   "DECIDES",
+   "ApprovalRequest",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "ApprovalRequest",
+   "ASSIGNED_TO",
+   "Team",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "ApprovalRequest",
+   "REQUESTED_BY",
+   "AgentIdentity",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "ApprovalRequest",
+   "REQUESTS",
+   "Change",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "ApprovalRequest",
+   "REQUESTS",
+   "Decision",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "ApprovalRequest",
+   "REQUESTS",
+   "Opportunity",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "ApprovalRequest",
+   "REQUESTS",
+   "PullRequest",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "ApprovalRequest",
+   "REQUESTS",
+   "Rollback",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "ApprovalRequest",
+   "REQUESTS",
+   "WorkOrder",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Asset",
+   "COMPONENT_OF",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Asset",
+   "CONNECTS",
+   "Asset",
+   [
+    "connection_type",
+    "loaded_at",
+    "port_from",
+    "port_to",
+    "source_file"
+   ]
+  ],
+  [
+   "Asset",
+   "COOLS_RACK",
+   "Rack",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Asset",
+   "COOLS_ROW",
+   "Row",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Asset",
+   "COVERED_BY",
+   "Warranty",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Asset",
+   "FEEDS",
+   "Asset",
+   [
+    "loaded_at",
+    "medium",
+    "normally_open",
+    "source_file"
+   ]
+  ],
+  [
+   "Asset",
+   "IN_GROUP",
+   "RedundancyGroup",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Asset",
+   "IN_SYSTEM",
+   "AssetSystem",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Asset",
+   "LOCATED_AT",
+   "Hall",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Asset",
+   "LOCATED_AT",
+   "Location",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Asset",
+   "LOCATED_AT",
+   "Site",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Asset",
+   "OF_CLASS",
+   "EquipmentClass",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Asset",
+   "OF_MODEL",
+   "AssetModel",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Asset",
+   "POWERS_RACK",
+   "Rack",
+   [
+    "loaded_at",
+    "side",
+    "source_file"
+   ]
+  ],
+  [
+   "Asset",
+   "REDUNDANT_WITH",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "AssetMeter",
+   "METER_ON",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "AssetMeter",
+   "OF_METER",
+   "Meter",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "AssetModel",
+   "SOLD_BY",
+   "Vendor",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "AssetMove",
+   "MOVED_FROM",
+   "Location",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "AssetMove",
+   "MOVED_TO",
+   "Location",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "AssetMove",
+   "MOVE_OF",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "AssetSystem",
+   "SYSTEM_AT",
+   "Site",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "AuditEvent",
+   "ACTOR",
+   "AgentIdentity",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "AuditEvent",
+   "ACTOR",
+   "Person",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "AuditEvent",
+   "RECORDS",
+   "Approval",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "AuditEvent",
+   "RECORDS",
+   "Review",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "BatchJob",
+   "READS",
+   "DbTable",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "BatchJob",
+   "RUNS_SYMBOL",
+   "Symbol",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "BatchJob",
+   "WRITES",
+   "DbTable",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Booking",
+   "BOOKED_ON",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "BusinessService",
+   "CONSUMED_BY",
+   "Enterprise",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "BusinessService",
+   "CONSUMED_BY",
+   "Tenant",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "BusinessService",
+   "SUPPORTS_PROCESS",
+   "BusinessProcess",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Capability",
+   "SUBCAPABILITY_OF",
+   "Capability",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "CarrierCircuit",
+   "SUPPLIED_BY",
+   "Vendor",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "CarrierCircuit",
+   "TERMINATES_AT",
+   "CloudRegion",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "CarrierCircuit",
+   "TERMINATES_AT",
+   "Site",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Change",
+   "MODIFIES",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Change",
+   "MODIFIES",
+   "Component",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Change",
+   "SCHEDULED_IN",
+   "ChangeWindow",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "ChangeWindow",
+   "WINDOW_AT",
+   "Site",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Chunk",
+   "CHUNK_OF",
+   "Document",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "CloudRegion",
+   "SUPPLIED_BY",
+   "Vendor",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "CloudResource",
+   "CHARGED_TO",
+   "CostCentre",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "CloudResource",
+   "HOSTED_IN",
+   "CloudAccount",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "CloudResource",
+   "IN_REGION",
+   "CloudRegion",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "CodeFile",
+   "DEFINES",
+   "Symbol",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "CodeFile",
+   "IN_REPO",
+   "Repo",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "CommissioningTest",
+   "TESTS",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Component",
+   "CALLS",
+   "Component",
+   [
+    "confidence",
+    "evidence",
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Component",
+   "CONSUMES_API",
+   "ApiEndpoint",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Component",
+   "DEPLOYED_AS",
+   "CloudResource",
+   [
+    "loaded_at",
+    "source_file",
+    "valid_from",
+    "valid_to"
+   ]
+  ],
+  [
+   "Component",
+   "DR_RUNS_ON",
+   "Server",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Component",
+   "EXPOSES",
+   "ApiEndpoint",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Component",
+   "PART_OF",
+   "Application",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Component",
+   "RUNS_ON",
+   "Cluster",
+   [
+    "loaded_at",
+    "source_file",
+    "valid_from",
+    "valid_to"
+   ]
+  ],
+  [
+   "Component",
+   "RUNS_ON",
+   "Server",
+   [
+    "loaded_at",
+    "source_file",
+    "valid_from",
+    "valid_to"
+   ]
+  ],
+  [
+   "Component",
+   "RUNS_ON",
+   "VirtualMachine",
+   [
+    "loaded_at",
+    "source_file",
+    "valid_from",
+    "valid_to"
+   ]
+  ],
+  [
+   "Component",
+   "STORES_IN",
+   "DataStore",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Component",
+   "USES_LIBRARY",
+   "Library",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Component",
+   "USES_TECH",
+   "Technology",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Contract",
+   "CONTRACT_AT",
+   "Site",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Contract",
+   "HAS_SLA",
+   "SLA",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Control",
+   "SATISFIES",
+   "Obligation",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "CostCentre",
+   "BELONGS_TO",
+   "Enterprise",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "DataStore",
+   "HOLDS",
+   "DataCategory",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "DataStore",
+   "HOSTED_ON",
+   "CloudResource",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "DataStore",
+   "HOSTED_ON",
+   "VirtualMachine",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "DataStore",
+   "HOSTED_ON",
+   "Volume",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "DataStore",
+   "REPLICATES_TO",
+   "DataStore",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "DbTable",
+   "TABLE_IN",
+   "DataStore",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Decision",
+   "DECIDES_ON",
+   "Application",
+   [
+    "loaded_at",
+    "source_file",
+    "valid_from",
+    "valid_to"
+   ]
+  ],
+  [
+   "Deployment",
+   "CAUSED",
+   "Incident",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Deployment",
+   "OF_COMPONENT",
+   "Component",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Document",
+   "DESCRIBES",
+   "Application",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Document",
+   "DESCRIBES",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Document",
+   "DESCRIBES",
+   "AssetModel",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Document",
+   "DESCRIBES",
+   "AssetSystem",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Document",
+   "DESCRIBES",
+   "Location",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Document",
+   "DESCRIBES",
+   "Runbook",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "EquipmentClass",
+   "CLASS_PARENT",
+   "EquipmentClass",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Evidence",
+   "EVIDENCES",
+   "Control",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Evidence",
+   "EVIDENCE_FOR",
+   "Application",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Exception",
+   "WAIVES",
+   "Finding",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Fact",
+   "ABOUT",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Fact",
+   "ABOUT",
+   "BusinessService",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Fact",
+   "ABOUT",
+   "Change",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Fact",
+   "ABOUT",
+   "Gate",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Fact",
+   "ABOUT",
+   "Hall",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Fact",
+   "ABOUT",
+   "MeasureValue",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Fact",
+   "ABOUT",
+   "Opportunity",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Fact",
+   "DERIVED_FROM",
+   "Fact",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Fact",
+   "SUPERSEDES",
+   "Fact",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "FailureMode",
+   "APPLIES_TO_MODEL",
+   "AssetModel",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "FailureMode",
+   "FAILURE_PARENT",
+   "FailureMode",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Finding",
+   "BREACHES",
+   "ArchitectureRule",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Finding",
+   "FINDING_ON",
+   "Application",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Finding",
+   "FINDING_ON",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Finding",
+   "FINDING_ON",
+   "Server",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Forecast",
+   "FORECAST_FOR",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Forecast",
+   "FORECAST_FOR",
+   "Hall",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "FreezePeriod",
+   "FREEZES",
+   "BusinessService",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "FreezePeriod",
+   "FREEZES",
+   "Tenant",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Gate",
+   "RUNS_IN",
+   "Pipeline",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "GateResult",
+   "FOR_RUN",
+   "PipelineRun",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "GateResult",
+   "MISSED",
+   "Incident",
+   [
+    "loaded_at",
+    "rule",
+    "source_file"
+   ]
+  ],
+  [
+   "GateResult",
+   "OF_GATE",
+   "Gate",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Hall",
+   "HALL_HAS_ROW",
+   "Row",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Hall",
+   "HALL_IN",
+   "Location",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Hall",
+   "IN_ZONE",
+   "Zone",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Incident",
+   "AFFECTS_APP",
+   "Application",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Incident",
+   "AFFECTS_SERVICE",
+   "BusinessService",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Incident",
+   "HAS_FAILURE_MODE",
+   "FailureMode",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Incident",
+   "ROOT_CAUSE",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "InventoryBalance",
+   "BALANCE_OF",
+   "Item",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "InventoryBalance",
+   "HELD_AT",
+   "Location",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "InventoryTransaction",
+   "ISSUED_TO",
+   "WorkOrder",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "InventoryTransaction",
+   "TXN_ON",
+   "InventoryBalance",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Item",
+   "SPARE_FOR",
+   "AssetModel",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Item",
+   "SUPPLIED_BY",
+   "Vendor",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "JobPlan",
+   "NEEDS_ITEM",
+   "Item",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "JobPlan",
+   "PLAN_FOR",
+   "AssetModel",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "JobTask",
+   "NEEDS_ITEM",
+   "Item",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "JobTask",
+   "PRIOR_TASK",
+   "JobTask",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "JobTask",
+   "TASK_OF",
+   "JobPlan",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "KPIObservation",
+   "MEASURED_AS",
+   "KPIDefinition",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "KPIObservation",
+   "OBSERVATION_OF",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "KPIObservation",
+   "OBSERVATION_OF",
+   "BusinessService",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "KPIObservation",
+   "OBSERVATION_OF",
+   "Hall",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "LabourLine",
+   "BOOKED_BY",
+   "Person",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "LabourLine",
+   "LABOUR_ON",
+   "WorkOrder",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Licence",
+   "SOLD_BY",
+   "Vendor",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Location",
+   "FEEDS",
+   "Location",
+   [
+    "loaded_at",
+    "medium",
+    "normally_open",
+    "source_file"
+   ]
+  ],
+  [
+   "Location",
+   "IN_SYSTEM",
+   "AssetSystem",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Location",
+   "IN_ZONE",
+   "Zone",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Location",
+   "LOCATION_IN",
+   "Location",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Location",
+   "LOCATION_IN",
+   "Site",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Location",
+   "STORE_SERVES",
+   "Location",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "LogSource",
+   "LOGS_FROM",
+   "Component",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "LogSource",
+   "LOGS_FROM",
+   "NetworkDevice",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "MaintenanceRecord",
+   "MAINTAINS",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "MeasureValue",
+   "FOR_ENTERPRISE",
+   "Enterprise",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "MeasureValue",
+   "OF_MEASURE",
+   "Measure",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "MeterReading",
+   "READING_OF",
+   "AssetMeter",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "NetworkDevice",
+   "CONNECTED_TO",
+   "NetworkDevice",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "NetworkDevice",
+   "INSTALLED_IN",
+   "Rack",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "NetworkDevice",
+   "IN_GROUP",
+   "RedundancyGroup",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "NetworkDevice",
+   "USES_CIRCUIT",
+   "CarrierCircuit",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Obligation",
+   "APPLIES_TO",
+   "Application",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "OnCall",
+   "COVERS",
+   "Team",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "OnCall",
+   "STAFFED_BY",
+   "Person",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Opportunity",
+   "FOR_ENTERPRISE",
+   "Enterprise",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Opportunity",
+   "IMPROVES",
+   "Measure",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "PMSchedule",
+   "PM_FOR",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "PMSchedule",
+   "PM_FOR",
+   "Location",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "PMSchedule",
+   "TRIGGERED_BY",
+   "AssetMeter",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "PMSchedule",
+   "USES_PLAN",
+   "JobPlan",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Person",
+   "HAS_ROLE",
+   "Role",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Person",
+   "MEMBER_OF",
+   "Team",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Person",
+   "WORKS_FOR",
+   "Vendor",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Pipeline",
+   "BUILDS",
+   "Component",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "PipelineRun",
+   "PRODUCED",
+   "Deployment",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "PipelineRun",
+   "RUN_OF",
+   "Pipeline",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Point",
+   "POINT_OF",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Point",
+   "POINT_OF",
+   "NetworkDevice",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Point",
+   "POINT_OF",
+   "Rack",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Point",
+   "POINT_OF",
+   "Server",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Problem",
+   "PROBLEM_OF",
+   "Incident",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "ProposedLink",
+   "LINK_FROM",
+   "Component",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "ProposedLink",
+   "LINK_TO",
+   "Component",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "ProposedLink",
+   "LINK_TO",
+   "Server",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "PullRequest",
+   "CHANGES_FILE",
+   "CodeFile",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Rack",
+   "CHARGED_TO",
+   "CostCentre",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Rack",
+   "IN_SYSTEM",
+   "AssetSystem",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Rack",
+   "IN_ZONE",
+   "Zone",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Rack",
+   "LOCATED_AT",
+   "Location",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Recommendation",
+   "BASED_ON",
+   "Fact",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Recommendation",
+   "BASED_ON",
+   "Forecast",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Recommendation",
+   "LEADS_TO",
+   "WorkOrder",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Regulation",
+   "IMPOSES",
+   "Obligation",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "ReplayRun",
+   "REPLAYS",
+   "PullRequest",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Repo",
+   "BUILT_WITH",
+   "Technology",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Repo",
+   "USES_LIBRARY",
+   "Library",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Reservation",
+   "RESERVED_FOR",
+   "Tenant",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Reservation",
+   "RESERVES",
+   "Rack",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Review",
+   "REVIEWED_BY",
+   "Person",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Review",
+   "REVIEWS",
+   "ProposedLink",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Risk",
+   "RISK_ON",
+   "Application",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Risk",
+   "RISK_ON",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Risk",
+   "RISK_ON",
+   "Site",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Role",
+   "SCOPED_TO",
+   "Enterprise",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Role",
+   "SCOPED_TO",
+   "Site",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Rollback",
+   "ROLLS_BACK",
+   "Deployment",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Row",
+   "ROW_HAS_RACK",
+   "Rack",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "RunbookStep",
+   "STEP_OF",
+   "Runbook",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "SLA",
+   "SLA_FOR",
+   "BusinessService",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "SLO",
+   "SLO_FOR",
+   "BusinessService",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Sensor",
+   "ATTACHED_TO",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Sensor",
+   "ATTACHED_TO",
+   "Rack",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Sensor",
+   "EMITS",
+   "Point",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Server",
+   "CONNECTED_TO",
+   "NetworkDevice",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Server",
+   "INSTALLED_IN",
+   "Rack",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Server",
+   "MEMBER_OF_CLUSTER",
+   "Cluster",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Site",
+   "PRICED_BY",
+   "Tariff",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Site",
+   "SITE_HAS_HALL",
+   "Hall",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Snag",
+   "ASSIGNED_VENDOR",
+   "Vendor",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Snag",
+   "FOUND_BY",
+   "CommissioningTest",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Snag",
+   "SNAG_ON",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Snag",
+   "SNAG_ON",
+   "AssetSystem",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Snag",
+   "SNAG_ON",
+   "Location",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Snag",
+   "SNAG_ON",
+   "Rack",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "SourceRecord",
+   "FROM_SYSTEM",
+   "SourceSystem",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "SourceRecord",
+   "IDENTIFIES",
+   "Application",
+   [
+    "confidence",
+    "loaded_at",
+    "match_rule",
+    "source_file"
+   ]
+  ],
+  [
+   "SourceRecord",
+   "IDENTIFIES",
+   "Asset",
+   [
+    "confidence",
+    "loaded_at",
+    "match_rule",
+    "source_file"
+   ]
+  ],
+  [
+   "SourceRecord",
+   "IDENTIFIES",
+   "Item",
+   [
+    "confidence",
+    "loaded_at",
+    "match_rule",
+    "source_file"
+   ]
+  ],
+  [
+   "SourceRecord",
+   "IDENTIFIES",
+   "Location",
+   [
+    "confidence",
+    "loaded_at",
+    "match_rule",
+    "source_file"
+   ]
+  ],
+  [
+   "SourceRecord",
+   "IDENTIFIES",
+   "NetworkDevice",
+   [
+    "confidence",
+    "loaded_at",
+    "match_rule",
+    "source_file"
+   ]
+  ],
+  [
+   "SourceRecord",
+   "IDENTIFIES",
+   "Rack",
+   [
+    "confidence",
+    "loaded_at",
+    "match_rule",
+    "source_file"
+   ]
+  ],
+  [
+   "SourceRecord",
+   "IDENTIFIES",
+   "Server",
+   [
+    "confidence",
+    "loaded_at",
+    "match_rule",
+    "source_file"
+   ]
+  ],
+  [
+   "SourceRecord",
+   "IDENTIFIES",
+   "WorkOrder",
+   [
+    "confidence",
+    "loaded_at",
+    "match_rule",
+    "source_file"
+   ]
+  ],
+  [
+   "SourceRecord",
+   "IN_FILE",
+   "IngestFile",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "SparePart",
+   "PART_FOR",
+   "AssetModel",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "SparePart",
+   "STOCKED_AT",
+   "Site",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "SparePart",
+   "SUPPLIED_BY",
+   "Vendor",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Specification",
+   "SPEC_OF",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Specification",
+   "SPEC_OF",
+   "AssetModel",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Specification",
+   "SPEC_OF",
+   "Location",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Standard",
+   "GOVERNS_PRODUCT",
+   "Technology",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "StateVersion",
+   "STATE_OF",
+   "Application",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "StateVersion",
+   "STATE_OF",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "StateVersion",
+   "STATE_OF",
+   "Server",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "StorageSystem",
+   "CONNECTED_TO",
+   "NetworkDevice",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "StorageSystem",
+   "INSTALLED_IN",
+   "Rack",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Symbol",
+   "CALLS_SYMBOL",
+   "Symbol",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Symbol",
+   "IMPLEMENTS",
+   "BusinessRule",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Symbol",
+   "READS",
+   "DbTable",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Symbol",
+   "WRITES",
+   "DbTable",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Target",
+   "FOR_MEASURE",
+   "Measure",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Team",
+   "OWNS",
+   "Application",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Team",
+   "OWNS",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Team",
+   "OWNS",
+   "BusinessService",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Team",
+   "OWNS",
+   "DataStore",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Team",
+   "OWNS",
+   "Gate",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Team",
+   "OWNS",
+   "NetworkDevice",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Team",
+   "OWNS",
+   "Opportunity",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Team",
+   "OWNS",
+   "Pipeline",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Team",
+   "OWNS",
+   "Runbook",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Team",
+   "OWNS",
+   "StorageSystem",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Technology",
+   "SOLD_BY",
+   "Vendor",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Tenant",
+   "HAS_CONTRACT",
+   "Contract",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Tenant",
+   "IS_ENTERPRISE",
+   "Enterprise",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Tenant",
+   "LEASES",
+   "Rack",
+   [
+    "loaded_at",
+    "source_file",
+    "valid_from",
+    "valid_to"
+   ]
+  ],
+  [
+   "TestSuite",
+   "VERIFIES",
+   "BusinessRule",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Threshold",
+   "LIMITS",
+   "KPIDefinition",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "VirtualMachine",
+   "RUNS_ON",
+   "Server",
+   [
+    "loaded_at",
+    "source_file",
+    "valid_from",
+    "valid_to"
+   ]
+  ],
+  [
+   "Volume",
+   "ALLOCATED_FROM",
+   "StorageSystem",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Vulnerability",
+   "AFFECTS_LIB",
+   "Library",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Vulnerability",
+   "AFFECTS_TECH",
+   "Technology",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "Warranty",
+   "WARRANTY_FROM",
+   "Vendor",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "WorkOrder",
+   "ADDRESSES",
+   "Forecast",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "WorkOrder",
+   "FROM_PM",
+   "PMSchedule",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "WorkOrder",
+   "NEEDS_PART",
+   "SparePart",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "WorkOrder",
+   "PARENT_WO",
+   "WorkOrder",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "WorkOrder",
+   "REPORTS_FAILURE",
+   "FailureMode",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "WorkOrder",
+   "TARGETS",
+   "Asset",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ],
+  [
+   "WorkOrder",
+   "TARGETS",
+   "Location",
+   [
+    "loaded_at",
+    "source_file"
+   ]
+  ]
+ ],
+ "relationships": [
+  [
+   "Advisory",
+   "AFFECTS_MODEL",
+   "AssetModel"
+  ],
+  [
+   "Advisory",
+   "AFFECTS_TECH",
+   "Technology"
+  ],
+  [
+   "AgentIdentity",
+   "INVOKED",
+   "ToolCall"
+  ],
+  [
+   "AgentIdentity",
+   "MAY_USE",
+   "Tool"
+  ],
+  [
+   "AgentIdentity",
+   "PROPOSED",
+   "Recommendation"
+  ],
+  [
+   "AgentIdentity",
+   "USES_MODEL",
+   "AIModel"
+  ],
+  [
+   "Alert",
+   "GROUPED_INTO",
+   "Incident"
+  ],
+  [
+   "Alert",
+   "RAISED_ON_ASSET",
+   "Asset"
+  ],
+  [
+   "Alert",
+   "RAISED_ON_NETWORK",
+   "NetworkDevice"
+  ],
+  [
+   "Alert",
+   "RAISED_ON_RACK",
+   "Rack"
+  ],
+  [
+   "Alert",
+   "RAISED_ON_SERVER",
+   "Server"
+  ],
+  [
+   "Answer",
+   "ASKED_BY",
+   "Person"
+  ],
+  [
+   "Answer",
+   "CITES",
+   "Fact"
+  ],
+  [
+   "Application",
+   "CHARGED_TO",
+   "CostCentre"
+  ],
+  [
+   "Application",
+   "DELIVERS",
+   "BusinessService"
+  ],
+  [
+   "Application",
+   "DR_AT",
+   "Site"
+  ],
+  [
+   "Application",
+   "HAS_REPO",
+   "Repo"
+  ],
+  [
+   "Application",
+   "IN_WAVE",
+   "MigrationWave"
+  ],
+  [
+   "Application",
+   "LICENSED_UNDER",
+   "Licence"
+  ],
+  [
+   "Application",
+   "PART_OF",
+   "Enterprise"
+  ],
+  [
+   "Application",
+   "PRIMARY_AT",
+   "Site"
+  ],
+  [
+   "Application",
+   "PROVIDES_FUNCTION",
+   "ApplicationFunction"
+  ],
+  [
+   "Application",
+   "SUBJECT_TO",
+   "Regulation"
+  ],
+  [
+   "Application",
+   "SUPPORTS_CAPABILITY",
+   "Capability"
+  ],
+  [
+   "Approval",
+   "DECIDED_BY",
+   "Person"
+  ],
+  [
+   "Approval",
+   "DECIDES",
+   "ApprovalRequest"
+  ],
+  [
+   "ApprovalRequest",
+   "ASSIGNED_TO",
+   "Team"
+  ],
+  [
+   "ApprovalRequest",
+   "REQUESTED_BY",
+   "AgentIdentity"
+  ],
+  [
+   "ApprovalRequest",
+   "REQUESTS",
+   "Change"
+  ],
+  [
+   "ApprovalRequest",
+   "REQUESTS",
+   "Decision"
+  ],
+  [
+   "ApprovalRequest",
+   "REQUESTS",
+   "Opportunity"
+  ],
+  [
+   "ApprovalRequest",
+   "REQUESTS",
+   "PullRequest"
+  ],
+  [
+   "ApprovalRequest",
+   "REQUESTS",
+   "Rollback"
+  ],
+  [
+   "ApprovalRequest",
+   "REQUESTS",
+   "WorkOrder"
+  ],
+  [
+   "Asset",
+   "COMPONENT_OF",
+   "Asset"
+  ],
+  [
+   "Asset",
+   "CONNECTS",
+   "Asset"
+  ],
+  [
+   "Asset",
+   "COOLS_RACK",
+   "Rack"
+  ],
+  [
+   "Asset",
+   "COOLS_ROW",
+   "Row"
+  ],
+  [
+   "Asset",
+   "COVERED_BY",
+   "Warranty"
+  ],
+  [
+   "Asset",
+   "FEEDS",
+   "Asset"
+  ],
+  [
+   "Asset",
+   "IN_GROUP",
+   "RedundancyGroup"
+  ],
+  [
+   "Asset",
+   "IN_SYSTEM",
+   "AssetSystem"
+  ],
+  [
+   "Asset",
+   "LOCATED_AT",
+   "Hall"
+  ],
+  [
+   "Asset",
+   "LOCATED_AT",
+   "Location"
+  ],
+  [
+   "Asset",
+   "LOCATED_AT",
+   "Site"
+  ],
+  [
+   "Asset",
+   "OF_CLASS",
+   "EquipmentClass"
+  ],
+  [
+   "Asset",
+   "OF_MODEL",
+   "AssetModel"
+  ],
+  [
+   "Asset",
+   "POWERS_RACK",
+   "Rack"
+  ],
+  [
+   "Asset",
+   "REDUNDANT_WITH",
+   "Asset"
+  ],
+  [
+   "AssetMeter",
+   "METER_ON",
+   "Asset"
+  ],
+  [
+   "AssetMeter",
+   "OF_METER",
+   "Meter"
+  ],
+  [
+   "AssetModel",
+   "SOLD_BY",
+   "Vendor"
+  ],
+  [
+   "AssetMove",
+   "MOVED_FROM",
+   "Location"
+  ],
+  [
+   "AssetMove",
+   "MOVED_TO",
+   "Location"
+  ],
+  [
+   "AssetMove",
+   "MOVE_OF",
+   "Asset"
+  ],
+  [
+   "AssetSystem",
+   "SYSTEM_AT",
+   "Site"
+  ],
+  [
+   "AuditEvent",
+   "ACTOR",
+   "AgentIdentity"
+  ],
+  [
+   "AuditEvent",
+   "ACTOR",
+   "Person"
+  ],
+  [
+   "AuditEvent",
+   "RECORDS",
+   "Approval"
+  ],
+  [
+   "AuditEvent",
+   "RECORDS",
+   "Review"
+  ],
+  [
+   "BatchJob",
+   "READS",
+   "DbTable"
+  ],
+  [
+   "BatchJob",
+   "RUNS_SYMBOL",
+   "Symbol"
+  ],
+  [
+   "BatchJob",
+   "WRITES",
+   "DbTable"
+  ],
+  [
+   "Booking",
+   "BOOKED_ON",
+   "Asset"
+  ],
+  [
+   "BusinessService",
+   "CONSUMED_BY",
+   "Enterprise"
+  ],
+  [
+   "BusinessService",
+   "CONSUMED_BY",
+   "Tenant"
+  ],
+  [
+   "BusinessService",
+   "SUPPORTS_PROCESS",
+   "BusinessProcess"
+  ],
+  [
+   "Capability",
+   "SUBCAPABILITY_OF",
+   "Capability"
+  ],
+  [
+   "CarrierCircuit",
+   "SUPPLIED_BY",
+   "Vendor"
+  ],
+  [
+   "CarrierCircuit",
+   "TERMINATES_AT",
+   "CloudRegion"
+  ],
+  [
+   "CarrierCircuit",
+   "TERMINATES_AT",
+   "Site"
+  ],
+  [
+   "Change",
+   "MODIFIES",
+   "Asset"
+  ],
+  [
+   "Change",
+   "MODIFIES",
+   "Component"
+  ],
+  [
+   "Change",
+   "SCHEDULED_IN",
+   "ChangeWindow"
+  ],
+  [
+   "ChangeWindow",
+   "WINDOW_AT",
+   "Site"
+  ],
+  [
+   "Chunk",
+   "CHUNK_OF",
+   "Document"
+  ],
+  [
+   "CloudRegion",
+   "SUPPLIED_BY",
+   "Vendor"
+  ],
+  [
+   "CloudResource",
+   "CHARGED_TO",
+   "CostCentre"
+  ],
+  [
+   "CloudResource",
+   "HOSTED_IN",
+   "CloudAccount"
+  ],
+  [
+   "CloudResource",
+   "IN_REGION",
+   "CloudRegion"
+  ],
+  [
+   "CodeFile",
+   "DEFINES",
+   "Symbol"
+  ],
+  [
+   "CodeFile",
+   "IN_REPO",
+   "Repo"
+  ],
+  [
+   "CommissioningTest",
+   "TESTS",
+   "Asset"
+  ],
+  [
+   "Component",
+   "CALLS",
+   "Component"
+  ],
+  [
+   "Component",
+   "CONSUMES_API",
+   "ApiEndpoint"
+  ],
+  [
+   "Component",
+   "DEPLOYED_AS",
+   "CloudResource"
+  ],
+  [
+   "Component",
+   "DR_RUNS_ON",
+   "Server"
+  ],
+  [
+   "Component",
+   "EXPOSES",
+   "ApiEndpoint"
+  ],
+  [
+   "Component",
+   "PART_OF",
+   "Application"
+  ],
+  [
+   "Component",
+   "RUNS_ON",
+   "Cluster"
+  ],
+  [
+   "Component",
+   "RUNS_ON",
+   "Server"
+  ],
+  [
+   "Component",
+   "RUNS_ON",
+   "VirtualMachine"
+  ],
+  [
+   "Component",
+   "STORES_IN",
+   "DataStore"
+  ],
+  [
+   "Component",
+   "USES_LIBRARY",
+   "Library"
+  ],
+  [
+   "Component",
+   "USES_TECH",
+   "Technology"
+  ],
+  [
+   "Contract",
+   "CONTRACT_AT",
+   "Site"
+  ],
+  [
+   "Contract",
+   "HAS_SLA",
+   "SLA"
+  ],
+  [
+   "Control",
+   "SATISFIES",
+   "Obligation"
+  ],
+  [
+   "CostCentre",
+   "BELONGS_TO",
+   "Enterprise"
+  ],
+  [
+   "DataStore",
+   "HOLDS",
+   "DataCategory"
+  ],
+  [
+   "DataStore",
+   "HOSTED_ON",
+   "CloudResource"
+  ],
+  [
+   "DataStore",
+   "HOSTED_ON",
+   "VirtualMachine"
+  ],
+  [
+   "DataStore",
+   "HOSTED_ON",
+   "Volume"
+  ],
+  [
+   "DataStore",
+   "REPLICATES_TO",
+   "DataStore"
+  ],
+  [
+   "DbTable",
+   "TABLE_IN",
+   "DataStore"
+  ],
+  [
+   "Decision",
+   "DECIDES_ON",
+   "Application"
+  ],
+  [
+   "Deployment",
+   "CAUSED",
+   "Incident"
+  ],
+  [
+   "Deployment",
+   "OF_COMPONENT",
+   "Component"
+  ],
+  [
+   "Document",
+   "DESCRIBES",
+   "Application"
+  ],
+  [
+   "Document",
+   "DESCRIBES",
+   "Asset"
+  ],
+  [
+   "Document",
+   "DESCRIBES",
+   "AssetModel"
+  ],
+  [
+   "Document",
+   "DESCRIBES",
+   "AssetSystem"
+  ],
+  [
+   "Document",
+   "DESCRIBES",
+   "Location"
+  ],
+  [
+   "Document",
+   "DESCRIBES",
+   "Runbook"
+  ],
+  [
+   "EquipmentClass",
+   "CLASS_PARENT",
+   "EquipmentClass"
+  ],
+  [
+   "Evidence",
+   "EVIDENCES",
+   "Control"
+  ],
+  [
+   "Evidence",
+   "EVIDENCE_FOR",
+   "Application"
+  ],
+  [
+   "Exception",
+   "WAIVES",
+   "Finding"
+  ],
+  [
+   "Fact",
+   "ABOUT",
+   "Asset"
+  ],
+  [
+   "Fact",
+   "ABOUT",
+   "BusinessService"
+  ],
+  [
+   "Fact",
+   "ABOUT",
+   "Change"
+  ],
+  [
+   "Fact",
+   "ABOUT",
+   "Gate"
+  ],
+  [
+   "Fact",
+   "ABOUT",
+   "Hall"
+  ],
+  [
+   "Fact",
+   "ABOUT",
+   "MeasureValue"
+  ],
+  [
+   "Fact",
+   "ABOUT",
+   "Opportunity"
+  ],
+  [
+   "Fact",
+   "DERIVED_FROM",
+   "Fact"
+  ],
+  [
+   "Fact",
+   "SUPERSEDES",
+   "Fact"
+  ],
+  [
+   "FailureMode",
+   "APPLIES_TO_MODEL",
+   "AssetModel"
+  ],
+  [
+   "FailureMode",
+   "FAILURE_PARENT",
+   "FailureMode"
+  ],
+  [
+   "Finding",
+   "BREACHES",
+   "ArchitectureRule"
+  ],
+  [
+   "Finding",
+   "FINDING_ON",
+   "Application"
+  ],
+  [
+   "Finding",
+   "FINDING_ON",
+   "Asset"
+  ],
+  [
+   "Finding",
+   "FINDING_ON",
+   "Server"
+  ],
+  [
+   "Forecast",
+   "FORECAST_FOR",
+   "Asset"
+  ],
+  [
+   "Forecast",
+   "FORECAST_FOR",
+   "Hall"
+  ],
+  [
+   "FreezePeriod",
+   "FREEZES",
+   "BusinessService"
+  ],
+  [
+   "FreezePeriod",
+   "FREEZES",
+   "Tenant"
+  ],
+  [
+   "Gate",
+   "RUNS_IN",
+   "Pipeline"
+  ],
+  [
+   "GateResult",
+   "FOR_RUN",
+   "PipelineRun"
+  ],
+  [
+   "GateResult",
+   "MISSED",
+   "Incident"
+  ],
+  [
+   "GateResult",
+   "OF_GATE",
+   "Gate"
+  ],
+  [
+   "Hall",
+   "HALL_HAS_ROW",
+   "Row"
+  ],
+  [
+   "Hall",
+   "HALL_IN",
+   "Location"
+  ],
+  [
+   "Hall",
+   "IN_ZONE",
+   "Zone"
+  ],
+  [
+   "Incident",
+   "AFFECTS_APP",
+   "Application"
+  ],
+  [
+   "Incident",
+   "AFFECTS_SERVICE",
+   "BusinessService"
+  ],
+  [
+   "Incident",
+   "HAS_FAILURE_MODE",
+   "FailureMode"
+  ],
+  [
+   "Incident",
+   "ROOT_CAUSE",
+   "Asset"
+  ],
+  [
+   "InventoryBalance",
+   "BALANCE_OF",
+   "Item"
+  ],
+  [
+   "InventoryBalance",
+   "HELD_AT",
+   "Location"
+  ],
+  [
+   "InventoryTransaction",
+   "ISSUED_TO",
+   "WorkOrder"
+  ],
+  [
+   "InventoryTransaction",
+   "TXN_ON",
+   "InventoryBalance"
+  ],
+  [
+   "Item",
+   "SPARE_FOR",
+   "AssetModel"
+  ],
+  [
+   "Item",
+   "SUPPLIED_BY",
+   "Vendor"
+  ],
+  [
+   "JobPlan",
+   "NEEDS_ITEM",
+   "Item"
+  ],
+  [
+   "JobPlan",
+   "PLAN_FOR",
+   "AssetModel"
+  ],
+  [
+   "JobTask",
+   "NEEDS_ITEM",
+   "Item"
+  ],
+  [
+   "JobTask",
+   "PRIOR_TASK",
+   "JobTask"
+  ],
+  [
+   "JobTask",
+   "TASK_OF",
+   "JobPlan"
+  ],
+  [
+   "KPIObservation",
+   "MEASURED_AS",
+   "KPIDefinition"
+  ],
+  [
+   "KPIObservation",
+   "OBSERVATION_OF",
+   "Asset"
+  ],
+  [
+   "KPIObservation",
+   "OBSERVATION_OF",
+   "BusinessService"
+  ],
+  [
+   "KPIObservation",
+   "OBSERVATION_OF",
+   "Hall"
+  ],
+  [
+   "LabourLine",
+   "BOOKED_BY",
+   "Person"
+  ],
+  [
+   "LabourLine",
+   "LABOUR_ON",
+   "WorkOrder"
+  ],
+  [
+   "Licence",
+   "SOLD_BY",
+   "Vendor"
+  ],
+  [
+   "Location",
+   "FEEDS",
+   "Location"
+  ],
+  [
+   "Location",
+   "IN_SYSTEM",
+   "AssetSystem"
+  ],
+  [
+   "Location",
+   "IN_ZONE",
+   "Zone"
+  ],
+  [
+   "Location",
+   "LOCATION_IN",
+   "Location"
+  ],
+  [
+   "Location",
+   "LOCATION_IN",
+   "Site"
+  ],
+  [
+   "Location",
+   "STORE_SERVES",
+   "Location"
+  ],
+  [
+   "LogSource",
+   "LOGS_FROM",
+   "Component"
+  ],
+  [
+   "LogSource",
+   "LOGS_FROM",
+   "NetworkDevice"
+  ],
+  [
+   "MaintenanceRecord",
+   "MAINTAINS",
+   "Asset"
+  ],
+  [
+   "MeasureValue",
+   "FOR_ENTERPRISE",
+   "Enterprise"
+  ],
+  [
+   "MeasureValue",
+   "OF_MEASURE",
+   "Measure"
+  ],
+  [
+   "MeterReading",
+   "READING_OF",
+   "AssetMeter"
+  ],
+  [
+   "NetworkDevice",
+   "CONNECTED_TO",
+   "NetworkDevice"
+  ],
+  [
+   "NetworkDevice",
+   "INSTALLED_IN",
+   "Rack"
+  ],
+  [
+   "NetworkDevice",
+   "IN_GROUP",
+   "RedundancyGroup"
+  ],
+  [
+   "NetworkDevice",
+   "USES_CIRCUIT",
+   "CarrierCircuit"
+  ],
+  [
+   "Obligation",
+   "APPLIES_TO",
+   "Application"
+  ],
+  [
+   "OnCall",
+   "COVERS",
+   "Team"
+  ],
+  [
+   "OnCall",
+   "STAFFED_BY",
+   "Person"
+  ],
+  [
+   "Opportunity",
+   "FOR_ENTERPRISE",
+   "Enterprise"
+  ],
+  [
+   "Opportunity",
+   "IMPROVES",
+   "Measure"
+  ],
+  [
+   "PMSchedule",
+   "PM_FOR",
+   "Asset"
+  ],
+  [
+   "PMSchedule",
+   "PM_FOR",
+   "Location"
+  ],
+  [
+   "PMSchedule",
+   "TRIGGERED_BY",
+   "AssetMeter"
+  ],
+  [
+   "PMSchedule",
+   "USES_PLAN",
+   "JobPlan"
+  ],
+  [
+   "Person",
+   "HAS_ROLE",
+   "Role"
+  ],
+  [
+   "Person",
+   "MEMBER_OF",
+   "Team"
+  ],
+  [
+   "Person",
+   "WORKS_FOR",
+   "Vendor"
+  ],
+  [
+   "Pipeline",
+   "BUILDS",
+   "Component"
+  ],
+  [
+   "PipelineRun",
+   "PRODUCED",
+   "Deployment"
+  ],
+  [
+   "PipelineRun",
+   "RUN_OF",
+   "Pipeline"
+  ],
+  [
+   "Point",
+   "POINT_OF",
+   "Asset"
+  ],
+  [
+   "Point",
+   "POINT_OF",
+   "NetworkDevice"
+  ],
+  [
+   "Point",
+   "POINT_OF",
+   "Rack"
+  ],
+  [
+   "Point",
+   "POINT_OF",
+   "Server"
+  ],
+  [
+   "Problem",
+   "PROBLEM_OF",
+   "Incident"
+  ],
+  [
+   "ProposedLink",
+   "LINK_FROM",
+   "Component"
+  ],
+  [
+   "ProposedLink",
+   "LINK_TO",
+   "Component"
+  ],
+  [
+   "ProposedLink",
+   "LINK_TO",
+   "Server"
+  ],
+  [
+   "PullRequest",
+   "CHANGES_FILE",
+   "CodeFile"
+  ],
+  [
+   "Rack",
+   "CHARGED_TO",
+   "CostCentre"
+  ],
+  [
+   "Rack",
+   "IN_SYSTEM",
+   "AssetSystem"
+  ],
+  [
+   "Rack",
+   "IN_ZONE",
+   "Zone"
+  ],
+  [
+   "Rack",
+   "LOCATED_AT",
+   "Location"
+  ],
+  [
+   "Recommendation",
+   "BASED_ON",
+   "Fact"
+  ],
+  [
+   "Recommendation",
+   "BASED_ON",
+   "Forecast"
+  ],
+  [
+   "Recommendation",
+   "LEADS_TO",
+   "WorkOrder"
+  ],
+  [
+   "Regulation",
+   "IMPOSES",
+   "Obligation"
+  ],
+  [
+   "ReplayRun",
+   "REPLAYS",
+   "PullRequest"
+  ],
+  [
+   "Repo",
+   "BUILT_WITH",
+   "Technology"
+  ],
+  [
+   "Repo",
+   "USES_LIBRARY",
+   "Library"
+  ],
+  [
+   "Reservation",
+   "RESERVED_FOR",
+   "Tenant"
+  ],
+  [
+   "Reservation",
+   "RESERVES",
+   "Rack"
+  ],
+  [
+   "Review",
+   "REVIEWED_BY",
+   "Person"
+  ],
+  [
+   "Review",
+   "REVIEWS",
+   "ProposedLink"
+  ],
+  [
+   "Risk",
+   "RISK_ON",
+   "Application"
+  ],
+  [
+   "Risk",
+   "RISK_ON",
+   "Asset"
+  ],
+  [
+   "Risk",
+   "RISK_ON",
+   "Site"
+  ],
+  [
+   "Role",
+   "SCOPED_TO",
+   "Enterprise"
+  ],
+  [
+   "Role",
+   "SCOPED_TO",
+   "Site"
+  ],
+  [
+   "Rollback",
+   "ROLLS_BACK",
+   "Deployment"
+  ],
+  [
+   "Row",
+   "ROW_HAS_RACK",
+   "Rack"
+  ],
+  [
+   "RunbookStep",
+   "STEP_OF",
+   "Runbook"
+  ],
+  [
+   "SLA",
+   "SLA_FOR",
+   "BusinessService"
+  ],
+  [
+   "SLO",
+   "SLO_FOR",
+   "BusinessService"
+  ],
+  [
+   "Sensor",
+   "ATTACHED_TO",
+   "Asset"
+  ],
+  [
+   "Sensor",
+   "ATTACHED_TO",
+   "Rack"
+  ],
+  [
+   "Sensor",
+   "EMITS",
+   "Point"
+  ],
+  [
+   "Server",
+   "CONNECTED_TO",
+   "NetworkDevice"
+  ],
+  [
+   "Server",
+   "INSTALLED_IN",
+   "Rack"
+  ],
+  [
+   "Server",
+   "MEMBER_OF_CLUSTER",
+   "Cluster"
+  ],
+  [
+   "Site",
+   "PRICED_BY",
+   "Tariff"
+  ],
+  [
+   "Site",
+   "SITE_HAS_HALL",
+   "Hall"
+  ],
+  [
+   "Snag",
+   "ASSIGNED_VENDOR",
+   "Vendor"
+  ],
+  [
+   "Snag",
+   "FOUND_BY",
+   "CommissioningTest"
+  ],
+  [
+   "Snag",
+   "SNAG_ON",
+   "Asset"
+  ],
+  [
+   "Snag",
+   "SNAG_ON",
+   "AssetSystem"
+  ],
+  [
+   "Snag",
+   "SNAG_ON",
+   "Location"
+  ],
+  [
+   "Snag",
+   "SNAG_ON",
+   "Rack"
+  ],
+  [
+   "SourceRecord",
+   "FROM_SYSTEM",
+   "SourceSystem"
+  ],
+  [
+   "SourceRecord",
+   "IDENTIFIES",
+   "Application"
+  ],
+  [
+   "SourceRecord",
+   "IDENTIFIES",
+   "Asset"
+  ],
+  [
+   "SourceRecord",
+   "IDENTIFIES",
+   "Item"
+  ],
+  [
+   "SourceRecord",
+   "IDENTIFIES",
+   "Location"
+  ],
+  [
+   "SourceRecord",
+   "IDENTIFIES",
+   "NetworkDevice"
+  ],
+  [
+   "SourceRecord",
+   "IDENTIFIES",
+   "Rack"
+  ],
+  [
+   "SourceRecord",
+   "IDENTIFIES",
+   "Server"
+  ],
+  [
+   "SourceRecord",
+   "IDENTIFIES",
+   "WorkOrder"
+  ],
+  [
+   "SourceRecord",
+   "IN_FILE",
+   "IngestFile"
+  ],
+  [
+   "SparePart",
+   "PART_FOR",
+   "AssetModel"
+  ],
+  [
+   "SparePart",
+   "STOCKED_AT",
+   "Site"
+  ],
+  [
+   "SparePart",
+   "SUPPLIED_BY",
+   "Vendor"
+  ],
+  [
+   "Specification",
+   "SPEC_OF",
+   "Asset"
+  ],
+  [
+   "Specification",
+   "SPEC_OF",
+   "AssetModel"
+  ],
+  [
+   "Specification",
+   "SPEC_OF",
+   "Location"
+  ],
+  [
+   "Standard",
+   "GOVERNS_PRODUCT",
+   "Technology"
+  ],
+  [
+   "StateVersion",
+   "STATE_OF",
+   "Application"
+  ],
+  [
+   "StateVersion",
+   "STATE_OF",
+   "Asset"
+  ],
+  [
+   "StateVersion",
+   "STATE_OF",
+   "Server"
+  ],
+  [
+   "StorageSystem",
+   "CONNECTED_TO",
+   "NetworkDevice"
+  ],
+  [
+   "StorageSystem",
+   "INSTALLED_IN",
+   "Rack"
+  ],
+  [
+   "Symbol",
+   "CALLS_SYMBOL",
+   "Symbol"
+  ],
+  [
+   "Symbol",
+   "IMPLEMENTS",
+   "BusinessRule"
+  ],
+  [
+   "Symbol",
+   "READS",
+   "DbTable"
+  ],
+  [
+   "Symbol",
+   "WRITES",
+   "DbTable"
+  ],
+  [
+   "Target",
+   "FOR_MEASURE",
+   "Measure"
+  ],
+  [
+   "Team",
+   "OWNS",
+   "Application"
+  ],
+  [
+   "Team",
+   "OWNS",
+   "Asset"
+  ],
+  [
+   "Team",
+   "OWNS",
+   "BusinessService"
+  ],
+  [
+   "Team",
+   "OWNS",
+   "DataStore"
+  ],
+  [
+   "Team",
+   "OWNS",
+   "Gate"
+  ],
+  [
+   "Team",
+   "OWNS",
+   "NetworkDevice"
+  ],
+  [
+   "Team",
+   "OWNS",
+   "Opportunity"
+  ],
+  [
+   "Team",
+   "OWNS",
+   "Pipeline"
+  ],
+  [
+   "Team",
+   "OWNS",
+   "Runbook"
+  ],
+  [
+   "Team",
+   "OWNS",
+   "StorageSystem"
+  ],
+  [
+   "Technology",
+   "SOLD_BY",
+   "Vendor"
+  ],
+  [
+   "Tenant",
+   "HAS_CONTRACT",
+   "Contract"
+  ],
+  [
+   "Tenant",
+   "IS_ENTERPRISE",
+   "Enterprise"
+  ],
+  [
+   "Tenant",
+   "LEASES",
+   "Rack"
+  ],
+  [
+   "TestSuite",
+   "VERIFIES",
+   "BusinessRule"
+  ],
+  [
+   "Threshold",
+   "LIMITS",
+   "KPIDefinition"
+  ],
+  [
+   "VirtualMachine",
+   "RUNS_ON",
+   "Server"
+  ],
+  [
+   "Volume",
+   "ALLOCATED_FROM",
+   "StorageSystem"
+  ],
+  [
+   "Vulnerability",
+   "AFFECTS_LIB",
+   "Library"
+  ],
+  [
+   "Vulnerability",
+   "AFFECTS_TECH",
+   "Technology"
+  ],
+  [
+   "Warranty",
+   "WARRANTY_FROM",
+   "Vendor"
+  ],
+  [
+   "WorkOrder",
+   "ADDRESSES",
+   "Forecast"
+  ],
+  [
+   "WorkOrder",
+   "FROM_PM",
+   "PMSchedule"
+  ],
+  [
+   "WorkOrder",
+   "NEEDS_PART",
+   "SparePart"
+  ],
+  [
+   "WorkOrder",
+   "PARENT_WO",
+   "WorkOrder"
+  ],
+  [
+   "WorkOrder",
+   "REPORTS_FAILURE",
+   "FailureMode"
+  ],
+  [
+   "WorkOrder",
+   "TARGETS",
+   "Asset"
+  ],
+  [
+   "WorkOrder",
+   "TARGETS",
+   "Location"
+  ]
+ ]
+}

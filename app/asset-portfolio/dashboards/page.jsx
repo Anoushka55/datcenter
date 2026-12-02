@@ -10,7 +10,7 @@ import {
 } from 'recharts';
 import {
   Server, Zap, Activity, Leaf, AlertTriangle, Building2,
-  DollarSign, ShieldCheck, Clock, BarChart2, Repeat2,
+  IndianRupee, ShieldCheck, Clock, BarChart2, Repeat2,
   ClipboardCheck, PackageX,
 } from 'lucide-react';
 
@@ -225,23 +225,23 @@ function AssetCompositionCard() {
 
 // ─── EAM static data (from reference images) ───────────────────────────────────
 const EXEC_SCORECARD = [
-  { label: 'Total Asset Base',       value: '₹40,576M',  sub: '33,645 assets',     trend: '+5.2%',  pos: true,  Icon: DollarSign,    color: C.blue   },
+  { label: 'Total Asset Base',       value: '₹4,058 crore',  sub: '33,645 assets',     trend: '+5.2%',  pos: true,  Icon: IndianRupee,    color: C.blue   },
   { label: 'Governed Asset %',       value: '133%',       sub: '32,460.8M governed',trend: '+2.1%',  pos: true,  Icon: ShieldCheck,   color: C.green  },
-  { label: 'At-Risk Asset Value',    value: '₹7,327.5M', sub: '18.06% of base',    trend: '-1.5%',  pos: false, Icon: AlertTriangle, color: C.red    },
+  { label: 'At-Risk Asset Value',    value: '₹732.8 crore', sub: '18.06% of base',    trend: '-1.5%',  pos: false, Icon: AlertTriangle, color: C.red    },
   { label: 'PV Completion %',        value: '79%',        sub: 'Assets verified',   trend: '+3.2%',  pos: true,  Icon: ClipboardCheck,color: C.green  },
   { label: 'Movement SLA %',         value: '81%',        sub: 'MRL + STS',         trend: '+1.8%',  pos: true,  Icon: Repeat2,       color: C.blue   },
   { label: 'Data Quality Score',     value: '72',         sub: '0–100 scale',       trend: '+2.5%',  pos: true,  Icon: BarChart2,     color: C.purple },
-  { label: 'Capitalisation Pending', value: '₹380.0M',   sub: 'Awaiting approval', trend: '-0.8%',  pos: false, Icon: Clock,         color: C.amber  },
-  { label: 'CWIP > 12 Months',       value: '₹1,065.5M', sub: 'Aged CWIP',         trend: '-2.3%',  pos: false, Icon: PackageX,      color: C.red    },
+  { label: 'Capitalisation Pending', value: '₹38.0 crore',   sub: 'Awaiting approval', trend: '-0.8%',  pos: false, Icon: Clock,         color: C.amber  },
+  { label: 'CWIP > 12 Months',       value: '₹106.5 crore', sub: 'Aged CWIP',         trend: '-2.3%',  pos: false, Icon: PackageX,      color: C.red    },
 ];
 
 const FINANCIAL_PILLS = [
   { label: 'Avg GRN→FA (Days)',  value: '25'         },
   { label: 'Cap Efficiency %',   value: '81%'        },
-  { label: 'CWIP > 180 Days',    value: '₹1,617M'   },
-  { label: 'Pending Value',      value: '₹380M'     },
-  { label: 'Total Capitalised',  value: '₹40,576M'  },
-  { label: 'Impaired Asset Val', value: '₹2,028.8M' },
+  { label: 'CWIP > 180 Days',    value: '₹161.7 crore'   },
+  { label: 'Pending Value',      value: '₹38.0 crore'     },
+  { label: 'Total Capitalised',  value: '₹4,058 crore'  },
+  { label: 'Impaired Asset Val', value: '₹202.9 crore' },
 ];
 
 const ASSET_VALUE_DIST = [
@@ -269,9 +269,9 @@ const AGING_DATA = [
 ];
 
 const TOP_ALERTS = [
-  { title: 'Missing Assets Found During PV',    site: 'Mumbai',    desc: '₹3.8M worth assets missing during PV at Mumbai site',                       time: '2 hrs ago',  sev: 'red'   },
+  { title: 'Missing Assets Found During PV',    site: 'Mumbai',    desc: '₹38.0 lakh worth assets missing during PV at Mumbai site',                       time: '2 hrs ago',  sev: 'red'   },
   { title: 'MRL Pending > 7 Days',              site: 'Delhi',     desc: '189 MRLs pending for acknowledgement > 7 days in Delhi',                     time: '5 hrs ago',  sev: 'amber' },
-  { title: 'CWIP Ageing > 180 Days',            site: 'Hyderabad', desc: 'CWIP ageing exceeding ₹60.0M at Hyderabad – pending financial approval',     time: '3 days ago', sev: 'amber' },
+  { title: 'CWIP Ageing > 180 Days',            site: 'Hyderabad', desc: 'CWIP ageing exceeding ₹6.00 crore at Hyderabad – pending financial approval',     time: '3 days ago', sev: 'amber' },
   { title: 'Duplicate Serial Number Spike',     site: 'Unknown',   desc: '10 duplicate serial numbers detected in Unknown warehouse',                  time: '6 hrs ago',  sev: 'amber' },
   { title: 'Untagged Assets at Critical Sites', site: 'Chennai',   desc: '267 untagged assets found at Chennai data center',                           time: '4 hrs ago',  sev: 'amber' },
   { title: 'Location Mismatch Increase',        site: 'Multiple',  desc: 'Location mismatch rate increased 2.3% across warehouses',                    time: '12 hrs ago', sev: 'amber' },
@@ -662,15 +662,15 @@ export default function DashboardsPage() {
           <div className="grid grid-cols-3 gap-3 mb-4">
             <div>
               <p className="text-[9px] text-white/40 mb-1">Total Inventory Value</p>
-              <Mono size="text-xl">₹29.4M</Mono>
+              <Mono size="text-xl">₹2.94 crore</Mono>
             </div>
             <div>
               <p className="text-[9px] text-white/40 mb-1">Slow-moving</p>
-              <Mono size="text-xl" color={C.amber}>₹8.8M</Mono>
+              <Mono size="text-xl" color={C.amber}>₹88.0 lakh</Mono>
             </div>
             <div>
               <p className="text-[9px] text-white/40 mb-1">Dead Inventory</p>
-              <Mono size="text-xl" color={C.red}>₹2.9M</Mono>
+              <Mono size="text-xl" color={C.red}>₹29.0 lakh</Mono>
             </div>
           </div>
           <div className="rounded-lg p-2.5 mb-4" style={{ background: C.card2 }}>
@@ -690,7 +690,7 @@ export default function DashboardsPage() {
           </ResponsiveContainer>
           <div className="border-t border-white/10 mt-3 pt-3 grid grid-cols-2 gap-3">
             <MiniStatBox label="Items Pending Dispatch" value="450" />
-            <MiniStatBox label="Write-off Value" value="₹1.2M" color={C.red} />
+            <MiniStatBox label="Write-off Value" value="₹12.0 lakh" color={C.red} />
           </div>
         </Card>
 
@@ -729,7 +729,7 @@ export default function DashboardsPage() {
               { l: 'Rollback %',            v: '8%',       c: C.red    },
               { l: 'Movement SLA %',        v: '81%',      c: C.green  },
               { l: 'Transit Damage %',      v: '2%',       c: C.amber  },
-              { l: 'Unacknowledged Value',  v: '₹327.5M', c: C.amber  },
+              { l: 'Unacknowledged Value',  v: '₹32.8 crore', c: C.amber  },
             ].map(({ l, v, c }) => <MiniStatBox key={l} label={l} value={v} color={c} />)}
           </div>
 

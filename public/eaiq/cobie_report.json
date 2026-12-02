@@ -1,0 +1,455 @@
+{
+ "file": "COBie_Northbay_T2.xlsx",
+ "loaded_at": "2026-12-02T09:00:00Z",
+ "synthetic": true,
+ "sheets": {
+  "Contact": {
+   "rows": 12,
+   "mapped": 12,
+   "skipped": [],
+   "warnings": [],
+   "target": "Person, Vendor (WORKS_FOR)"
+  },
+  "Facility": {
+   "rows": 1,
+   "mapped": 1,
+   "skipped": [],
+   "warnings": [],
+   "target": "Site, Location (facility)"
+  },
+  "Floor": {
+   "rows": 4,
+   "mapped": 4,
+   "skipped": [],
+   "warnings": [],
+   "target": "Location (floor) LOCATION_IN facility"
+  },
+  "Space": {
+   "rows": 60,
+   "mapped": 59,
+   "skipped": [
+    {
+     "row": "T2-L02-008",
+     "reason": "floor 'L03 Roof' does not exist, so the space cannot be placed"
+    }
+   ],
+   "warnings": [],
+   "target": "Location (space) LOCATION_IN floor; a data hall is also a Hall (HALL_IN); SourceRecord IDENTIFIES"
+  },
+  "Zone": {
+   "rows": 6,
+   "mapped": 6,
+   "skipped": [],
+   "warnings": [],
+   "target": "Zone, Location IN_ZONE"
+  },
+  "Type": {
+   "rows": 12,
+   "mapped": 12,
+   "skipped": [],
+   "warnings": [],
+   "target": "AssetModel (SOLD_BY Vendor)"
+  },
+  "Component": {
+   "rows": 201,
+   "mapped": 197,
+   "skipped": [
+    {
+     "row": "T2-ESC-14",
+     "reason": "type 'Escalator heavy duty' does not exist, so the asset has no model or class"
+    },
+    {
+     "row": "T2-FIDS-50",
+     "reason": "space 'T2-L01-999' does not exist; an asset needs a location"
+    },
+    {
+     "row": "T2-FIDS-51",
+     "reason": "space 'T2-L01-998' does not exist; an asset needs a location"
+    },
+    {
+     "row": "T2-BCV-30",
+     "reason": "duplicate name: the second row is not loaded, because an asset can only be identified once"
+    }
+   ],
+   "warnings": [],
+   "target": "Asset (asset_type from Type.Category), LOCATED_AT Location, OF_MODEL, OF_CLASS, COVERED_BY Warranty; racks become Rack; SourceRecord IDENTIFIES"
+  },
+  "System": {
+   "rows": 8,
+   "mapped": 8,
+   "skipped": [],
+   "warnings": [
+    {
+     "row": "Vertical transport",
+     "reason": "mapped, but 1 listed component(s) are not loaded: T2-ESC-14"
+    },
+    {
+     "row": "Flight information",
+     "reason": "mapped, but 3 listed component(s) are not loaded: T2-FIDS-50, T2-FIDS-51, T2-FIDS-99"
+    }
+   ],
+   "target": "AssetSystem, Asset IN_SYSTEM, SYSTEM_AT Site"
+  },
+  "Assembly": {
+   "rows": 6,
+   "mapped": 6,
+   "skipped": [],
+   "warnings": [],
+   "target": "Asset COMPONENT_OF Asset (Maximo ASSET.PARENT); a rack's own PDUs POWERS_RACK the rack"
+  },
+  "Connection": {
+   "rows": 118,
+   "mapped": 117,
+   "skipped": [
+    {
+     "row": "CONN-014",
+     "reason": "one end is not loaded"
+    }
+   ],
+   "warnings": [],
+   "target": "Asset CONNECTS Asset; supply types also FEEDS (proposed)"
+  },
+  "Spare": {
+   "rows": 24,
+   "mapped": 24,
+   "skipped": [],
+   "warnings": [],
+   "target": "SparePart PART_FOR AssetModel, SUPPLIED_BY Vendor"
+  },
+  "Resource": {
+   "rows": 10,
+   "mapped": 7,
+   "skipped": [
+    {
+     "row": "F-gas certification",
+     "reason": "training is not a stocked item; no model type holds it yet"
+    },
+    {
+     "row": "Escalator safety course",
+     "reason": "training is not a stocked item; no model type holds it yet"
+    },
+    {
+     "row": "Bridge operator course",
+     "reason": "training is not a stocked item; no model type holds it yet"
+    }
+   ],
+   "warnings": [],
+   "target": "Item (tools and materials)"
+  },
+  "Job": {
+   "rows": 24,
+   "mapped": 24,
+   "skipped": [],
+   "warnings": [
+    {
+     "row": "Escalator monthly inspection task 3",
+     "reason": "mapped, but prior task 7 does not exist"
+    }
+   ],
+   "target": "JobPlan per job, JobTask per row (PRIOR_TASK), master PMSchedule PM_FOR each asset of the type (derived)"
+  },
+  "Impact": {
+   "rows": 2,
+   "mapped": 0,
+   "skipped": [
+    {
+     "row": "Chiller embodied carbon",
+     "reason": "lifecycle impact (a UK addition to COBie) has no model type yet"
+    },
+    {
+     "row": "Escalator energy in use",
+     "reason": "lifecycle impact (a UK addition to COBie) has no model type yet"
+    }
+   ],
+   "warnings": [],
+   "target": "not mapped"
+  },
+  "Document": {
+   "rows": 21,
+   "mapped": 21,
+   "skipped": [],
+   "warnings": [],
+   "target": "Document DESCRIBES Asset, AssetModel, Location or AssetSystem"
+  },
+  "Attribute": {
+   "rows": 324,
+   "mapped": 317,
+   "skipped": [
+    {
+     "row": "Refrigerant on T2-AHU-99",
+     "reason": "its Component 'T2-AHU-99' is not loaded"
+    },
+    {
+     "row": "Fan power on T2-CHWP-99",
+     "reason": "its Component 'T2-CHWP-99' is not loaded"
+    },
+    {
+     "row": "Rise on T2-ESC-14",
+     "reason": "its Component 'T2-ESC-14' is not loaded"
+    },
+    {
+     "row": "Step width on T2-ESC-14",
+     "reason": "its Component 'T2-ESC-14' is not loaded"
+    },
+    {
+     "row": "Screen size on T2-FIDS-50",
+     "reason": "its Component 'T2-FIDS-50' is not loaded"
+    },
+    {
+     "row": "Screen size on T2-FIDS-51",
+     "reason": "its Component 'T2-FIDS-51' is not loaded"
+    },
+    {
+     "row": "Fire zone on T2-L02-008",
+     "reason": "its Space 'T2-L02-008' is not loaded"
+    }
+   ],
+   "warnings": [],
+   "target": "Specification SPEC_OF Asset, AssetModel or Location"
+  },
+  "Coordinate": {
+   "rows": 240,
+   "mapped": 237,
+   "skipped": [
+    {
+     "row": "T2-ESC-14 location",
+     "reason": "its Component 'T2-ESC-14' is not loaded"
+    },
+    {
+     "row": "T2-FIDS-50 location",
+     "reason": "its Component 'T2-FIDS-50' is not loaded"
+    },
+    {
+     "row": "T2-FIDS-51 location",
+     "reason": "its Component 'T2-FIDS-51' is not loaded"
+    }
+   ],
+   "warnings": [],
+   "target": "x_m, y_m, z_m, rotation_deg on the Asset or Location (geometry, not links)"
+  },
+  "Issue": {
+   "rows": 8,
+   "mapped": 8,
+   "skipped": [],
+   "warnings": [],
+   "target": "Snag SNAG_ON Asset or Location"
+  }
+ },
+ "problems": [
+  {
+   "check": "C01",
+   "sheet": "Component",
+   "row": "T2-ESC-14",
+   "problem": "TypeName 'Escalator heavy duty' is not on the Type sheet"
+  },
+  {
+   "check": "C02",
+   "sheet": "Component",
+   "row": "T2-FIDS-50",
+   "problem": "Space 'T2-L01-999' is not on the Space sheet"
+  },
+  {
+   "check": "C02",
+   "sheet": "Component",
+   "row": "T2-FIDS-51",
+   "problem": "Space 'T2-L01-998' is not on the Space sheet"
+  },
+  {
+   "check": "C03",
+   "sheet": "Space",
+   "row": "T2-L02-008",
+   "problem": "FloorName 'L03 Roof' is not on the Floor sheet"
+  },
+  {
+   "check": "C05",
+   "sheet": "System",
+   "row": "Flight information",
+   "problem": "component 'T2-FIDS-99' is not on the Component sheet"
+  },
+  {
+   "check": "C09",
+   "sheet": "Job",
+   "row": "Escalator monthly inspection task 3",
+   "problem": "prior task 7 does not exist in this job"
+  },
+  {
+   "check": "C10",
+   "sheet": "Attribute",
+   "row": "Refrigerant",
+   "problem": "points to Component 'T2-AHU-99', which does not exist"
+  },
+  {
+   "check": "C10",
+   "sheet": "Attribute",
+   "row": "Fan power",
+   "problem": "points to Component 'T2-CHWP-99', which does not exist"
+  },
+  {
+   "check": "C12",
+   "sheet": "Component",
+   "row": "T2-BCV-30",
+   "problem": "name appears more than once"
+  },
+  {
+   "check": "C11",
+   "sheet": "Coordinate",
+   "row": "T2-CH-04 location",
+   "problem": "CreatedBy 'unknown@nowhere.co.uk' is not on the Contact sheet"
+  }
+ ],
+ "checks": {
+  "C01": "Component type exists",
+  "C02": "Component space exists",
+  "C03": "Space floor exists",
+  "C04": "Zone spaces exist",
+  "C05": "System components exist",
+  "C06": "Assembly parts exist",
+  "C07": "Connection ends exist",
+  "C08": "Spare type exists",
+  "C09": "Job type, prior tasks and resources exist",
+  "C10": "Attribute, document, coordinate, impact and issue targets exist",
+  "C11": "Creator is a listed contact",
+  "C12": "Names are unique within a sheet",
+  "C13": "Exactly one facility",
+  "C14": "Component serial number and warranty start are recorded"
+ },
+ "chain": {
+  "components": 201,
+  "resolved": 198
+ },
+ "graph": {
+  "nodes": 1211,
+  "edges": 2964,
+  "node_types": {
+   "IngestFile": 1,
+   "SourceSystem": 1,
+   "Vendor": 12,
+   "Person": 12,
+   "Site": 1,
+   "Location": 64,
+   "SourceRecord": 256,
+   "Zone": 6,
+   "AssetModel": 12,
+   "Asset": 197,
+   "EquipmentClass": 21,
+   "Warranty": 197,
+   "AssetSystem": 8,
+   "SparePart": 24,
+   "Item": 7,
+   "JobPlan": 11,
+   "PMSchedule": 11,
+   "JobTask": 24,
+   "Document": 21,
+   "Specification": 317,
+   "Snag": 8
+  },
+  "relationships": {
+   "WORKS_FOR": 12,
+   "LOCATION_IN": 64,
+   "IDENTIFIES": 256,
+   "FROM_SYSTEM": 256,
+   "IN_FILE": 256,
+   "IN_ZONE": 80,
+   "SOLD_BY": 12,
+   "LOCATED_AT": 197,
+   "OF_MODEL": 197,
+   "CLASS_PARENT": 15,
+   "OF_CLASS": 197,
+   "COVERED_BY": 197,
+   "WARRANTY_FROM": 197,
+   "SYSTEM_AT": 8,
+   "IN_SYSTEM": 203,
+   "COMPONENT_OF": 12,
+   "CONNECTS": 117,
+   "FEEDS": 63,
+   "PART_FOR": 24,
+   "SUPPLIED_BY": 24,
+   "PLAN_FOR": 11,
+   "USES_PLAN": 11,
+   "PM_FOR": 147,
+   "TASK_OF": 24,
+   "NEEDS_ITEM": 26,
+   "PRIOR_TASK": 12,
+   "DESCRIBES": 21,
+   "SPEC_OF": 317,
+   "SNAG_ON": 8
+  }
+ },
+ "rules": [
+  {
+   "id": "S01",
+   "rule": "Every node and link has a valid origin",
+   "broken": []
+  },
+  {
+   "id": "S02",
+   "rule": "Only declared properties are used",
+   "broken": []
+  },
+  {
+   "id": "S03",
+   "rule": "Every link joins allowed types",
+   "broken": []
+  },
+  {
+   "id": "P01",
+   "rule": "Every ingested link records its source file and load time",
+   "broken": []
+  },
+  {
+   "id": "P02",
+   "rule": "Every ingested node records its source file and load time",
+   "broken": []
+  }
+ ],
+ "input_classes": {
+  "asset": {
+   "sheets": [
+    "Contact",
+    "Facility",
+    "Floor",
+    "Space",
+    "Zone",
+    "Type",
+    "Component",
+    "Spare",
+    "Document",
+    "Attribute",
+    "Issue"
+   ],
+   "rows": 673,
+   "mapped": 661
+  },
+  "connectivity": {
+   "sheets": [
+    "System",
+    "Assembly",
+    "Connection"
+   ],
+   "rows": 132,
+   "mapped": 131
+  },
+  "behaviour": {
+   "sheets": [
+    "Resource",
+    "Job"
+   ],
+   "rows": 34,
+   "mapped": 31
+  },
+  "geometry": {
+   "sheets": [
+    "Coordinate"
+   ],
+   "rows": 240,
+   "mapped": 237
+  }
+ },
+ "not_from_cobie": [
+  "Live telemetry from BMS, EPMS and meters",
+  "Historian time series",
+  "Work order and failure history",
+  "Panel contents and cable schedules",
+  "Point lists mapping BMS points to assets"
+ ]
+}

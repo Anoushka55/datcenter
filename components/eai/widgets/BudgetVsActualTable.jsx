@@ -1,4 +1,5 @@
 'use client';
+import { inrUsdM } from '@/lib/inr';
 import { useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 
@@ -80,7 +81,7 @@ export default function BudgetVsActualTable({ title = 'Budget vs Actual', items 
                 <div style={{ height: 3, borderRadius: 2, background: '#E2E8F0', overflow: 'hidden', marginBottom: 3 }}>
                   <div style={{ width: `${budgetBar}%`, height: '100%', borderRadius: 2, background: '#94A3B8' }} />
                 </div>
-                <span style={{ fontSize: 9, color: '#6B7280', fontFamily: 'ui-monospace,monospace' }}>${row.budgetM.toFixed(2)}M</span>
+                <span style={{ fontSize: 9, color: '#6B7280', fontFamily: 'ui-monospace,monospace' }}>{inrUsdM(row.budgetM)}</span>
               </div>
 
               {/* Actual */}
@@ -88,7 +89,7 @@ export default function BudgetVsActualTable({ title = 'Budget vs Actual', items 
                 <div style={{ height: 3, borderRadius: 2, background: '#E2E8F0', overflow: 'hidden', marginBottom: 3 }}>
                   <div style={{ width: `${actualBar}%`, height: '100%', borderRadius: 2, background: isUnder ? '#10B981' : '#EF4444' }} />
                 </div>
-                <span style={{ fontSize: 9, color: '#1A1F36', fontFamily: 'ui-monospace,monospace' }}>${row.actualM.toFixed(2)}M</span>
+                <span style={{ fontSize: 9, color: '#1A1F36', fontFamily: 'ui-monospace,monospace' }}>{inrUsdM(row.actualM)}</span>
               </div>
 
               {/* Variance */}

@@ -1,3 +1,4 @@
+import { inrUsdK, inrUsdM } from '@/lib/inr';
 // Decision-engine registry — FIXED structure.
 // The LLM is only allowed to select/rank/explain from this registry.
 // It can never invent a module name or a decision_type.
@@ -175,7 +176,7 @@ export function shapeForCardType(moduleKey, data) {
           // Deterministic, illustrative position only — not real geo-coordinates.
           pin: { x: 20 + h * 60, y: 20 + hash01(loc.name + '|y') * 55 },
           meta: [
-            { label: 'Land cost/acre', value: `$${Math.round(loc.land_cost_per_acre_usd / 1000)}K` },
+            { label: 'Land cost/acre', value: inrUsdK(Math.round(loc.land_cost_per_acre_usd / 1000)) },
             { label: 'Grid distance', value: `${loc.power_grid_distance_km} km` },
           ],
         };
@@ -201,7 +202,7 @@ export function shapeForCardType(moduleKey, data) {
         type, score: data.score, verdict: data.verdict,
         primary: { label: 'CapEx', value: data.capex_usd_m, unit: '$M' },
         metrics: [
-          { label: 'OpEx / year', value: `$${data.opex_usd_m_per_year}M` },
+          { label: 'OpEx / year', value: inrUsdM(data.opex_usd_m_per_year) },
           { label: 'Payback', value: `${data.payback_years} yrs` },
         ],
         trend: buildTrend(data.opex_usd_m_per_year),

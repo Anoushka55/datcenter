@@ -1,4 +1,6 @@
 'use client';
+import EstateTabs from '@/components/eaiq/eai/EstateTabs';
+import { EstatePortfolio } from '@/components/eaiq/eai/Estate';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import dynamic from 'next/dynamic';
@@ -1242,7 +1244,7 @@ function GlobalPortfolioInner() {
   );
 }
 
-export default function GlobalPortfolioPage() {
+function GlobalPortfolioPageSample() {
   return (
     <Suspense fallback={
       <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#F4F6F9', color: '#9CA3AF', fontSize: 12 }}>
@@ -1528,4 +1530,9 @@ function KpiDrawerBody({ kpi, onOpen, facilities, assetStatus, capacityByRegion,
     default:
       return null;
   }
+}
+
+// The estate the graph holds from connected sources, beside the illustrative portfolio.
+export default function GlobalPortfolioPage() {
+  return <EstateTabs title="Global portfolio" estate={<EstatePortfolio />}><GlobalPortfolioPageSample /></EstateTabs>;
 }

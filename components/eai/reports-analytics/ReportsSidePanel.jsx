@@ -1,6 +1,6 @@
 'use client';
 import {
-  LayoutDashboard, BarChart2, DollarSign, Package2, Leaf, Activity,
+  LayoutDashboard, BarChart2, IndianRupee, Package2, Leaf, Activity,
   Sliders, Clock, Database,
   FilePlus, CalendarPlus, Download, LayoutGrid,
 } from 'lucide-react';
@@ -8,7 +8,7 @@ import {
 const NAV_ITEMS = [
   { key: 'overview',           label: 'Overview',            Icon: LayoutDashboard },
   { key: 'operational',        label: 'Operational Reports', Icon: BarChart2       },
-  { key: 'financial',          label: 'Financial Reports',   Icon: DollarSign      },
+  { key: 'financial',          label: 'Financial Reports',   Icon: IndianRupee      },
   { key: 'asset',              label: 'Asset Reports',       Icon: Package2        },
   { key: 'esg',                label: 'ESG Reports',         Icon: Leaf            },
   { key: 'sla',                label: 'SLA Reports',         Icon: Activity        },

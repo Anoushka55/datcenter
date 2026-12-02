@@ -1,3 +1,4 @@
+import { inrUsdM } from '@/lib/inr';
 // Supply Chain mock data — aggregate functions derive from arrays (no hardcoded KPIs).
 
 // ─── Purchase Orders (30 records) ─────────────────────────────────────────────
@@ -6,7 +7,7 @@ function po(n, vendor, category, orderDate, expectedDate, valueMM, status, progr
     poNumber: `PO-2505-${String(n).padStart(4, '0')}`,
     vendor, category, orderDate, expectedDate,
     value: valueMM,
-    valueFmt: `$${valueMM}M`,
+    valueFmt: inrUsdM(valueMM),
     status, progressPct,
   };
 }

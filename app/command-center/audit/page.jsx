@@ -1,4 +1,5 @@
 'use client';
+import { inrUsd } from '@/lib/inr';
 // Audit trail and model spend. Both come from permission-checked APIs: a role
 // without access sees why, not the data.
 import { useEffect, useState } from 'react';
@@ -114,7 +115,7 @@ export default function AuditPage() {
               <thead><tr className="text-left text-[10px] uppercase tracking-wider text-[#94A3B8]">
                 <th className="font-semibold pb-2">Engagement</th><th className="font-semibold pb-2 text-right">Calls</th>
                 <th className="font-semibold pb-2 text-right">Input tokens</th><th className="font-semibold pb-2 text-right">Output tokens</th>
-                <th className="font-semibold pb-2 text-right">Cost (USD)</th><th className="font-semibold pb-2 pl-4">By feature</th>
+                <th className="font-semibold pb-2 text-right">Cost (INR)</th><th className="font-semibold pb-2 pl-4">By feature</th>
               </tr></thead>
               <tbody>
                 {usage.engagements.map((e) => (
@@ -123,8 +124,8 @@ export default function AuditPage() {
                     <td className="py-1.5 text-right" style={MONO}>{e.calls}</td>
                     <td className="py-1.5 text-right" style={MONO}>{e.inputTokens.toLocaleString('en-IN')}</td>
                     <td className="py-1.5 text-right" style={MONO}>{e.outputTokens.toLocaleString('en-IN')}</td>
-                    <td className="py-1.5 text-right font-semibold" style={MONO}>${e.costUsd.toFixed(4)}</td>
-                    <td className="py-1.5 pl-4 text-[#64748B]">{Object.entries(e.byFeature).map(([f, c]) => `${f} $${c.toFixed(4)}`).join(' · ')}</td>
+                    <td className="py-1.5 text-right font-semibold" style={MONO}>{inrUsd(e.costUsd)}</td>
+                    <td className="py-1.5 pl-4 text-[#64748B]">{Object.entries(e.byFeature).map(([f, c]) => `${f} ${inrUsd(c.toFixed(4))}`).join(' · ')}</td>
                   </tr>
                 ))}
               </tbody>

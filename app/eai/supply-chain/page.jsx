@@ -1,4 +1,7 @@
 'use client';
+import { inrUsdM } from '@/lib/inr';
+import EstateTabs from '@/components/eaiq/eai/EstateTabs';
+import { EstateSupply } from '@/components/eaiq/eai/Estate';
 import { useState, useMemo, useRef } from 'react';
 import {
   ShoppingCart, FileText, Truck, Warehouse, Package, TrendingUp, CheckCircle, Star,
@@ -198,7 +201,7 @@ const STAGE_TO_STATUS = {
 };
 
 // ─── Page ─────────────────────────────────────────────────────────────────────
-export default function SupplyChainPage() {
+function SupplyChainPageSample() {
   const [activeSection, setActiveSection] = useState(null);
   const [activeTab,     setActiveTab]     = useState('All');
   const [poPage,        setPoPage]        = useState(1);
@@ -297,7 +300,7 @@ export default function SupplyChainPage() {
       return (
         <DetailDrawer open title={data.name} subtitle="Supplier scorecard" icon={<Star size={16} color="#F59E0B" />} accentColor="#F59E0B" onClose={closeDrawer}>
           <DrawerStatRow items={[
-            { label: 'Spend (YTD)', value: `$${data.spendYtd}M` },
+            { label: 'Spend (YTD)', value: inrUsdM(data.spendYtd) },
             { label: 'On-Time Delivery', value: `${data.onTimeDeliveryPct}%`, color: '#00A36C' },
             { label: 'Quality Score', value: `${data.qualityScore}/100` },
           ]} />
@@ -310,7 +313,7 @@ export default function SupplyChainPage() {
       return (
         <DetailDrawer open title={data.location} subtitle="Spares & inventory" icon={<Warehouse size={16} color="#10B981" />} accentColor="#10B981" onClose={closeDrawer}>
           <DrawerStatRow items={[
-            { label: 'On Hand Value', value: `$${data.onHandValue}M` },
+            { label: 'On Hand Value', value: inrUsdM(data.onHandValue) },
             { label: 'On Hand Qty', value: data.onHandQty.toLocaleString() },
             { label: 'Utilization', value: `${data.utilizationPct}%` },
           ]} />
@@ -346,11 +349,11 @@ export default function SupplyChainPage() {
 
           {/* ── 8 KPI cards ─────────────────────────────────────────────── */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 8, flexShrink: 0 }}>
-            <ScKpiCard label="Total PO Value"        value={`$${poStats.totalValueM}M`} delta="18.4% vs last 30 days" up Icon={ShoppingCart} color="#0077C8" bg="rgba(0,119,200,0.18)" onClick={() => goToPOStatus('All')} />
-            <ScKpiCard label="Open POs"              value={poStats.openCount} sublabel={`$${poStats.openValueM}M`} delta="12 vs last month" up Icon={FileText} color="#7C3AED" bg="rgba(124,58,237,0.18)" onClick={() => goToPOStatus('Open')} />
-            <ScKpiCard label="In Transit"            value={poStats.inTransitCount} sublabel={`$${poStats.inTransitValueM}M`} delta="5 vs last month" up Icon={Truck} color="#06B6D4" bg="rgba(6,182,212,0.18)" onClick={() => goToPOStatus('In Transit')} />
-            <ScKpiCard label="Received (This Month)" value={poStats.receivedCount} sublabel={`$${poStats.receivedValueM}M`} delta="16 vs last month" up Icon={Package} color="#F59E0B" bg="rgba(245,158,11,0.18)" onClick={() => goToPOStatus('Delivered')} />
-            <ScKpiCard label="Inventory Value"       value={`$${invTotal.totalM}M`} delta="6.7% vs last month" up Icon={Warehouse} color="#10B981" bg="rgba(16,185,129,0.18)" onClick={() => scrollToSection(inventoryRef, 'inventory')} />
+            <ScKpiCard label="Total PO Value"        value={inrUsdM(poStats.totalValueM)} delta="18.4% vs last 30 days" up Icon={ShoppingCart} color="#0077C8" bg="rgba(0,119,200,0.18)" onClick={() => goToPOStatus('All')} />
+            <ScKpiCard label="Open POs"              value={poStats.openCount} sublabel={inrUsdM(poStats.openValueM)} delta="12 vs last month" up Icon={FileText} color="#7C3AED" bg="rgba(124,58,237,0.18)" onClick={() => goToPOStatus('Open')} />
+            <ScKpiCard label="In Transit"            value={poStats.inTransitCount} sublabel={inrUsdM(poStats.inTransitValueM)} delta="5 vs last month" up Icon={Truck} color="#06B6D4" bg="rgba(6,182,212,0.18)" onClick={() => goToPOStatus('In Transit')} />
+            <ScKpiCard label="Received (This Month)" value={poStats.receivedCount} sublabel={inrUsdM(poStats.receivedValueM)} delta="16 vs last month" up Icon={Package} color="#F59E0B" bg="rgba(245,158,11,0.18)" onClick={() => goToPOStatus('Delivered')} />
+            <ScKpiCard label="Inventory Value"       value={inrUsdM(invTotal.totalM)} delta="6.7% vs last month" up Icon={Warehouse} color="#10B981" bg="rgba(16,185,129,0.18)" onClick={() => scrollToSection(inventoryRef, 'inventory')} />
             <ScKpiCard label="Avg Lead Time"         value="18.6" unit="Days" delta="2.1 days vs last month" up={false} Icon={TrendingUp} color="#0077C8" bg="rgba(0,119,200,0.18)" onClick={() => scrollToSection(leadTimeRef, 'leadtime')} />
             <ScKpiCard label="On-Time Delivery"      value={`${vndKPIs.onTimeDeliveryPct}%`} delta="3.6% vs last month" up Icon={CheckCircle} color="#00A36C" bg="rgba(0,163,108,0.18)" onClick={() => scrollToSection(vendorsRef, 'vendors')} />
             <ScKpiCard label="Supplier Score (Avg)"  value={vndKPIs.avgQualityScore} unit="/100" delta="4.2 vs last month" up Icon={Star} color="#F59E0B" bg="rgba(245,158,11,0.18)" onClick={() => scrollToSection(vendorsRef, 'vendors')} />
@@ -373,7 +376,7 @@ export default function SupplyChainPage() {
             <Card title="Spend by Category">
               <DonutChart
                 data={SPEND_BY_CATEGORY.map(c => ({ name: c.name, value: c.pct, color: c.color, mw: c.amountM }))}
-                centerLabel="$248.7M"
+                centerLabel="₹2,089 crore"
                 centerSublabel="Total Spend"
                 height={140}
                 innerRadius={44}
@@ -465,7 +468,7 @@ export default function SupplyChainPage() {
                 viewAllHref="#"
                 columns={[
                   { key:'location',      label:'Location',       width:160 },
-                  { key:'onHandValue',   label:'On Hand Value',  width:96,  align:'right', render: v => <span style={{ fontWeight:700, fontFamily:'ui-monospace,monospace' }}>${v}M</span> },
+                  { key:'onHandValue',   label:'On Hand Value',  width:96,  align:'right', render: v => <span style={{ fontWeight:700, fontFamily:'ui-monospace,monospace' }}>{inrUsdM(v)}</span> },
                   { key:'onHandQty',     label:'On Hand Qty',    width:80,  align:'right', render: v => v.toLocaleString() },
                   { key:'utilizationPct',label:'Utilization',    render:(v) => <UtilBar pct={v} /> },
                 ]}
@@ -484,7 +487,7 @@ export default function SupplyChainPage() {
                 viewAllHref="#"
                 columns={[
                   { key:'name',                label:'Vendor',            width:148 },
-                  { key:'spendYtd',            label:'Spend (YTD)',       width:80, align:'right', render: v => <span style={{ fontWeight:700, fontFamily:'ui-monospace,monospace' }}>${v}M</span> },
+                  { key:'spendYtd',            label:'Spend (YTD)',       width:80, align:'right', render: v => <span style={{ fontWeight:700, fontFamily:'ui-monospace,monospace' }}>{inrUsdM(v)}</span> },
                   { key:'onTimeDeliveryPct',   label:'On-Time Delivery',  width:104, align:'right', render: v => <span style={{ color:'#00A36C', fontWeight:600 }}>{v}%</span> },
                   { key:'qualityScore',        label:'Quality Score',     width:90, render: v => <QScore score={v} /> },
                 ]}
@@ -506,7 +509,7 @@ export default function SupplyChainPage() {
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 8, flex: 1, minWidth: 110 }}>
                   {[
                     { label:'Assets Reaching EOL\n(Next 12 Months)', value: DEMAND_PLANNING.assetsReachingEol, delta: DEMAND_PLANNING.eolDelta, up: true, color: '#F59E0B' },
-                    { label:'Forecasted Demand\n(Next 12 Months)',   value: `$${DEMAND_PLANNING.forecastedDemandM}M`, delta: DEMAND_PLANNING.forecastDelta, up: true, color: '#0077C8' },
+                    { label:'Forecasted Demand\n(Next 12 Months)',   value: inrUsdM(DEMAND_PLANNING.forecastedDemandM), delta: DEMAND_PLANNING.forecastDelta, up: true, color: '#0077C8' },
                   ].map(tile => (
                     <div key={tile.label} style={{ background: '#F8FAFC', border: `1px solid ${BORD}`, borderRadius: 10, padding: '8px 10px' }}>
                       <p style={{ fontSize: 8, color: DIM, lineHeight: 1.5, whiteSpace: 'pre-line' }}>{tile.label}</p>
@@ -529,7 +532,7 @@ export default function SupplyChainPage() {
                     outerRadius={46}
                     showLegend={false}
                   />
-                  <p style={{ fontSize: 8, color: DIMMER, textAlign: 'center' }}>${DEMAND_PLANNING.budgetUsedM}M / ${DEMAND_PLANNING.budgetTotalM}M</p>
+                  <p style={{ fontSize: 8, color: DIMMER, textAlign: 'center' }}>{inrUsdM(DEMAND_PLANNING.budgetUsedM)} / {inrUsdM(DEMAND_PLANNING.budgetTotalM)}</p>
                 </div>
 
                 {/* Quarterly Demand Forecast bars */}
@@ -570,4 +573,9 @@ export default function SupplyChainPage() {
       <ToastHost />
     </div>
   );
+}
+
+// The estate the graph holds from connected sources, beside the illustrative portfolio.
+export default function SupplyChainPage() {
+  return <EstateTabs title="Supply chain" estate={<EstateSupply />}><SupplyChainPageSample /></EstateTabs>;
 }

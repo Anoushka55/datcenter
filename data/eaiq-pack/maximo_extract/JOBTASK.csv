@@ -1,0 +1,116 @@
+JPNUM,JPTASK,SITEID,DESCRIPTION,JPDURATION,CHANGEDATE
+JP-ESC-M,10,EIA01,Isolate and apply lockout,0.4,2026-12-01 00:00:00
+JP-ESC-M,11,EIA01,Visual inspection and record condition,0.4,2026-12-01 00:00:00
+JP-ESC-M,12,EIA01,"Clean, lubricate and adjust",0.4,2026-12-01 00:00:00
+JP-ESC-M,13,EIA01,Functional test and record readings,0.4,2026-12-01 00:00:00
+JP-ESC-M,14,EIA01,Restore to service and close permit,0.4,2026-12-01 00:00:00
+JP-ESC-A,10,EIA01,Isolate and apply lockout,1.6,2026-12-01 00:00:00
+JP-ESC-A,11,EIA01,Visual inspection and record condition,1.6,2026-12-01 00:00:00
+JP-ESC-A,12,EIA01,"Clean, lubricate and adjust",1.6,2026-12-01 00:00:00
+JP-ESC-A,13,EIA01,Functional test and record readings,1.6,2026-12-01 00:00:00
+JP-ESC-A,14,EIA01,Restore to service and close permit,1.6,2026-12-01 00:00:00
+JP-TRV-M,10,EIA01,Isolate and apply lockout,0.4,2026-12-01 00:00:00
+JP-TRV-M,11,EIA01,Visual inspection and record condition,0.4,2026-12-01 00:00:00
+JP-TRV-M,12,EIA01,"Clean, lubricate and adjust",0.4,2026-12-01 00:00:00
+JP-TRV-M,13,EIA01,Functional test and record readings,0.4,2026-12-01 00:00:00
+JP-TRV-M,14,EIA01,Restore to service and close permit,0.4,2026-12-01 00:00:00
+JP-LFT-M,10,EIA01,Isolate and apply lockout,0.4,2026-12-01 00:00:00
+JP-LFT-M,11,EIA01,Visual inspection and record condition,0.4,2026-12-01 00:00:00
+JP-LFT-M,12,EIA01,"Clean, lubricate and adjust",0.4,2026-12-01 00:00:00
+JP-LFT-M,13,EIA01,Functional test and record readings,0.4,2026-12-01 00:00:00
+JP-LFT-M,14,EIA01,Restore to service and close permit,0.4,2026-12-01 00:00:00
+JP-BC-Q,10,EIA01,Isolate and apply lockout,0.3,2026-12-01 00:00:00
+JP-BC-Q,11,EIA01,Visual inspection and record condition,0.3,2026-12-01 00:00:00
+JP-BC-Q,12,EIA01,"Clean, lubricate and adjust",0.3,2026-12-01 00:00:00
+JP-BC-Q,13,EIA01,Functional test and record readings,0.3,2026-12-01 00:00:00
+JP-BC-Q,14,EIA01,Restore to service and close permit,0.3,2026-12-01 00:00:00
+JP-HBS-M,10,EIA01,Isolate and apply lockout,0.8,2026-12-01 00:00:00
+JP-HBS-M,11,EIA01,Visual inspection and record condition,0.8,2026-12-01 00:00:00
+JP-HBS-M,12,EIA01,"Clean, lubricate and adjust",0.8,2026-12-01 00:00:00
+JP-HBS-M,13,EIA01,Functional test and record readings,0.8,2026-12-01 00:00:00
+JP-HBS-M,14,EIA01,Restore to service and close permit,0.8,2026-12-01 00:00:00
+JP-CAR-Q,10,EIA01,Isolate and apply lockout,0.5,2026-12-01 00:00:00
+JP-CAR-Q,11,EIA01,Visual inspection and record condition,0.5,2026-12-01 00:00:00
+JP-CAR-Q,12,EIA01,"Clean, lubricate and adjust",0.5,2026-12-01 00:00:00
+JP-CAR-Q,13,EIA01,Functional test and record readings,0.5,2026-12-01 00:00:00
+JP-CAR-Q,14,EIA01,Restore to service and close permit,0.5,2026-12-01 00:00:00
+JP-AHU-Q,10,EIA01,Isolate and apply lockout,0.6,2026-12-01 00:00:00
+JP-AHU-Q,11,EIA01,Visual inspection and record condition,0.6,2026-12-01 00:00:00
+JP-AHU-Q,12,EIA01,"Clean, lubricate and adjust",0.6,2026-12-01 00:00:00
+JP-AHU-Q,13,EIA01,Functional test and record readings,0.6,2026-12-01 00:00:00
+JP-AHU-Q,14,EIA01,Restore to service and close permit,0.6,2026-12-01 00:00:00
+JP-CH-A,10,EIA01,Isolate and apply lockout,3.2,2026-12-01 00:00:00
+JP-CH-A,11,EIA01,Visual inspection and record condition,3.2,2026-12-01 00:00:00
+JP-CH-A,12,EIA01,"Clean, lubricate and adjust",3.2,2026-12-01 00:00:00
+JP-CH-A,13,EIA01,Functional test and record readings,3.2,2026-12-01 00:00:00
+JP-CH-A,14,EIA01,Restore to service and close permit,3.2,2026-12-01 00:00:00
+JP-PMP-S,10,EIA01,Isolate and apply lockout,0.4,2026-12-01 00:00:00
+JP-PMP-S,11,EIA01,Visual inspection and record condition,0.4,2026-12-01 00:00:00
+JP-PMP-S,12,EIA01,"Clean, lubricate and adjust",0.4,2026-12-01 00:00:00
+JP-PMP-S,13,EIA01,Functional test and record readings,0.4,2026-12-01 00:00:00
+JP-PMP-S,14,EIA01,Restore to service and close permit,0.4,2026-12-01 00:00:00
+JP-UPS-S,10,EIA01,Isolate and apply lockout,0.8,2026-12-01 00:00:00
+JP-UPS-S,11,EIA01,Visual inspection and record condition,0.8,2026-12-01 00:00:00
+JP-UPS-S,12,EIA01,"Clean, lubricate and adjust",0.8,2026-12-01 00:00:00
+JP-UPS-S,13,EIA01,Functional test and record readings,0.8,2026-12-01 00:00:00
+JP-UPS-S,14,EIA01,Restore to service and close permit,0.8,2026-12-01 00:00:00
+JP-SWG-A,10,EIA01,Isolate and apply lockout,1.2,2026-12-01 00:00:00
+JP-SWG-A,11,EIA01,Visual inspection and record condition,1.2,2026-12-01 00:00:00
+JP-SWG-A,12,EIA01,"Clean, lubricate and adjust",1.2,2026-12-01 00:00:00
+JP-SWG-A,13,EIA01,Functional test and record readings,1.2,2026-12-01 00:00:00
+JP-SWG-A,14,EIA01,Restore to service and close permit,1.2,2026-12-01 00:00:00
+JP-GEN-M,10,EIA01,Isolate and apply lockout,0.4,2026-12-01 00:00:00
+JP-GEN-M,11,EIA01,Visual inspection and record condition,0.4,2026-12-01 00:00:00
+JP-GEN-M,12,EIA01,"Clean, lubricate and adjust",0.4,2026-12-01 00:00:00
+JP-GEN-M,13,EIA01,Functional test and record readings,0.4,2026-12-01 00:00:00
+JP-GEN-M,14,EIA01,Restore to service and close permit,0.4,2026-12-01 00:00:00
+JP-GEN-A,10,EIA01,Isolate and apply lockout,2.4,2026-12-01 00:00:00
+JP-GEN-A,11,EIA01,Visual inspection and record condition,2.4,2026-12-01 00:00:00
+JP-GEN-A,12,EIA01,"Clean, lubricate and adjust",2.4,2026-12-01 00:00:00
+JP-GEN-A,13,EIA01,Functional test and record readings,2.4,2026-12-01 00:00:00
+JP-GEN-A,14,EIA01,Restore to service and close permit,2.4,2026-12-01 00:00:00
+JP-PBB-M,10,EIA01,Isolate and apply lockout,0.6,2026-12-01 00:00:00
+JP-PBB-M,11,EIA01,Visual inspection and record condition,0.6,2026-12-01 00:00:00
+JP-PBB-M,12,EIA01,"Clean, lubricate and adjust",0.6,2026-12-01 00:00:00
+JP-PBB-M,13,EIA01,Functional test and record readings,0.6,2026-12-01 00:00:00
+JP-PBB-M,14,EIA01,Restore to service and close permit,0.6,2026-12-01 00:00:00
+JP-FP-W,10,EIA01,Isolate and apply lockout,0.2,2026-12-01 00:00:00
+JP-FP-W,11,EIA01,Visual inspection and record condition,0.2,2026-12-01 00:00:00
+JP-FP-W,12,EIA01,"Clean, lubricate and adjust",0.2,2026-12-01 00:00:00
+JP-FP-W,13,EIA01,Functional test and record readings,0.2,2026-12-01 00:00:00
+JP-FP-W,14,EIA01,Restore to service and close permit,0.2,2026-12-01 00:00:00
+JP-FPMP-M,10,EIA01,Isolate and apply lockout,0.3,2026-12-01 00:00:00
+JP-FPMP-M,11,EIA01,Visual inspection and record condition,0.3,2026-12-01 00:00:00
+JP-FPMP-M,12,EIA01,"Clean, lubricate and adjust",0.3,2026-12-01 00:00:00
+JP-FPMP-M,13,EIA01,Functional test and record readings,0.3,2026-12-01 00:00:00
+JP-FPMP-M,14,EIA01,Restore to service and close permit,0.3,2026-12-01 00:00:00
+JP-CRAH-Q,10,EIA01,Isolate and apply lockout,0.2,2026-12-01 00:00:00
+JP-CRAH-Q,11,EIA01,Visual inspection and record condition,0.2,2026-12-01 00:00:00
+JP-CRAH-Q,12,EIA01,"Clean, lubricate and adjust",0.2,2026-12-01 00:00:00
+JP-CRAH-Q,13,EIA01,Functional test and record readings,0.2,2026-12-01 00:00:00
+JP-CRAH-Q,14,EIA01,Restore to service and close permit,0.2,2026-12-01 00:00:00
+JP-FIDS-A,10,EIA01,Isolate and apply lockout,0.1,2026-12-01 00:00:00
+JP-FIDS-A,11,EIA01,Visual inspection and record condition,0.1,2026-12-01 00:00:00
+JP-FIDS-A,12,EIA01,"Clean, lubricate and adjust",0.1,2026-12-01 00:00:00
+JP-FIDS-A,13,EIA01,Functional test and record readings,0.1,2026-12-01 00:00:00
+JP-FIDS-A,14,EIA01,Restore to service and close permit,0.1,2026-12-01 00:00:00
+JP-SEC-M,10,EIA01,Isolate and apply lockout,0.4,2026-12-01 00:00:00
+JP-SEC-M,11,EIA01,Visual inspection and record condition,0.4,2026-12-01 00:00:00
+JP-SEC-M,12,EIA01,"Clean, lubricate and adjust",0.4,2026-12-01 00:00:00
+JP-SEC-M,13,EIA01,Functional test and record readings,0.4,2026-12-01 00:00:00
+JP-SEC-M,14,EIA01,Restore to service and close permit,0.4,2026-12-01 00:00:00
+JP-CCTV-S,10,EIA01,Isolate and apply lockout,0.1,2026-12-01 00:00:00
+JP-CCTV-S,11,EIA01,Visual inspection and record condition,0.1,2026-12-01 00:00:00
+JP-CCTV-S,12,EIA01,"Clean, lubricate and adjust",0.1,2026-12-01 00:00:00
+JP-CCTV-S,13,EIA01,Functional test and record readings,0.1,2026-12-01 00:00:00
+JP-CCTV-S,14,EIA01,Restore to service and close permit,0.1,2026-12-01 00:00:00
+JP-DOOR-Q,10,EIA01,Isolate and apply lockout,0.2,2026-12-01 00:00:00
+JP-DOOR-Q,11,EIA01,Visual inspection and record condition,0.2,2026-12-01 00:00:00
+JP-DOOR-Q,12,EIA01,"Clean, lubricate and adjust",0.2,2026-12-01 00:00:00
+JP-DOOR-Q,13,EIA01,Functional test and record readings,0.2,2026-12-01 00:00:00
+JP-DOOR-Q,14,EIA01,Restore to service and close permit,0.2,2026-12-01 00:00:00
+JP-GPU-M,10,EIA01,Isolate and apply lockout,0.4,2026-12-01 00:00:00
+JP-GPU-M,11,EIA01,Visual inspection and record condition,0.4,2026-12-01 00:00:00
+JP-GPU-M,12,EIA01,"Clean, lubricate and adjust",0.4,2026-12-01 00:00:00
+JP-GPU-M,13,EIA01,Functional test and record readings,0.4,2026-12-01 00:00:00
+JP-GPU-M,14,EIA01,Restore to service and close permit,0.4,2026-12-01 00:00:00

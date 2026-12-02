@@ -4,6 +4,7 @@
 import { useState } from 'react';
 import EAISidebar from './Sidebar';
 import EAITopbar  from './Topbar';
+import DemoBar from '@/components/eaiq/demo/DemoBar';
 import { ChevronRight } from 'lucide-react';
 
 export default function EAIShell({ children }) {
@@ -57,6 +58,7 @@ export default function EAIShell({ children }) {
         <main style={{ flex: 1, overflowY: 'auto' }}>
           {children}
         </main>
+        <DemoBar surface="eai" />
       </div>
     </div>
   );

@@ -1,7 +1,8 @@
 'use client';
+import { inrUsdM } from '@/lib/inr';
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import dynamic from 'next/dynamic';
-import { Search, Server, Zap, DollarSign, AlertTriangle, Layers } from 'lucide-react';
+import { Search, Server, Zap, IndianRupee, AlertTriangle, Layers } from 'lucide-react';
 import { createClient } from '@/lib/supabase';
 import { fetchAssetRegisterClient, fetchAssetIntelligenceClient, fetchGoogleLocations } from '@/lib/assetPortfolio';
 import { ASSET_PORTFOLIO_SEED } from '@/data/assetPortfolioSeed';
@@ -162,9 +163,9 @@ export default function AssetPortfolioGlobePage() {
           <div className="flex flex-wrap gap-2">
             <KPICard Icon={Server} label="Total Assets" value={kpis.totalAssets} />
             <KPICard Icon={Zap} label="Total MW" value={kpis.totalMW.toFixed(0)} />
-            <KPICard Icon={DollarSign} label="Lease Liability" value={`$${kpis.totalLeaseLiability.toFixed(0)}M`} />
+            <KPICard Icon={IndianRupee} label="Lease Liability" value={inrUsdM(kpis.totalLeaseLiability.toFixed(0))} />
             <KPICard Icon={AlertTriangle} label="Assets at Risk" value={atRisk.length} color="#E87722" />
-            <KPICard Icon={Layers} label="Capex Committed" value={`$${kpis.capexCommitted.toFixed(0)}M`} />
+            <KPICard Icon={Layers} label="Capex Committed" value={inrUsdM(kpis.capexCommitted.toFixed(0))} />
           </div>
           {usingSeed && sourceNote && (
             <p className="text-[10px] text-white/40 mt-2 max-w-2xl">{sourceNote}</p>

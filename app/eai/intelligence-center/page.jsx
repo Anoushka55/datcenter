@@ -1,4 +1,5 @@
 'use client';
+import { inrUsdM } from '@/lib/inr';
 import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import { ChevronDown, Filter, Download, ChevronRight, Search } from 'lucide-react';
@@ -89,7 +90,7 @@ You help operations managers, facility teams, and executives understand their as
 Always be specific, data-driven, and concise. Reference specific facilities, asset counts, and metrics where relevant.`;
 
 const AI_CONTEXT = `Intelligence Center Dashboard — Active portfolio: 21,342 assets across 24 data centers in 10 regions.
-Key metrics: 432 active insights, 27 critical recommendations, $24.7M potential savings identified YTD, Risk Score 68/100 (Medium).
+Key metrics: 432 active insights, 27 critical recommendations, ₹207.5 crore potential savings identified YTD, Risk Score 68/100 (Medium).
 Current alerts: Power capacity nearing limit in Mumbai DC (42 days), 23% of servers reaching EOL within 90 days.
 Anomalies detected (last 7 days): 14 power, 9 temperature, 6 network, 11 configuration.`;
 
@@ -365,7 +366,7 @@ export default function IntelligenceCenterPage() {
                 {COST_OPTIMIZATIONS.map((opt, i) => (
                   <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', padding: '7px 0', borderBottom: i < COST_OPTIMIZATIONS.length - 1 ? '1px solid #E2E8F0' : 'none' }}>
                     <span style={{ fontSize: 10, color: '#6B7280', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', paddingRight: 8 }}>{opt.opportunity}</span>
-                    <span style={{ fontSize: 10, fontWeight: 700, color: '#00A36C', fontFamily: 'ui-monospace,monospace', flexShrink: 0 }}>${opt.potentialM}M</span>
+                    <span style={{ fontSize: 10, fontWeight: 700, color: '#00A36C', fontFamily: 'ui-monospace,monospace', flexShrink: 0 }}>{inrUsdM(opt.potentialM)}</span>
                   </div>
                 ))}
               </div>

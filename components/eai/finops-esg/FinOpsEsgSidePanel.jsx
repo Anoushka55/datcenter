@@ -1,12 +1,12 @@
 'use client';
 import {
-  DollarSign, BarChart2, Calculator, Zap, TrendingUp, Share2,
+  IndianRupee, BarChart2, Calculator, Zap, TrendingUp, Share2,
   Leaf, Factory, Droplets, Recycle, Award, ClipboardCheck,
   Plus, Download, Filter, RotateCcw, BookOpen,
 } from 'lucide-react';
 
 const FINOPS_NAV = [
-  { key: 'cost-overview',          label: 'Cost Overview',        Icon: DollarSign    },
+  { key: 'cost-overview',          label: 'Cost Overview',        Icon: IndianRupee    },
   { key: 'cost-breakdown',         label: 'Cost Breakdown',       Icon: BarChart2     },
   { key: 'budget-vs-actual',       label: 'Budget vs Actual',     Icon: Calculator    },
   { key: 'unit-economics',         label: 'Unit Economics',       Icon: Zap           },

@@ -37,7 +37,7 @@ export const CONTRACTS_FIELDS = [
   { column: "Facility ID", db: "facility_id", type: "text", required: true, options: null },
   { column: "Contract Type", db: "contract_type", type: "enum", required: true, options: ["Lease", "PPA", "Service", "Maintenance"] },
   { column: "Expiry Date", db: "expiry_date", type: "date", required: false, options: null },
-  { column: "Value ($)", db: "value_usd", type: "number", required: false, options: null },
+  { column: "Value (INR)", db: "value_usd", type: "number", required: false, options: null },
 ];
 
 // Campus > Building > Floor > Room > Rack tree. Full depth (down to Rack) for 9 flagship campuses; all other 85 campuses appear as a single Campus-level row.
@@ -114,7 +114,7 @@ export const PURCHASE_ORDERS_FIELDS = [
   { column: "Category", db: "category", type: "text", required: false, options: null },
   { column: "Order Date", db: "order_date", type: "date", required: false, options: null },
   { column: "Expected Date", db: "expected_date", type: "date", required: false, options: null },
-  { column: "Value ($)", db: "value_usd", type: "number", required: false, options: null },
+  { column: "Value (INR)", db: "value_usd", type: "number", required: false, options: null },
   { column: "Status", db: "status", type: "enum", required: true, options: ["Open", "In Transit", "At Warehouse", "Delivered", "Cancelled"] },
   { column: "Progress %", db: "progress_pct", type: "number", required: false, options: null },
 ];
@@ -125,15 +125,15 @@ export const PO_LINE_ITEMS_FIELDS = [
   { column: "Line Item", db: "line_item", type: "text", required: true, options: null },
   { column: "Category", db: "category", type: "text", required: false, options: null },
   { column: "Quantity", db: "quantity", type: "number", required: false, options: null },
-  { column: "Unit Price ($)", db: "unit_price_usd", type: "number", required: false, options: null },
-  { column: "Line Total ($)", db: "line_total_usd", type: "number", required: false, options: null },
+  { column: "Unit Price (INR)", db: "unit_price_usd", type: "number", required: false, options: null },
+  { column: "Line Total (INR)", db: "line_total_usd", type: "number", required: false, options: null },
 ];
 
 // Vendor master + performance scoring (dummy).
 export const VENDORS_FIELDS = [
   { column: "Vendor Name", db: "vendor_name", type: "text", required: true, options: null },
   { column: "Category", db: "category", type: "text", required: false, options: null },
-  { column: "Spend YTD ($)", db: "spend_ytd_usd", type: "number", required: false, options: null },
+  { column: "Spend YTD (INR)", db: "spend_ytd_usd", type: "number", required: false, options: null },
   { column: "On-Time Delivery %", db: "on_time_delivery_pct", type: "number", required: false, options: null },
   { column: "Quality Score (0-100)", db: "quality_score", type: "number", required: false, options: null },
   { column: "Contact Email", db: "contact_email", type: "text", required: false, options: null },
@@ -157,7 +157,7 @@ export const SHIPMENTS_FIELDS = [
 export const INVENTORY_BY_LOCATION_FIELDS = [
   { column: "Location", db: "location", type: "text", required: true, options: null },
   { column: "Facility ID", db: "facility_id", type: "text", required: false, options: null },
-  { column: "On Hand Value ($)", db: "on_hand_value_usd", type: "number", required: false, options: null },
+  { column: "On Hand Value (INR)", db: "on_hand_value_usd", type: "number", required: false, options: null },
   { column: "On Hand Qty", db: "on_hand_qty", type: "number", required: false, options: null },
   { column: "Utilization %", db: "utilization_pct", type: "number", required: false, options: null },
 ];
@@ -168,9 +168,9 @@ export const FINOPS_COST_LINE_ITEMS_FIELDS = [
   { column: "Month", db: "month", type: "date", required: true, options: null },
   { column: "Category", db: "category", type: "enum", required: true, options: ["IT Hardware", "Power & Cooling", "Facilities", "Network", "Security", "Others"] },
   { column: "Facility ID", db: "facility_id", type: "text", required: true, options: null },
-  { column: "Budget ($)", db: "budget_usd", type: "number", required: false, options: null },
-  { column: "CapEx ($)", db: "capex_usd", type: "number", required: false, options: null },
-  { column: "OpEx ($)", db: "opex_usd", type: "number", required: false, options: null },
+  { column: "Budget (INR)", db: "budget_usd", type: "number", required: false, options: null },
+  { column: "CapEx (INR)", db: "capex_usd", type: "number", required: false, options: null },
+  { column: "OpEx (INR)", db: "opex_usd", type: "number", required: false, options: null },
   { column: "Variance %", db: "variance_pct", type: "number", required: false, options: null },
 ];
 
@@ -239,7 +239,7 @@ export const USERS_FIELDS = [
 export const SUPPLY_CHAIN_FLOW_STAGES_FIELDS = [
   { column: "Stage", db: "stage", type: "enum", required: true, options: ["Ordered", "Confirmed", "In Transit", "At Warehouse", "Delivered"] },
   { column: "Count", db: "count", type: "number", required: true, options: null },
-  { column: "Value ($)", db: "value_usd", type: "number", required: false, options: null },
+  { column: "Value (INR)", db: "value_usd", type: "number", required: false, options: null },
   { column: "Delta % vs Last Month", db: "delta_pct", type: "number", required: false, options: null },
 ];
 
@@ -248,17 +248,17 @@ export const TOP_COST_DRIVERS_FIELDS = [
   { column: "Driver", db: "driver", type: "text", required: true, options: null },
   { column: "Category", db: "category", type: "text", required: false, options: null },
   { column: "Facility ID", db: "facility_id", type: "text", required: false, options: null },
-  { column: "Impact ($, May)", db: "impact_usd", type: "number", required: true, options: null },
+  { column: "Impact (INR, May)", db: "impact_usd", type: "number", required: true, options: null },
   { column: "Trend % vs Apr", db: "trend_pct", type: "number", required: false, options: null },
 ];
 
 // Monthly cost-per-unit trend for FinOps (dummy).
 export const UNIT_ECONOMICS_FIELDS = [
   { column: "Month", db: "month", type: "date", required: true, options: null },
-  { column: "Cost / kW ($)", db: "cost_per_kw", type: "number", required: false, options: null },
-  { column: "Cost / Rack ($)", db: "cost_per_rack", type: "number", required: false, options: null },
-  { column: "Cost / Server ($)", db: "cost_per_server", type: "number", required: false, options: null },
-  { column: "Cost / TB Storage ($)", db: "cost_per_tb", type: "number", required: false, options: null },
+  { column: "Cost / kW (INR)", db: "cost_per_kw", type: "number", required: false, options: null },
+  { column: "Cost / Rack (INR)", db: "cost_per_rack", type: "number", required: false, options: null },
+  { column: "Cost / Server (INR)", db: "cost_per_server", type: "number", required: false, options: null },
+  { column: "Cost / TB Storage (INR)", db: "cost_per_tb", type: "number", required: false, options: null },
   { column: "PUE (Avg)", db: "pue_avg", type: "number", required: false, options: null },
 ];
 
@@ -351,7 +351,7 @@ export const AI_INSIGHTS_RECOMMENDATIONS_FIELDS = [
 // Intelligence Center cost-saving recommendations with potential YTD savings (dummy).
 export const COST_OPTIMIZATION_OPPORTUNITIES_FIELDS = [
   { column: "Opportunity", db: "opportunity", type: "text", required: true, options: null },
-  { column: "Potential Savings YTD ($)", db: "potential_savings_usd", type: "number", required: true, options: null },
+  { column: "Potential Savings YTD (INR)", db: "potential_savings_usd", type: "number", required: true, options: null },
 ];
 
 // 5x5 likelihood x impact risk matrix for Intelligence Center (dummy).

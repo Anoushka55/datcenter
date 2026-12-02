@@ -64,10 +64,10 @@ export const BUDGET_VS_ACTUAL = [
 ];
 
 export const UNIT_ECONOMICS = [
-  { metric: 'Cost / kW',        value: '$2.38', deltaPct: -4.8 },
-  { metric: 'Cost / Rack',      value: '$312',  deltaPct: -5.2 },
-  { metric: 'Cost / Server',    value: '$142',  deltaPct: -3.6 },
-  { metric: 'Cost / TB Storage',value: '$27.6', deltaPct: -6.1 },
+  { metric: 'Cost / kW',        value: '₹200', deltaPct: -4.8 },
+  { metric: 'Cost / Rack',      value: '₹26,208',  deltaPct: -5.2 },
+  { metric: 'Cost / Server',    value: '₹11,928',  deltaPct: -3.6 },
+  { metric: 'Cost / TB Storage',value: '₹2,318', deltaPct: -6.1 },
   { metric: 'PUE (Avg)',        value: '1.31',  deltaPct: -2.9 },
 ];
 

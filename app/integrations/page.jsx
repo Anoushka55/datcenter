@@ -1,6 +1,10 @@
 'use client';
-import { useState } from 'react';
+import { Suspense, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import CCLayout from '@/components/command-center/CCLayout';
+import CcConnectors from '@/components/eaiq/sources/CcConnectors';
+import DocumentsView from '@/components/eaiq/sources/DocumentsView';
+import Readiness from '@/components/eaiq/sources/Readiness';
 import { mockIntegrations, integrationCategories } from '@/data/mock/integrations';
 import { Globe, Newspaper, Search, Thermometer, Ticket, GitBranch, Database, Sun, Zap, Cloud, CheckCircle, Settings, X, Eye, EyeOff, TestTube } from 'lucide-react';
 
@@ -185,8 +189,17 @@ function IntegrationCard({ integration, onConfigure }) {
 }
 
 export default function IntegrationsPage() {
+  return <Suspense fallback={null}><Integrations /></Suspense>;
+}
+
+// Where the platform's knowledge comes from: connections and documents sit together,
+// and the readiness position spans both.
+function Integrations() {
   const [category, setCategory] = useState('All');
   const [configuring, setConfiguring] = useState(null);
+  const router = useRouter();
+  const view = useSearchParams().get('view') ?? 'hub';
+  const show = (v) => router.replace(v === 'hub' ? '/integrations' : `/integrations?view=${v}`, { scroll: false });
 
   const filtered = category === 'All'
     ? mockIntegrations
@@ -205,6 +218,12 @@ export default function IntegrationsPage() {
                 Integration Hub
               </h1>
               <p className="text-xs text-[#9CA3AF]">Connect EAiQ to your existing datacenter tools and workflows</p>
+              <div className="mt-3 flex gap-1" role="tablist" aria-label="Integrations view">
+                {[['hub', 'Integration hub'], ['connectors', 'Connectors'], ['documents', 'Documents']].map(([v, label]) => (
+                  <button key={v} type="button" role="tab" aria-selected={view === v} onClick={() => show(v)}
+                    className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition-all ${view === v ? 'bg-[#005EB8] text-white shadow' : 'text-[#6B7280] hover:bg-[#F0F2F5]'}`}>{label}</button>
+                ))}
+              </div>
             </div>
             <div className="flex items-center gap-2 px-3 py-2 bg-[#F0FDF4] border border-[#00B0A0]/20 rounded-xl">
               <CheckCircle size={13} className="text-[#00B0A0]" />
@@ -214,6 +233,14 @@ export default function IntegrationsPage() {
           </div>
         </div>
 
+        {view === 'connectors' || view === 'documents' ? (
+          <div className="min-h-0 flex-1 overflow-y-auto bg-[#F8FAFC]">
+            <div className="mx-auto max-w-[1320px] space-y-4 px-6 py-5 pb-28">
+              <Readiness scope="dc01" title="Readiness position · DC-01" />
+              {view === 'connectors' ? <CcConnectors /> : <DocumentsView kind="dc01" />}
+            </div>
+          </div>
+        ) : (<>
         {/* Category filter */}
         <div className="flex-shrink-0 px-6 py-2 border-b border-[#D8DCE3] bg-[#F8FAFC] overflow-x-auto">
           <div className="flex items-center gap-1.5 min-w-max">
@@ -243,6 +270,7 @@ export default function IntegrationsPage() {
             ))}
           </div>
         </div>
+        </>)}
       </div>
 
       {configuring && (

@@ -222,11 +222,11 @@ export const eaiDemandPlanning = [
     ],
   },
   {
-    label: 'CapEx Required (Next 12 Mo)', value: '$24.8M', unit: '', delta: '▲8.5% vs last month', up: true, progress: null,
+    label: 'CapEx Required (Next 12 Mo)', value: '₹208.3 crore', unit: '', delta: '▲8.5% vs last month', up: true, progress: null,
     breakdown: [
-      { label: 'Asset Refresh',      value: '$14.2M' },
-      { label: 'Capacity Expansion', value: '$6.9M'  },
-      { label: 'Facilities Upgrade', value: '$3.7M'  },
+      { label: 'Asset Refresh',      value: '₹119.3 crore' },
+      { label: 'Capacity Expansion', value: '₹58.0 crore'  },
+      { label: 'Facilities Upgrade', value: '₹31.1 crore'  },
     ],
   },
   {

@@ -2,7 +2,7 @@
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Building2, MapPin, AlertTriangle, TrendingUp, DollarSign, Users, ChevronRight } from 'lucide-react';
+import { Building2, MapPin, AlertTriangle, TrendingUp, IndianRupee, Users, ChevronRight } from 'lucide-react';
 import CCLayout from '@/components/command-center/CCLayout';
 import { mockPortfolios } from '@/data/mock/index';
 
@@ -124,8 +124,8 @@ export default function PortfolioPage() {
   });
 
   const totalMW = mockPortfolios.reduce((s, p) => s + p.totalCapacityMW, 0);
-  const totalInvestment = '$4.2B';
-  const totalRevenue = '$1.9B';
+  const totalInvestment = '₹35,280 crore';
+  const totalRevenue = '₹15,960 crore';
   const avgHealth = Math.round(mockPortfolios.reduce((s, p) => s + p.healthScore, 0) / mockPortfolios.length);
 
   return (
@@ -136,7 +136,7 @@ export default function PortfolioPage() {
           {[
             { label: 'Portfolio Health', value: `${avgHealth}/100`, sub: 'weighted avg', icon: TrendingUp, color: '#00B0A0' },
             { label: 'Total Facilities', value: '12', sub: 'across 6 portfolios', icon: Building2, color: '#005EB8' },
-            { label: 'Total Investment', value: totalInvestment, sub: 'committed capital', icon: DollarSign, color: '#00338D' },
+            { label: 'Total Investment', value: totalInvestment, sub: 'committed capital', icon: IndianRupee, color: '#00338D' },
             { label: 'Annual Revenue', value: totalRevenue, sub: 'contracted', icon: Users, color: '#7C3AED' },
           ].map((kpi, i) => {
             const Icon = kpi.icon;

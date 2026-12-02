@@ -1,4 +1,5 @@
 'use client';
+import { inrUsdK, inrUsdM } from '@/lib/inr';
 import { useState, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import { useRouter } from 'next/navigation';
@@ -427,7 +428,7 @@ export default function DCCommandCenter({ dc, onClose, allDCs = GOOGLE_DC_MASTER
         <KPI label="UC in Region"      value={regionCtx.uc}     sub="Under Construction"   color={C.amber}
           elaboration={`${regionCtx.uc} sites across ${dc.region} are actively under construction, representing the near-term supply pipeline for this region. Once commissioned, these sites will significantly expand regional IT capacity and reduce geographic concentration risk.`}
           impact={[
-            `${regionCtx.uc} sites under construction in ${dc.region} represent committed capex in the build pipeline. Construction cost exposure for a hyperscale campus typically ranges $500M–$2B per site, making real-time build progress tracking critical for capex management and forecast accuracy.`,
+            `${regionCtx.uc} sites under construction in ${dc.region} represent committed capex in the build pipeline. Construction cost exposure for a hyperscale campus typically ranges ₹4,200 crore–₹16,800 crore per site, making real-time build progress tracking critical for capex management and forecast accuracy.`,
             `The UC pipeline determines when new capacity becomes available for tenant pre-commitments. Sales teams can begin anchor tenant discussions 12–18 months before commissioning — coordinate commercial outreach with the expected handover dates for each UC site.`,
             `Construction risk (delays, supply chain, permitting) at any of the ${regionCtx.uc} sites affects regional capacity delivery timelines. Long-lead equipment (large transformers, UPS systems, chillers) has 52–78 week lead times — verify all critical-path orders are placed on schedule.`,
           ]} />
@@ -467,8 +468,8 @@ export default function DCCommandCenter({ dc, onClose, allDCs = GOOGLE_DC_MASTER
         <KPI label="PUE" value={dc.pue.toFixed(2)} sub="Power Efficiency" color={C.blue}
           elaboration={`PUE of ${dc.pue.toFixed(2)} means ${((dc.pue - 1) * 100).toFixed(0)} cents of overhead energy (cooling, lighting, UPS losses) is consumed per dollar of IT power delivered. ${dc.pue <= 1.10 ? 'World-class efficiency — in the top tier globally.' : dc.pue <= 1.15 ? 'Above-industry-average efficiency.' : 'Improvement opportunity exists — each 0.01 PUE reduction yields meaningful annual energy cost savings at this site scale.'}`}
           impact={[
-            `PUE ${dc.pue.toFixed(2)} means ${((dc.pue - 1) * dc.capacity_mw * utilPct / 100).toFixed(0)} MW of this site's grid consumption is overhead — not delivering compute. At industry average grid cost of $65/MWh, this overhead costs approximately $${((dc.pue - 1) * dc.capacity_mw * utilPct / 100 * 8760 * 65 / 1000000).toFixed(1)}M per year.`,
-            `Each 0.01 PUE improvement at ${dc.capacity_mw} MW scales to ${(dc.capacity_mw * utilPct / 100 * 0.01 * 8760 / 1000).toFixed(0)} MWh of avoided annual consumption — approximately $${(dc.capacity_mw * utilPct / 100 * 0.01 * 8760 * 65 / 1000).toFixed(0)}K in annual energy savings and proportional Scope 2 carbon reduction.`,
+            `PUE ${dc.pue.toFixed(2)} means ${((dc.pue - 1) * dc.capacity_mw * utilPct / 100).toFixed(0)} MW of this site's grid consumption is overhead — not delivering compute. At industry average grid cost of ₹5,460/MWh, this overhead costs approximately ${inrUsdM(((dc.pue - 1) * dc.capacity_mw * utilPct / 100 * 8760 * 65 / 1000000).toFixed(1))} per year.`,
+            `Each 0.01 PUE improvement at ${dc.capacity_mw} MW scales to ${(dc.capacity_mw * utilPct / 100 * 0.01 * 8760 / 1000).toFixed(0)} MWh of avoided annual consumption — approximately ${inrUsdK((dc.capacity_mw * utilPct / 100 * 0.01 * 8760 * 65 / 1000).toFixed(0))} in annual energy savings and proportional Scope 2 carbon reduction.`,
             dc.pue > 1.20
               ? `PUE ${dc.pue.toFixed(2)} is above the hyperscale target of ≤1.15. Cooling design review recommended — investigate economiser hour potential for ${dc.market}, adiabatic pre-cooling upgrades, or liquid cooling conversion for high-density GPU zones.`
               : `PUE ${dc.pue.toFixed(2)} is in the leading hyperscale band. Maintain through regular cooling system optimization, airflow containment audits, and power conversion equipment health monitoring.`,
@@ -629,7 +630,7 @@ export default function DCCommandCenter({ dc, onClose, allDCs = GOOGLE_DC_MASTER
           <KPI label="Handover Est." value={con.handoverStr} sub={`~${con.monthsLeft} months away`} color={C.cyan}
             elaboration={`Predicted commercial operations date of ${con.handoverStr} based on current completion rate (${con.pct}%), site scale (${dc.capacity_mw} MW), and remaining phase duration benchmarks. This is an AI-derived estimate — subject to grid interconnection permit timing, long-lead equipment deliveries, and any planning scope changes.`}
             impact={[
-              `Commercial operations at ${con.handoverStr} sets the revenue start date for this ${dc.capacity_mw} MW campus. At industry average colocation revenue of $3–6M per MW per year, first power-on date directly determines project payback timeline and fund-level IRR for infrastructure investors.`,
+              `Commercial operations at ${con.handoverStr} sets the revenue start date for this ${dc.capacity_mw} MW campus. At industry average colocation revenue of ₹25–50 crore per MW per year, first power-on date directly determines project payback timeline and fund-level IRR for infrastructure investors.`,
               `Key schedule risks for the ${con.monthsLeft}-month horizon: (1) grid interconnection permit (most frequent cause of data center delays, 2–6 months typical slip), (2) long-lead equipment late delivery (transformer, UPS), (3) Uptime Institute certification findings requiring remediation, (4) local planning condition compliance.`,
               `Anchor tenant pre-commitments should be timed 12–18 months before ${con.handoverStr} — too early creates SLA exposure if handover slips, too late misses the price negotiation window. Current ${con.monthsLeft}-month horizon is ${con.monthsLeft > 12 ? 'suitable for initiating pre-commitment discussions now.' : 'approaching the pre-commitment window — begin sales outreach immediately.'}`,
             ]} />

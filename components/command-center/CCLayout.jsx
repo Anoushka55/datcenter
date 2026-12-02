@@ -11,6 +11,7 @@ import {
   Package, Shield, Plug, Globe, Gauge, Radar, Droplets, ShieldAlert, FileCheck2, Map, Network, Scale, SunMedium, Shuffle,
 } from 'lucide-react';
 import AICopilotPanel from './AICopilotPanel';
+import DemoBar from '@/components/eaiq/demo/DemoBar';
 
 // Lens names and routes come from the platform registry, shared with AI Stack and Services.
 const lensOf = (id) => LENSES.find((l) => l.id === id);
@@ -252,6 +253,7 @@ export default function CCLayout({ title, children }) {
         </div>
       </div>
       <AICopilotPanel forceOpen={copilotOpen} onOpenChange={setCopilotOpen} />
+      <DemoBar surface="cc" />
       <AnimatePresence>
         {toast && <Toast message={toast} onClose={() => setToast(null)} />}
       </AnimatePresence>

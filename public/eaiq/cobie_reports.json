@@ -1,0 +1,1677 @@
+{
+ "COBie_DC01_handover.xlsx": {
+  "file": "COBie_DC01_handover.xlsx",
+  "loaded_at": "2026-12-02T10:00:00Z",
+  "synthetic": true,
+  "sheets": {
+   "Contact": {
+    "rows": 5,
+    "mapped": 5,
+    "skipped": [],
+    "warnings": [],
+    "target": "Person, Vendor (WORKS_FOR)"
+   },
+   "Facility": {
+    "rows": 1,
+    "mapped": 1,
+    "skipped": [],
+    "warnings": [],
+    "target": "Site, Location (facility)"
+   },
+   "Floor": {
+    "rows": 4,
+    "mapped": 4,
+    "skipped": [],
+    "warnings": [],
+    "target": "Location (floor) LOCATION_IN facility"
+   },
+   "Space": {
+    "rows": 43,
+    "mapped": 42,
+    "skipped": [
+     {
+      "row": "L02-Data-hall-03",
+      "reason": "floor 'DC01-L02-Halls-Ext' does not exist, so the space cannot be placed"
+     }
+    ],
+    "warnings": [],
+    "target": "Location (space) LOCATION_IN floor; a data hall is also a Hall (HALL_IN); SourceRecord IDENTIFIES"
+   },
+   "Zone": {
+    "rows": 9,
+    "mapped": 9,
+    "skipped": [],
+    "warnings": [],
+    "target": "Zone, Location IN_ZONE"
+   },
+   "Type": {
+    "rows": 23,
+    "mapped": 23,
+    "skipped": [],
+    "warnings": [],
+    "target": "AssetModel (SOLD_BY Vendor)"
+   },
+   "Component": {
+    "rows": 503,
+    "mapped": 426,
+    "skipped": [
+     {
+      "row": "DC01-BW-005",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-BW-010",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-BW-015",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-CRAH-005",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-CRAH-010",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-CRAH-015",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-CRAH-020",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-CRAH-025",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-CRAH-030",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-CDU-005",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-005",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-010",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-015",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-020",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-025",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-030",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-035",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-040",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-045",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-050",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-055",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-060",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-065",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-070",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-075",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-080",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-085",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-090",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-095",
+      "reason": "space 'L02-Data-hall-03' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-CC-005",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-CC-010",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-ASD-005",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-005-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-005-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-010-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-010-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-015-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-015-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-020-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-020-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-025-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-025-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-030-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-030-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-035-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-035-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-040-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-040-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-045-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-045-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-050-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-050-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-055-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-055-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-060-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-060-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-065-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-065-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-070-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-070-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-075-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-075-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-080-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-080-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-085-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-085-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-090-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-090-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-095-RPDU-A",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-095-RPDU-B",
+      "reason": "space 'L02-Data-hall-03' does not exist; an asset needs a location"
+     },
+     {
+      "row": "DC01-RK-901",
+      "reason": "space 'L02-Data-hall-04' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-902",
+      "reason": "space 'L02-Data-hall-04' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-903",
+      "reason": "space 'L02-Data-hall-04' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-RK-904",
+      "reason": "space 'L02-Data-hall-04' does not exist; a rack needs a location"
+     },
+     {
+      "row": "DC01-FW-001",
+      "reason": "type 'TYP-FANWALL-600' does not exist, so the asset has no model or class"
+     },
+     {
+      "row": "DC01-FW-002",
+      "reason": "type 'TYP-FANWALL-600' does not exist, so the asset has no model or class"
+     },
+     {
+      "row": "DC01-CRAH-012",
+      "reason": "duplicate name: the second row is not loaded, because an asset can only be identified once"
+     }
+    ],
+    "warnings": [],
+    "target": "Asset (asset_type from Type.Category), LOCATED_AT Location, OF_MODEL, OF_CLASS, COVERED_BY Warranty; racks become Rack; SourceRecord IDENTIFIES"
+   },
+   "System": {
+    "rows": 13,
+    "mapped": 13,
+    "skipped": [],
+    "warnings": [
+     {
+      "row": "SYS-CHW-DC01",
+      "reason": "mapped, but 7 listed component(s) are not loaded: DC01-CRAH-005, DC01-CRAH-010, DC01-CRAH-015, DC01-CRAH-020, DC01-CRAH-025, DC01-CRAH-030, DC01-CDU-005"
+     },
+     {
+      "row": "SYS-TECH-DC01",
+      "reason": "mapped, but 1 listed component(s) are not loaded: DC01-CDU-005"
+     },
+     {
+      "row": "SYS-FIRE-DC01",
+      "reason": "mapped, but 1 listed component(s) are not loaded: DC01-ASD-005"
+     },
+     {
+      "row": "SYS-HEATREUSE-DC01",
+      "reason": "mapped, but 2 listed component(s) are not loaded: DC01-HX-001, DC01-HX-002"
+     }
+    ],
+    "target": "AssetSystem, Asset IN_SYSTEM, SYSTEM_AT Site"
+   },
+   "Assembly": {
+    "rows": 56,
+    "mapped": 47,
+    "skipped": [
+     {
+      "row": "ASM-RK-005",
+      "reason": "parent not loaded"
+     },
+     {
+      "row": "ASM-RK-010",
+      "reason": "parent not loaded"
+     },
+     {
+      "row": "ASM-RK-015",
+      "reason": "parent not loaded"
+     },
+     {
+      "row": "ASM-RK-020",
+      "reason": "parent not loaded"
+     },
+     {
+      "row": "ASM-RK-025",
+      "reason": "parent not loaded"
+     },
+     {
+      "row": "ASM-RK-030",
+      "reason": "parent not loaded"
+     },
+     {
+      "row": "ASM-RK-035",
+      "reason": "parent not loaded"
+     },
+     {
+      "row": "ASM-RK-040",
+      "reason": "parent not loaded"
+     },
+     {
+      "row": "ASM-RK-045",
+      "reason": "parent not loaded"
+     }
+    ],
+    "warnings": [],
+    "target": "Asset COMPONENT_OF Asset (Maximo ASSET.PARENT); a rack's own PDUs POWERS_RACK the rack"
+   },
+   "Connection": {
+    "rows": 142,
+    "mapped": 113,
+    "skipped": [
+     {
+      "row": "CON-PWR-035",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-040",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-045",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-051",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-056",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-061",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-066",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-067",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-071",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-072",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-076",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-077",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-081",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-083",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-086",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-088",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-091",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-093",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-096",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-099",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-101",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-104",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-PWR-106",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-CHW-115",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-CHW-120",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-CHW-125",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-CHW-130",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-CHW-135",
+      "reason": "one end is not loaded"
+     },
+     {
+      "row": "CON-CHW-140",
+      "reason": "one end is not loaded"
+     }
+    ],
+    "warnings": [],
+    "target": "Asset CONNECTS Asset; supply types also FEEDS (proposed)"
+   },
+   "Spare": {
+    "rows": 16,
+    "mapped": 16,
+    "skipped": [],
+    "warnings": [],
+    "target": "SparePart PART_FOR AssetModel, SUPPLIED_BY Vendor"
+   },
+   "Resource": {
+    "rows": 8,
+    "mapped": 6,
+    "skipped": [
+     {
+      "row": "RES-LOTO",
+      "reason": "training is not a stocked item; no model type holds it yet"
+     },
+     {
+      "row": "RES-HV-AP",
+      "reason": "training is not a stocked item; no model type holds it yet"
+     }
+    ],
+    "warnings": [],
+    "target": "Item (tools and materials)"
+   },
+   "Job": {
+    "rows": 16,
+    "mapped": 16,
+    "skipped": [],
+    "warnings": [],
+    "target": "JobPlan per job, JobTask per row (PRIOR_TASK), master PMSchedule PM_FOR each asset of the type (derived)"
+   },
+   "Impact": {
+    "rows": 5,
+    "mapped": 0,
+    "skipped": [
+     {
+      "row": "IMP-001",
+      "reason": "lifecycle impact (a UK addition to COBie) has no model type yet"
+     },
+     {
+      "row": "IMP-002",
+      "reason": "lifecycle impact (a UK addition to COBie) has no model type yet"
+     },
+     {
+      "row": "IMP-003",
+      "reason": "lifecycle impact (a UK addition to COBie) has no model type yet"
+     },
+     {
+      "row": "IMP-004",
+      "reason": "lifecycle impact (a UK addition to COBie) has no model type yet"
+     },
+     {
+      "row": "IMP-005",
+      "reason": "lifecycle impact (a UK addition to COBie) has no model type yet"
+     }
+    ],
+    "warnings": [],
+    "target": "not mapped"
+   },
+   "Document": {
+    "rows": 14,
+    "mapped": 14,
+    "skipped": [],
+    "warnings": [],
+    "target": "Document DESCRIBES Asset, AssetModel, Location or AssetSystem"
+   },
+   "Attribute": {
+    "rows": 103,
+    "mapped": 98,
+    "skipped": [
+     {
+      "row": "ATT-0099 on L02-Data-hall-03",
+      "reason": "its Space 'L02-Data-hall-03' is not loaded"
+     },
+     {
+      "row": "ATT-0100 on L02-Data-hall-03",
+      "reason": "its Space 'L02-Data-hall-03' is not loaded"
+     },
+     {
+      "row": "ATT-0101 on L02-Data-hall-03",
+      "reason": "its Space 'L02-Data-hall-03' is not loaded"
+     },
+     {
+      "row": "ATT-0102 on L02-Data-hall-03",
+      "reason": "its Space 'L02-Data-hall-03' is not loaded"
+     },
+     {
+      "row": "ATT-0103 on L02-Data-hall-03",
+      "reason": "its Space 'L02-Data-hall-03' is not loaded"
+     }
+    ],
+    "warnings": [],
+    "target": "Specification SPEC_OF Asset, AssetModel or Location"
+   },
+   "Coordinate": {
+    "rows": 490,
+    "mapped": 420,
+    "skipped": [
+     {
+      "row": "CRD-0071",
+      "reason": "its Component 'DC01-BW-005' is not loaded"
+     },
+     {
+      "row": "CRD-0076",
+      "reason": "its Component 'DC01-BW-010' is not loaded"
+     },
+     {
+      "row": "CRD-0081",
+      "reason": "its Component 'DC01-BW-015' is not loaded"
+     },
+     {
+      "row": "CRD-0111",
+      "reason": "its Component 'DC01-CRAH-005' is not loaded"
+     },
+     {
+      "row": "CRD-0116",
+      "reason": "its Component 'DC01-CRAH-010' is not loaded"
+     },
+     {
+      "row": "CRD-0121",
+      "reason": "its Component 'DC01-CRAH-015' is not loaded"
+     },
+     {
+      "row": "CRD-0126",
+      "reason": "its Component 'DC01-CRAH-020' is not loaded"
+     },
+     {
+      "row": "CRD-0131",
+      "reason": "its Component 'DC01-CRAH-025' is not loaded"
+     },
+     {
+      "row": "CRD-0136",
+      "reason": "its Component 'DC01-CRAH-030' is not loaded"
+     },
+     {
+      "row": "CRD-0143",
+      "reason": "its Component 'DC01-CDU-005' is not loaded"
+     },
+     {
+      "row": "CRD-0151",
+      "reason": "its Component 'DC01-RK-005' is not loaded"
+     },
+     {
+      "row": "CRD-0156",
+      "reason": "its Component 'DC01-RK-010' is not loaded"
+     },
+     {
+      "row": "CRD-0161",
+      "reason": "its Component 'DC01-RK-015' is not loaded"
+     },
+     {
+      "row": "CRD-0166",
+      "reason": "its Component 'DC01-RK-020' is not loaded"
+     },
+     {
+      "row": "CRD-0171",
+      "reason": "its Component 'DC01-RK-025' is not loaded"
+     },
+     {
+      "row": "CRD-0176",
+      "reason": "its Component 'DC01-RK-030' is not loaded"
+     },
+     {
+      "row": "CRD-0181",
+      "reason": "its Component 'DC01-RK-035' is not loaded"
+     },
+     {
+      "row": "CRD-0186",
+      "reason": "its Component 'DC01-RK-040' is not loaded"
+     },
+     {
+      "row": "CRD-0191",
+      "reason": "its Component 'DC01-RK-045' is not loaded"
+     },
+     {
+      "row": "CRD-0196",
+      "reason": "its Component 'DC01-RK-050' is not loaded"
+     },
+     {
+      "row": "CRD-0201",
+      "reason": "its Component 'DC01-RK-055' is not loaded"
+     },
+     {
+      "row": "CRD-0206",
+      "reason": "its Component 'DC01-RK-060' is not loaded"
+     },
+     {
+      "row": "CRD-0211",
+      "reason": "its Component 'DC01-RK-065' is not loaded"
+     },
+     {
+      "row": "CRD-0216",
+      "reason": "its Component 'DC01-RK-070' is not loaded"
+     },
+     {
+      "row": "CRD-0221",
+      "reason": "its Component 'DC01-RK-075' is not loaded"
+     },
+     {
+      "row": "CRD-0226",
+      "reason": "its Component 'DC01-RK-080' is not loaded"
+     },
+     {
+      "row": "CRD-0231",
+      "reason": "its Component 'DC01-RK-085' is not loaded"
+     },
+     {
+      "row": "CRD-0236",
+      "reason": "its Component 'DC01-RK-090' is not loaded"
+     },
+     {
+      "row": "CRD-0241",
+      "reason": "its Component 'DC01-RK-095' is not loaded"
+     },
+     {
+      "row": "CRD-0247",
+      "reason": "its Component 'DC01-CC-005' is not loaded"
+     },
+     {
+      "row": "CRD-0252",
+      "reason": "its Component 'DC01-CC-010' is not loaded"
+     },
+     {
+      "row": "CRD-0261",
+      "reason": "its Component 'DC01-ASD-005' is not loaded"
+     },
+     {
+      "row": "CRD-0307",
+      "reason": "its Component 'DC01-RK-005-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0308",
+      "reason": "its Component 'DC01-RK-005-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0317",
+      "reason": "its Component 'DC01-RK-010-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0318",
+      "reason": "its Component 'DC01-RK-010-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0327",
+      "reason": "its Component 'DC01-RK-015-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0328",
+      "reason": "its Component 'DC01-RK-015-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0337",
+      "reason": "its Component 'DC01-RK-020-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0338",
+      "reason": "its Component 'DC01-RK-020-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0347",
+      "reason": "its Component 'DC01-RK-025-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0348",
+      "reason": "its Component 'DC01-RK-025-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0357",
+      "reason": "its Component 'DC01-RK-030-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0358",
+      "reason": "its Component 'DC01-RK-030-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0367",
+      "reason": "its Component 'DC01-RK-035-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0368",
+      "reason": "its Component 'DC01-RK-035-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0377",
+      "reason": "its Component 'DC01-RK-040-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0378",
+      "reason": "its Component 'DC01-RK-040-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0387",
+      "reason": "its Component 'DC01-RK-045-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0388",
+      "reason": "its Component 'DC01-RK-045-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0397",
+      "reason": "its Component 'DC01-RK-050-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0398",
+      "reason": "its Component 'DC01-RK-050-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0407",
+      "reason": "its Component 'DC01-RK-055-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0408",
+      "reason": "its Component 'DC01-RK-055-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0417",
+      "reason": "its Component 'DC01-RK-060-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0418",
+      "reason": "its Component 'DC01-RK-060-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0427",
+      "reason": "its Component 'DC01-RK-065-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0428",
+      "reason": "its Component 'DC01-RK-065-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0437",
+      "reason": "its Component 'DC01-RK-070-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0438",
+      "reason": "its Component 'DC01-RK-070-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0447",
+      "reason": "its Component 'DC01-RK-075-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0448",
+      "reason": "its Component 'DC01-RK-075-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0457",
+      "reason": "its Component 'DC01-RK-080-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0458",
+      "reason": "its Component 'DC01-RK-080-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0467",
+      "reason": "its Component 'DC01-RK-085-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0468",
+      "reason": "its Component 'DC01-RK-085-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0477",
+      "reason": "its Component 'DC01-RK-090-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0478",
+      "reason": "its Component 'DC01-RK-090-RPDU-B' is not loaded"
+     },
+     {
+      "row": "CRD-0487",
+      "reason": "its Component 'DC01-RK-095-RPDU-A' is not loaded"
+     },
+     {
+      "row": "CRD-0488",
+      "reason": "its Component 'DC01-RK-095-RPDU-B' is not loaded"
+     }
+    ],
+    "warnings": [],
+    "target": "x_m, y_m, z_m, rotation_deg on the Asset or Location (geometry, not links)"
+   },
+   "Issue": {
+    "rows": 5,
+    "mapped": 3,
+    "skipped": [
+     {
+      "row": "ISS-003",
+      "reason": "its target is not loaded"
+     },
+     {
+      "row": "ISS-005",
+      "reason": "its target is not loaded"
+     }
+    ],
+    "warnings": [],
+    "target": "Snag SNAG_ON Asset or Location"
+   }
+  },
+  "problems": [
+   {
+    "check": "C02",
+    "sheet": "Component",
+    "row": "DC01-RK-901",
+    "problem": "Space 'L02-Data-hall-04' is not on the Space sheet"
+   },
+   {
+    "check": "C02",
+    "sheet": "Component",
+    "row": "DC01-RK-902",
+    "problem": "Space 'L02-Data-hall-04' is not on the Space sheet"
+   },
+   {
+    "check": "C02",
+    "sheet": "Component",
+    "row": "DC01-RK-903",
+    "problem": "Space 'L02-Data-hall-04' is not on the Space sheet"
+   },
+   {
+    "check": "C02",
+    "sheet": "Component",
+    "row": "DC01-RK-904",
+    "problem": "Space 'L02-Data-hall-04' is not on the Space sheet"
+   },
+   {
+    "check": "C01",
+    "sheet": "Component",
+    "row": "DC01-FW-001",
+    "problem": "TypeName 'TYP-FANWALL-600' is not on the Type sheet"
+   },
+   {
+    "check": "C01",
+    "sheet": "Component",
+    "row": "DC01-FW-002",
+    "problem": "TypeName 'TYP-FANWALL-600' is not on the Type sheet"
+   },
+   {
+    "check": "C14",
+    "sheet": "Component",
+    "row": "DC01-PM-101",
+    "problem": "no serial number and no warranty start date recorded"
+   },
+   {
+    "check": "C14",
+    "sheet": "Component",
+    "row": "DC01-PM-102",
+    "problem": "no serial number and no warranty start date recorded"
+   },
+   {
+    "check": "C14",
+    "sheet": "Component",
+    "row": "DC01-PM-103",
+    "problem": "no serial number and no warranty start date recorded"
+   },
+   {
+    "check": "C14",
+    "sheet": "Component",
+    "row": "DC01-PM-104",
+    "problem": "no serial number and no warranty start date recorded"
+   },
+   {
+    "check": "C14",
+    "sheet": "Component",
+    "row": "DC01-PM-105",
+    "problem": "no serial number and no warranty start date recorded"
+   },
+   {
+    "check": "C14",
+    "sheet": "Component",
+    "row": "DC01-PM-106",
+    "problem": "no serial number and no warranty start date recorded"
+   },
+   {
+    "check": "C03",
+    "sheet": "Space",
+    "row": "L02-Data-hall-03",
+    "problem": "FloorName 'DC01-L02-Halls-Ext' is not on the Floor sheet"
+   },
+   {
+    "check": "C05",
+    "sheet": "System",
+    "row": "SYS-HEATREUSE-DC01",
+    "problem": "component 'DC01-HX-001' is not on the Component sheet"
+   },
+   {
+    "check": "C05",
+    "sheet": "System",
+    "row": "SYS-HEATREUSE-DC01",
+    "problem": "component 'DC01-HX-002' is not on the Component sheet"
+   },
+   {
+    "check": "C12",
+    "sheet": "Component",
+    "row": "DC01-CRAH-012",
+    "problem": "name appears more than once"
+   }
+  ],
+  "checks": {
+   "C01": "Component type exists",
+   "C02": "Component space exists",
+   "C03": "Space floor exists",
+   "C04": "Zone spaces exist",
+   "C05": "System components exist",
+   "C06": "Assembly parts exist",
+   "C07": "Connection ends exist",
+   "C08": "Spare type exists",
+   "C09": "Job type, prior tasks and resources exist",
+   "C10": "Attribute, document, coordinate, impact and issue targets exist",
+   "C11": "Creator is a listed contact",
+   "C12": "Names are unique within a sheet",
+   "C13": "Exactly one facility",
+   "C14": "Component serial number and warranty start are recorded"
+  },
+  "chain": {
+   "components": 503,
+   "resolved": 427
+  },
+  "graph": {
+   "nodes": 1562,
+   "edges": 4382,
+   "node_types": {
+    "IngestFile": 1,
+    "SourceSystem": 1,
+    "Vendor": 4,
+    "Person": 5,
+    "Site": 1,
+    "Location": 47,
+    "SourceRecord": 468,
+    "Hall": 4,
+    "Zone": 9,
+    "AssetModel": 23,
+    "Asset": 349,
+    "EquipmentClass": 32,
+    "Warranty": 343,
+    "Rack": 77,
+    "AssetSystem": 13,
+    "SparePart": 16,
+    "Item": 6,
+    "JobPlan": 16,
+    "PMSchedule": 16,
+    "JobTask": 16,
+    "Document": 14,
+    "Specification": 98,
+    "Snag": 3
+   },
+   "relationships": {
+    "WORKS_FOR": 5,
+    "LOCATION_IN": 47,
+    "IDENTIFIES": 468,
+    "FROM_SYSTEM": 468,
+    "IN_FILE": 468,
+    "SITE_HAS_HALL": 4,
+    "HALL_IN": 4,
+    "IN_ZONE": 46,
+    "LOCATED_AT": 426,
+    "OF_MODEL": 349,
+    "CLASS_PARENT": 28,
+    "OF_CLASS": 349,
+    "COVERED_BY": 343,
+    "COOLS_RACK": 501,
+    "SYSTEM_AT": 13,
+    "IN_SYSTEM": 181,
+    "COMPONENT_OF": 16,
+    "POWERS_RACK": 78,
+    "CONNECTS": 113,
+    "FEEDS": 113,
+    "PART_FOR": 16,
+    "SUPPLIED_BY": 16,
+    "PLAN_FOR": 16,
+    "USES_PLAN": 16,
+    "PM_FOR": 150,
+    "TASK_OF": 16,
+    "NEEDS_ITEM": 17,
+    "DESCRIBES": 14,
+    "SPEC_OF": 98,
+    "SNAG_ON": 3
+   }
+  },
+  "rules": [
+   {
+    "id": "S01",
+    "rule": "Every node and link has a valid origin",
+    "broken": []
+   },
+   {
+    "id": "S02",
+    "rule": "Only declared properties are used",
+    "broken": []
+   },
+   {
+    "id": "S03",
+    "rule": "Every link joins allowed types",
+    "broken": []
+   },
+   {
+    "id": "P01",
+    "rule": "Every ingested link records its source file and load time",
+    "broken": []
+   },
+   {
+    "id": "P02",
+    "rule": "Every ingested node records its source file and load time",
+    "broken": []
+   }
+  ],
+  "input_classes": {
+   "asset": {
+    "sheets": [
+     "Contact",
+     "Facility",
+     "Floor",
+     "Space",
+     "Zone",
+     "Type",
+     "Component",
+     "Spare",
+     "Document",
+     "Attribute",
+     "Issue"
+    ],
+    "rows": 726,
+    "mapped": 641
+   },
+   "connectivity": {
+    "sheets": [
+     "System",
+     "Assembly",
+     "Connection"
+    ],
+    "rows": 211,
+    "mapped": 173
+   },
+   "behaviour": {
+    "sheets": [
+     "Resource",
+     "Job"
+    ],
+    "rows": 24,
+    "mapped": 22
+   },
+   "geometry": {
+    "sheets": [
+     "Coordinate"
+    ],
+    "rows": 490,
+    "mapped": 420
+   }
+  },
+  "not_from_cobie": [
+   "Live telemetry from BMS, EPMS and meters",
+   "Historian time series",
+   "Work order and failure history",
+   "Panel contents and cable schedules",
+   "Point lists mapping BMS points to assets"
+  ],
+  "surface": "command-centre",
+  "siteid": "DC01"
+ },
+ "COBie_T2_PierB_handover.xlsx": {
+  "file": "COBie_T2_PierB_handover.xlsx",
+  "loaded_at": "2026-12-02T10:00:00Z",
+  "synthetic": true,
+  "sheets": {
+   "Contact": {
+    "rows": 6,
+    "mapped": 6,
+    "skipped": [],
+    "warnings": [],
+    "target": "Person, Vendor (WORKS_FOR)"
+   },
+   "Facility": {
+    "rows": 1,
+    "mapped": 1,
+    "skipped": [],
+    "warnings": [],
+    "target": "Site, Location (facility)"
+   },
+   "Floor": {
+    "rows": 4,
+    "mapped": 4,
+    "skipped": [],
+    "warnings": [],
+    "target": "Location (floor) LOCATION_IN facility"
+   },
+   "Space": {
+    "rows": 56,
+    "mapped": 55,
+    "skipped": [
+     {
+      "row": "L02-Mezzanine-retail-01",
+      "reason": "floor 'B-L02-Mezzanine' does not exist, so the space cannot be placed"
+     }
+    ],
+    "warnings": [],
+    "target": "Location (space) LOCATION_IN floor; a data hall is also a Hall (HALL_IN); SourceRecord IDENTIFIES"
+   },
+   "Zone": {
+    "rows": 9,
+    "mapped": 9,
+    "skipped": [],
+    "warnings": [],
+    "target": "Zone, Location IN_ZONE"
+   },
+   "Type": {
+    "rows": 16,
+    "mapped": 16,
+    "skipped": [],
+    "warnings": [],
+    "target": "AssetModel (SOLD_BY Vendor)"
+   },
+   "Component": {
+    "rows": 142,
+    "mapped": 136,
+    "skipped": [
+     {
+      "row": "B-BC-901",
+      "reason": "space 'L00-Baggage-transfer-01' does not exist; an asset needs a location"
+     },
+     {
+      "row": "B-BC-902",
+      "reason": "space 'L00-Baggage-transfer-01' does not exist; an asset needs a location"
+     },
+     {
+      "row": "B-BC-903",
+      "reason": "space 'L00-Baggage-transfer-01' does not exist; an asset needs a location"
+     },
+     {
+      "row": "B-GPU-001",
+      "reason": "type 'TYP-GPU-400HZ' does not exist, so the asset has no model or class"
+     },
+     {
+      "row": "B-GPU-002",
+      "reason": "type 'TYP-GPU-400HZ' does not exist, so the asset has no model or class"
+     },
+     {
+      "row": "B-ESC-003",
+      "reason": "duplicate name: the second row is not loaded, because an asset can only be identified once"
+     }
+    ],
+    "warnings": [],
+    "target": "Asset (asset_type from Type.Category), LOCATED_AT Location, OF_MODEL, OF_CLASS, COVERED_BY Warranty; racks become Rack; SourceRecord IDENTIFIES"
+   },
+   "System": {
+    "rows": 11,
+    "mapped": 11,
+    "skipped": [],
+    "warnings": [
+     {
+      "row": "SYS-PCA-B",
+      "reason": "mapped, but 3 listed component(s) are not loaded: B-PCA-001, B-PCA-002, B-PCA-003"
+     }
+    ],
+    "target": "AssetSystem, Asset IN_SYSTEM, SYSTEM_AT Site"
+   },
+   "Assembly": {
+    "rows": 6,
+    "mapped": 6,
+    "skipped": [],
+    "warnings": [],
+    "target": "Asset COMPONENT_OF Asset (Maximo ASSET.PARENT); a rack's own PDUs POWERS_RACK the rack"
+   },
+   "Connection": {
+    "rows": 30,
+    "mapped": 30,
+    "skipped": [],
+    "warnings": [],
+    "target": "Asset CONNECTS Asset; supply types also FEEDS (proposed)"
+   },
+   "Spare": {
+    "rows": 16,
+    "mapped": 16,
+    "skipped": [],
+    "warnings": [],
+    "target": "SparePart PART_FOR AssetModel, SUPPLIED_BY Vendor"
+   },
+   "Resource": {
+    "rows": 8,
+    "mapped": 6,
+    "skipped": [
+     {
+      "row": "RES-PERMIT-HOT",
+      "reason": "training is not a stocked item; no model type holds it yet"
+     },
+     {
+      "row": "RES-LOTO",
+      "reason": "training is not a stocked item; no model type holds it yet"
+     }
+    ],
+    "warnings": [],
+    "target": "Item (tools and materials)"
+   },
+   "Job": {
+    "rows": 14,
+    "mapped": 14,
+    "skipped": [],
+    "warnings": [],
+    "target": "JobPlan per job, JobTask per row (PRIOR_TASK), master PMSchedule PM_FOR each asset of the type (derived)"
+   },
+   "Impact": {
+    "rows": 4,
+    "mapped": 0,
+    "skipped": [
+     {
+      "row": "IMP-001",
+      "reason": "lifecycle impact (a UK addition to COBie) has no model type yet"
+     },
+     {
+      "row": "IMP-002",
+      "reason": "lifecycle impact (a UK addition to COBie) has no model type yet"
+     },
+     {
+      "row": "IMP-003",
+      "reason": "lifecycle impact (a UK addition to COBie) has no model type yet"
+     },
+     {
+      "row": "IMP-004",
+      "reason": "lifecycle impact (a UK addition to COBie) has no model type yet"
+     }
+    ],
+    "warnings": [],
+    "target": "not mapped"
+   },
+   "Document": {
+    "rows": 10,
+    "mapped": 10,
+    "skipped": [],
+    "warnings": [],
+    "target": "Document DESCRIBES Asset, AssetModel, Location or AssetSystem"
+   },
+   "Attribute": {
+    "rows": 100,
+    "mapped": 100,
+    "skipped": [],
+    "warnings": [],
+    "target": "Specification SPEC_OF Asset, AssetModel or Location"
+   },
+   "Coordinate": {
+    "rows": 129,
+    "mapped": 129,
+    "skipped": [],
+    "warnings": [],
+    "target": "x_m, y_m, z_m, rotation_deg on the Asset or Location (geometry, not links)"
+   },
+   "Issue": {
+    "rows": 4,
+    "mapped": 3,
+    "skipped": [
+     {
+      "row": "ISS-003",
+      "reason": "its target is not loaded"
+     }
+    ],
+    "warnings": [],
+    "target": "Snag SNAG_ON Asset or Location"
+   }
+  },
+  "problems": [
+   {
+    "check": "C02",
+    "sheet": "Component",
+    "row": "B-BC-901",
+    "problem": "Space 'L00-Baggage-transfer-01' is not on the Space sheet"
+   },
+   {
+    "check": "C02",
+    "sheet": "Component",
+    "row": "B-BC-902",
+    "problem": "Space 'L00-Baggage-transfer-01' is not on the Space sheet"
+   },
+   {
+    "check": "C02",
+    "sheet": "Component",
+    "row": "B-BC-903",
+    "problem": "Space 'L00-Baggage-transfer-01' is not on the Space sheet"
+   },
+   {
+    "check": "C01",
+    "sheet": "Component",
+    "row": "B-GPU-001",
+    "problem": "TypeName 'TYP-GPU-400HZ' is not on the Type sheet"
+   },
+   {
+    "check": "C01",
+    "sheet": "Component",
+    "row": "B-GPU-002",
+    "problem": "TypeName 'TYP-GPU-400HZ' is not on the Type sheet"
+   },
+   {
+    "check": "C14",
+    "sheet": "Component",
+    "row": "B-FIDS-101",
+    "problem": "no serial number and no warranty start date recorded"
+   },
+   {
+    "check": "C14",
+    "sheet": "Component",
+    "row": "B-FIDS-102",
+    "problem": "no serial number and no warranty start date recorded"
+   },
+   {
+    "check": "C14",
+    "sheet": "Component",
+    "row": "B-FIDS-103",
+    "problem": "no serial number and no warranty start date recorded"
+   },
+   {
+    "check": "C14",
+    "sheet": "Component",
+    "row": "B-FIDS-104",
+    "problem": "no serial number and no warranty start date recorded"
+   },
+   {
+    "check": "C14",
+    "sheet": "Component",
+    "row": "B-FIDS-105",
+    "problem": "no serial number and no warranty start date recorded"
+   },
+   {
+    "check": "C14",
+    "sheet": "Component",
+    "row": "B-FIDS-106",
+    "problem": "no serial number and no warranty start date recorded"
+   },
+   {
+    "check": "C14",
+    "sheet": "Component",
+    "row": "B-FIDS-107",
+    "problem": "no serial number and no warranty start date recorded"
+   },
+   {
+    "check": "C03",
+    "sheet": "Space",
+    "row": "L02-Mezzanine-retail-01",
+    "problem": "FloorName 'B-L02-Mezzanine' is not on the Floor sheet"
+   },
+   {
+    "check": "C05",
+    "sheet": "System",
+    "row": "SYS-PCA-B",
+    "problem": "component 'B-PCA-001' is not on the Component sheet"
+   },
+   {
+    "check": "C05",
+    "sheet": "System",
+    "row": "SYS-PCA-B",
+    "problem": "component 'B-PCA-002' is not on the Component sheet"
+   },
+   {
+    "check": "C05",
+    "sheet": "System",
+    "row": "SYS-PCA-B",
+    "problem": "component 'B-PCA-003' is not on the Component sheet"
+   },
+   {
+    "check": "C12",
+    "sheet": "Component",
+    "row": "B-ESC-003",
+    "problem": "name appears more than once"
+   }
+  ],
+  "checks": {
+   "C01": "Component type exists",
+   "C02": "Component space exists",
+   "C03": "Space floor exists",
+   "C04": "Zone spaces exist",
+   "C05": "System components exist",
+   "C06": "Assembly parts exist",
+   "C07": "Connection ends exist",
+   "C08": "Spare type exists",
+   "C09": "Job type, prior tasks and resources exist",
+   "C10": "Attribute, document, coordinate, impact and issue targets exist",
+   "C11": "Creator is a listed contact",
+   "C12": "Names are unique within a sheet",
+   "C13": "Exactly one facility",
+   "C14": "Component serial number and warranty start are recorded"
+  },
+  "chain": {
+   "components": 142,
+   "resolved": 137
+  },
+  "graph": {
+   "nodes": 752,
+   "edges": 1689,
+   "node_types": {
+    "IngestFile": 1,
+    "SourceSystem": 1,
+    "Vendor": 5,
+    "Person": 6,
+    "Site": 1,
+    "Location": 60,
+    "SourceRecord": 191,
+    "Zone": 9,
+    "AssetModel": 16,
+    "Asset": 118,
+    "EquipmentClass": 27,
+    "Warranty": 111,
+    "Rack": 18,
+    "AssetSystem": 11,
+    "SparePart": 16,
+    "Item": 6,
+    "JobPlan": 14,
+    "PMSchedule": 14,
+    "JobTask": 14,
+    "Document": 10,
+    "Specification": 100,
+    "Snag": 3
+   },
+   "relationships": {
+    "WORKS_FOR": 6,
+    "LOCATION_IN": 60,
+    "IDENTIFIES": 191,
+    "FROM_SYSTEM": 191,
+    "IN_FILE": 191,
+    "IN_ZONE": 55,
+    "LOCATED_AT": 136,
+    "OF_MODEL": 118,
+    "CLASS_PARENT": 20,
+    "OF_CLASS": 118,
+    "COVERED_BY": 111,
+    "SYSTEM_AT": 11,
+    "IN_SYSTEM": 117,
+    "COMPONENT_OF": 12,
+    "CONNECTS": 30,
+    "FEEDS": 3,
+    "PART_FOR": 16,
+    "SUPPLIED_BY": 16,
+    "PLAN_FOR": 14,
+    "USES_PLAN": 14,
+    "PM_FOR": 116,
+    "TASK_OF": 14,
+    "NEEDS_ITEM": 16,
+    "DESCRIBES": 10,
+    "SPEC_OF": 100,
+    "SNAG_ON": 3
+   }
+  },
+  "rules": [
+   {
+    "id": "S01",
+    "rule": "Every node and link has a valid origin",
+    "broken": []
+   },
+   {
+    "id": "S02",
+    "rule": "Only declared properties are used",
+    "broken": []
+   },
+   {
+    "id": "S03",
+    "rule": "Every link joins allowed types",
+    "broken": []
+   },
+   {
+    "id": "P01",
+    "rule": "Every ingested link records its source file and load time",
+    "broken": []
+   },
+   {
+    "id": "P02",
+    "rule": "Every ingested node records its source file and load time",
+    "broken": []
+   }
+  ],
+  "input_classes": {
+   "asset": {
+    "sheets": [
+     "Contact",
+     "Facility",
+     "Floor",
+     "Space",
+     "Zone",
+     "Type",
+     "Component",
+     "Spare",
+     "Document",
+     "Attribute",
+     "Issue"
+    ],
+    "rows": 364,
+    "mapped": 356
+   },
+   "connectivity": {
+    "sheets": [
+     "System",
+     "Assembly",
+     "Connection"
+    ],
+    "rows": 47,
+    "mapped": 47
+   },
+   "behaviour": {
+    "sheets": [
+     "Resource",
+     "Job"
+    ],
+    "rows": 22,
+    "mapped": 20
+   },
+   "geometry": {
+    "sheets": [
+     "Coordinate"
+    ],
+    "rows": 129,
+    "mapped": 129
+   }
+  },
+  "not_from_cobie": [
+   "Live telemetry from BMS, EPMS and meters",
+   "Historian time series",
+   "Work order and failure history",
+   "Panel contents and cable schedules",
+   "Point lists mapping BMS points to assets"
+  ],
+  "surface": "eai",
+  "siteid": "EIA01"
+ }
+}

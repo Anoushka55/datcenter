@@ -1,7 +1,8 @@
 'use client';
+import { inrUsdM } from '@/lib/inr';
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Users, TrendingUp, DollarSign, AlertTriangle, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
+import { Users, TrendingUp, IndianRupee, AlertTriangle, ChevronDown, ChevronUp, Sparkles } from 'lucide-react';
 import CCLayout from '@/components/command-center/CCLayout';
 import { mockTenants } from '@/data/mock/index';
 
@@ -174,7 +175,7 @@ export default function TenantsPage() {
               { label: 'Total Tenants', value: String(mockTenants.length), icon: Users, color: '#005EB8' },
               { label: 'Contracted Racks', value: totalRacks.toLocaleString(), icon: TrendingUp, color: '#00338D' },
               { label: 'Avg. Utilization', value: `${avgUtil}%`, icon: TrendingUp, color: '#00B0A0' },
-              { label: 'Annual Revenue', value: `$${totalRevenue}M`, icon: DollarSign, color: '#7C3AED' },
+              { label: 'Annual Revenue', value: inrUsdM(totalRevenue), icon: IndianRupee, color: '#7C3AED' },
             ].map((kpi, i) => {
               const Icon = kpi.icon;
               return (

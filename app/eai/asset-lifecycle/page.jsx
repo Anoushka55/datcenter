@@ -1,4 +1,6 @@
 'use client';
+import EstateTabs from '@/components/eaiq/eai/EstateTabs';
+import { EstateLifecycle } from '@/components/eaiq/eai/Estate';
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter, useSearchParams, usePathname } from 'next/navigation';
 import {
@@ -1288,7 +1290,7 @@ function AssetLifecycleInner() {
   );
 }
 
-export default function AssetLifecyclePage() {
+function AssetLifecyclePageSample() {
   return (
     <Suspense fallback={
       <div style={{ height: 'calc(100vh - 56px)', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#F4F6F9', color: '#9CA3AF', fontSize: 12 }}>
@@ -1298,4 +1300,9 @@ export default function AssetLifecyclePage() {
       <AssetLifecycleInner />
     </Suspense>
   );
+}
+
+// The estate the graph holds from connected sources, beside the illustrative portfolio.
+export default function AssetLifecyclePage() {
+  return <EstateTabs title="Asset lifecycle" estate={<EstateLifecycle />}><AssetLifecyclePageSample /></EstateTabs>;
 }

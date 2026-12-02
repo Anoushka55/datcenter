@@ -5,7 +5,7 @@
 // maxValue: denominator for bar width (defaults to items[0].value)
 // onItemClick(item) — optional; when set, rows become clickable/hoverable
 // activeLabel — optional; highlights the row whose label matches, dims the rest
-export default function HorizontalBarList({ items = [], maxValue, unit = '', prefix = '', labelWidth = 64, onItemClick, activeLabel }) {
+export default function HorizontalBarList({ items = [], maxValue, unit = '', prefix = '', format, labelWidth = 64, onItemClick, activeLabel }) {
   const max = maxValue ?? items[0]?.value ?? 1;
 
   return (
@@ -47,8 +47,8 @@ export default function HorizontalBarList({ items = [], maxValue, unit = '', pre
               <div style={{ width: `${pct}%`, height: '100%', borderRadius: 3, background: color, transition: 'width 0.4s ease' }} />
             </div>
             {/* Value */}
-            <span style={{ fontSize: 10, fontWeight: 700, color: '#1A1F36', width: 42, textAlign: 'right', flexShrink: 0, fontFamily: 'ui-monospace,monospace' }}>
-              {prefix}{item.value.toLocaleString()}{unit}
+            <span style={{ fontSize: 10, fontWeight: 700, color: '#1A1F36', minWidth: 42, textAlign: 'right', flexShrink: 0, fontFamily: 'ui-monospace,monospace' }}>
+              {format ? format(item.value) : `${prefix}${item.value.toLocaleString()}${unit}`}
             </span>
           </Tag>
         );

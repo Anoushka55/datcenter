@@ -1,4 +1,5 @@
 'use client';
+import { inrUsdM } from '@/lib/inr';
 import { useState, useMemo, useRef } from 'react';
 import { createPortal } from 'react-dom';
 import {
@@ -579,7 +580,7 @@ export default function GlobalDashboardPanel({ activeRegion, dataSource = 'Googl
             elaboration={`Power Usage Effectiveness: total facility power ÷ IT equipment power. Industry average is 1.58; hyperscaler best-in-class is below 1.10. A PUE of ${stats.avgPUE} means every watt of compute draws ${stats.avgPUE}W from the grid — the overhead above 1.0 is cooling, lighting, and power conversion losses. Each 0.01 PUE reduction saves millions in annual energy cost at this portfolio scale.`}
             impact={[
               `PUE ${stats.avgPUE} means ${((stats.avgPUE - 1) * 100).toFixed(0)}% of energy consumed by this portfolio is overhead — cooling, lighting, and power conversion losses not delivering compute. At ${stats.totalMW} MW IT load, that overhead represents ${(stats.totalMW * (stats.avgPUE - 1)).toFixed(0)} MW of non-productive energy draw annually.`,
-              `Each 0.01 PUE reduction translates to ${(stats.totalMW * 0.01 * 8760 / 1000).toFixed(0)} MWh of avoided annual consumption. At average grid cost of $60–80/MWh, this represents $${(stats.totalMW * 0.01 * 8760 * 70 / 1000000).toFixed(1)}M per year in direct energy cost savings at this portfolio scale.`,
+              `Each 0.01 PUE reduction translates to ${(stats.totalMW * 0.01 * 8760 / 1000).toFixed(0)} MWh of avoided annual consumption. At average grid cost of ₹5,040–6,720/MWh, this represents ${inrUsdM((stats.totalMW * 0.01 * 8760 * 70 / 1000000).toFixed(1))} per year in direct energy cost savings at this portfolio scale.`,
               `PUE below 1.10 qualifies for LEED Platinum data center certification, green bond alignment, and preferred ESG-linked financing rates (typically 15–25bps interest reduction). PUE is evaluated in all major sustainability frameworks: CDP, RE100, CSRD, and ENERGY STAR Data Center.`,
             ]} />
           <KPI label="Avg Renewable" value={`${stats.avgRenewable}%`} sub="Renewable Energy Mix" color={C.green}

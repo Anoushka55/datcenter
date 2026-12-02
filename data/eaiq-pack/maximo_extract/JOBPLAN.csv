@@ -1,0 +1,24 @@
+JPNUM,SITEID,ORGID,DESCRIPTION,STATUS,JPDURATION,PRIORITY,TEMPLATETYPE,CHANGEDATE
+JP-ESC-M,EIA01,EIA,Monthly escalator inspection,ACTIVE,2.0,2,PM,2026-12-01 00:00:00
+JP-ESC-A,EIA01,EIA,Annual statutory examination,ACTIVE,8.0,2,PM,2026-12-01 00:00:00
+JP-TRV-M,EIA01,EIA,Monthly travelator inspection,ACTIVE,2.0,2,PM,2026-12-01 00:00:00
+JP-LFT-M,EIA01,EIA,Monthly lift service,ACTIVE,2.0,2,PM,2026-12-01 00:00:00
+JP-BC-Q,EIA01,EIA,Quarterly belt and roller inspection,ACTIVE,1.5,2,PM,2026-12-01 00:00:00
+JP-HBS-M,EIA01,EIA,Monthly screening calibration,ACTIVE,4.0,2,PM,2026-12-01 00:00:00
+JP-CAR-Q,EIA01,EIA,Quarterly carousel inspection,ACTIVE,2.5,2,PM,2026-12-01 00:00:00
+JP-AHU-Q,EIA01,EIA,Quarterly filter change and belt check,ACTIVE,3.0,2,PM,2026-12-01 00:00:00
+JP-CH-A,EIA01,EIA,Annual chiller service,ACTIVE,16.0,2,PM,2026-12-01 00:00:00
+JP-PMP-S,EIA01,EIA,Six monthly pump inspection,ACTIVE,2.0,2,PM,2026-12-01 00:00:00
+JP-UPS-S,EIA01,EIA,Six monthly UPS and battery check,ACTIVE,4.0,2,PM,2026-12-01 00:00:00
+JP-SWG-A,EIA01,EIA,Annual thermographic survey,ACTIVE,6.0,2,PM,2026-12-01 00:00:00
+JP-GEN-M,EIA01,EIA,Monthly generator run test,ACTIVE,2.0,2,PM,2026-12-01 00:00:00
+JP-GEN-A,EIA01,EIA,Annual load bank test,ACTIVE,12.0,2,PM,2026-12-01 00:00:00
+JP-PBB-M,EIA01,EIA,Monthly boarding bridge inspection,ACTIVE,3.0,2,PM,2026-12-01 00:00:00
+JP-FP-W,EIA01,EIA,Weekly fire alarm test,ACTIVE,1.0,2,PM,2026-12-01 00:00:00
+JP-FPMP-M,EIA01,EIA,Monthly fire pump run,ACTIVE,1.5,2,PM,2026-12-01 00:00:00
+JP-CRAH-Q,EIA01,EIA,Quarterly CRAH filter change,ACTIVE,1.0,2,PM,2026-12-01 00:00:00
+JP-FIDS-A,EIA01,EIA,Annual display clean and check,ACTIVE,0.5,2,PM,2026-12-01 00:00:00
+JP-SEC-M,EIA01,EIA,Monthly security lane service,ACTIVE,2.0,2,PM,2026-12-01 00:00:00
+JP-CCTV-S,EIA01,EIA,Six monthly camera clean and focus,ACTIVE,0.5,2,PM,2026-12-01 00:00:00
+JP-DOOR-Q,EIA01,EIA,Quarterly automatic door service,ACTIVE,1.0,2,PM,2026-12-01 00:00:00
+JP-GPU-M,EIA01,EIA,Monthly ground power unit check,ACTIVE,2.0,2,PM,2026-12-01 00:00:00

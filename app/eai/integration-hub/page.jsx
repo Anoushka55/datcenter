@@ -1,4 +1,6 @@
 'use client';
+import EstateTabs from '@/components/eaiq/eai/EstateTabs';
+import { EstateSources } from '@/components/eaiq/eai/Estate';
 import { useState } from 'react';
 import { Search, Calendar, Filter, ChevronDown, ArrowRightLeft, Server } from 'lucide-react';
 import {
@@ -125,7 +127,7 @@ function TransactionsTrendChart({ data, height = 165 }) {
 }
 
 // ─── Page ──────────────────────────────────────────────────────────────────────
-export default function IntegrationHubPage() {
+function IntegrationHubPageSample() {
   const [activeSection, setActiveSection] = useState('overview');
   const [drawer, setDrawer] = useState(null); // { kind: 'flow'|'api', data }
   const closeDrawer = () => setDrawer(null);
@@ -474,4 +476,9 @@ export default function IntegrationHubPage() {
       {renderDrawer()}
     </div>
   );
+}
+
+// The estate the graph holds from connected sources, beside the illustrative portfolio.
+export default function IntegrationHubPage() {
+  return <EstateTabs title="Integration hub" estate={<EstateSources />}><IntegrationHubPageSample /></EstateTabs>;
 }

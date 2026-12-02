@@ -1,4 +1,5 @@
 'use client';
+import { inrUsd, inrUsdM } from '@/lib/inr';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useRouter } from 'next/navigation';
 import { X, MapPin, Boxes, AlertTriangle, ExternalLink } from 'lucide-react';
@@ -76,12 +77,12 @@ export default function AssetDetailPanel({ asset, intelligence = [], onClose }) 
           <div className="mb-4">
             <Row label="Ownership Type" value={asset.ownership_type} />
             <Row label="Facility Status" value={asset.facility_status} />
-            <Row label="Current Valuation" value={asset.current_valuation_m ? `$${asset.current_valuation_m}M` : null} />
-            <Row label="Capex Remaining" value={asset.capex_remaining_m ? `$${asset.capex_remaining_m}M` : null} />
+            <Row label="Current Valuation" value={asset.current_valuation_m ? inrUsdM(asset.current_valuation_m) : null} />
+            <Row label="Capex Remaining" value={asset.capex_remaining_m ? inrUsdM(asset.capex_remaining_m) : null} />
             <Row label="Lease Expiry" value={asset.lease_expiry_date} />
-            <Row label="Annual Rent" value={asset.annual_rent_m ? `$${asset.annual_rent_m}M` : null} />
+            <Row label="Annual Rent" value={asset.annual_rent_m ? inrUsdM(asset.annual_rent_m) : null} />
             <Row label="PPA Provider" value={asset.ppa_provider} />
-            <Row label="PPA Rate" value={asset.ppa_rate_usd_mwh ? `$${asset.ppa_rate_usd_mwh}/MWh` : null} />
+            <Row label="PPA Rate" value={asset.ppa_rate_usd_mwh ? `${inrUsd(asset.ppa_rate_usd_mwh)}/MWh` : null} />
             <Row label="PPA Expiry" value={asset.ppa_expiry_date} />
           </div>
 

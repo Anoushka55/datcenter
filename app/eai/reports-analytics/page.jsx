@@ -1,4 +1,5 @@
 'use client';
+import { inrUsdM } from '@/lib/inr';
 import { useState } from 'react';
 import { Calendar, Filter, Download, ChevronDown, FileDown, MoreHorizontal, FileText, FileSpreadsheet } from 'lucide-react';
 
@@ -308,12 +309,12 @@ export default function ReportsAnalyticsPage() {
                 {/* Asset Value Trend */}
                 <div style={{ ...CARD, display: 'flex', flexDirection: 'column' }}>
                   <div style={CARD_HDR}>
-                    <span style={CARD_TITLE}>Asset Value Trend (USD)</span>
+                    <span style={CARD_TITLE}>Asset Value Trend (INR)</span>
                     <button style={DROPDOWN_BTN}>Last 6 Months <ChevronDown size={9} /></button>
                   </div>
                   <div style={{ padding: '12px 14px 8px' }}>
                     <div style={{ display: 'flex', alignItems: 'baseline', gap: 4, marginBottom: 8 }}>
-                      <span style={{ fontSize: 9, color: '#9CA3AF' }}>USD</span>
+                      <span style={{ fontSize: 9, color: '#9CA3AF' }}>INR</span>
                     </div>
                     <TrendChart
                       data={ASSET_VALUE_TREND}
@@ -396,17 +397,16 @@ export default function ReportsAnalyticsPage() {
                   <div style={CARD_HDR}><span style={CARD_TITLE}>Top 5 Locations by Asset Value</span></div>
                   <div style={{ padding: '12px 14px 8px' }}>
                     <div style={{ display: 'flex', justifyContent: 'flex-end', marginBottom: 8 }}>
-                      <span style={{ fontSize: 8, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Value (USD)</span>
+                      <span style={{ fontSize: 8, color: '#9CA3AF', textTransform: 'uppercase', letterSpacing: '0.06em' }}>Value (INR)</span>
                     </div>
                     <HorizontalBarList
                       items={TOP_LOCATIONS_BY_VALUE}
                       maxValue={412.3}
-                      prefix="$"
-                      unit="M"
+                      format={inrUsdM}
                       labelWidth={78}
                     />
                     <div style={{ display: 'flex', justifyContent: 'space-between', marginTop: 10, fontSize: 8, color: '#9CA3AF' }}>
-                      {['$0', '$100M', '$200M', '$300M', '$400M', '$500M'].map(l => <span key={l}>{l}</span>)}
+                      {['₹0', '₹840.0 crore', '₹1,680 crore', '₹2,520 crore', '₹3,360 crore', '₹4,200 crore'].map(l => <span key={l}>{l}</span>)}
                     </div>
                   </div>
                   <div style={{ padding: '6px 14px 10px' }}>
@@ -420,7 +420,7 @@ export default function ReportsAnalyticsPage() {
                   {/* Cost Overview */}
                   <div style={CARD}>
                     <div style={CARD_HDR}>
-                      <span style={CARD_TITLE}>Cost Overview (USD)</span>
+                      <span style={CARD_TITLE}>Cost Overview (INR)</span>
                     </div>
                     <div style={{ padding: '10px 14px 8px' }}>
                       {/* Total cost */}
@@ -440,7 +440,7 @@ export default function ReportsAnalyticsPage() {
                                   <span style={{ fontSize: 9, color: '#6B7280', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{c.name}</span>
                                 </div>
                                 <span style={{ fontSize: 9, fontWeight: 700, color: '#1A1F36', fontFamily: 'monospace', whiteSpace: 'nowrap', marginLeft: 6 }}>
-                                  ${c.value}M
+                                  {inrUsdM(c.value)}
                                   <span style={{ color: '#9CA3AF', fontWeight: 400, marginLeft: 3 }}>({c.pct}%)</span>
                                 </span>
                               </div>

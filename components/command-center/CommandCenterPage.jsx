@@ -1,6 +1,8 @@
 'use client';
 import { useMemo, useState } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
+import { ArrowRight } from 'lucide-react';
 
 import KPIStrip from './KPIStrip';
 import PortfolioHealthMap from './PortfolioHealthMap';
@@ -32,7 +34,12 @@ export default function CommandCenterPage() {
       {({ showToast }) => (
         <div className="flex overflow-hidden" style={{ height: 'calc(100vh - 56px)' }}>
           <div className="flex-1 overflow-y-auto">
-            <div className="px-4 pt-3 text-[11px] text-[#94A3B8]">Nexus Data Infrastructure · as of {timeLabel(model.asOf)}</div>
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-3">
+              <span className="text-[11px] text-[#94A3B8]">Nexus Data Infrastructure · as of {timeLabel(model.asOf)}</span>
+              <Link href="/command-center?facility=DC-01" className="flex items-center gap-1.5 rounded-lg border border-[#00338D]/30 bg-white px-3 py-1 text-[12px] font-semibold text-[#00338D] hover:bg-[#F0F4FA]">
+                Facility lens: DC-01 · Example Campus <ArrowRight size={13} aria-hidden />
+              </Link>
+            </div>
             <KPIStrip kpis={model.kpis} />
             <div className="px-4 pb-6 space-y-4">
               <motion.div {...rise(0.05)}>

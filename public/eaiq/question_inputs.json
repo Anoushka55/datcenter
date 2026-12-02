@@ -1,0 +1,734 @@
+[
+ {
+  "id": "Q1",
+  "title": "Feed loss",
+  "file": "questions.py",
+  "labels": [
+   "Application",
+   "Asset",
+   "Component",
+   "Contract",
+   "Hall",
+   "Rack",
+   "Row",
+   "Server",
+   "Site",
+   "Tenant"
+  ],
+  "relationships": [
+   "CONTRACT_AT",
+   "FEEDS",
+   "HALL_HAS_ROW",
+   "HAS_CONTRACT",
+   "INSTALLED_IN",
+   "LEASES",
+   "PART_OF",
+   "POWERS_RACK",
+   "ROW_HAS_RACK",
+   "RUNS_ON",
+   "SITE_HAS_HALL"
+  ],
+  "platform": []
+ },
+ {
+  "id": "Q2",
+  "title": "Alarm cascade",
+  "file": "questions.py",
+  "labels": [
+   "Alert",
+   "Asset",
+   "Rack",
+   "Row",
+   "Server"
+  ],
+  "relationships": [
+   "COOLS_ROW",
+   "FEEDS",
+   "INSTALLED_IN",
+   "POWERS_RACK",
+   "RAISED_ON_ASSET",
+   "ROW_HAS_RACK"
+  ],
+  "platform": []
+ },
+ {
+  "id": "Q3",
+  "title": "Change safety",
+  "file": "questions.py",
+  "labels": [
+   "Application",
+   "Asset",
+   "Change",
+   "Component",
+   "Contract",
+   "Hall",
+   "Rack",
+   "Row",
+   "Server",
+   "Site",
+   "Tenant"
+  ],
+  "relationships": [
+   "CONTRACT_AT",
+   "FEEDS",
+   "HALL_HAS_ROW",
+   "HAS_CONTRACT",
+   "INSTALLED_IN",
+   "LEASES",
+   "MODIFIES",
+   "PART_OF",
+   "POWERS_RACK",
+   "ROW_HAS_RACK",
+   "RUNS_ON",
+   "SITE_HAS_HALL"
+  ],
+  "platform": []
+ },
+ {
+  "id": "QB",
+  "title": "Feed to applications",
+  "file": "questions.py",
+  "labels": [
+   "Application",
+   "Component",
+   "Server"
+  ],
+  "relationships": [
+   "PART_OF",
+   "RUNS_ON"
+  ],
+  "platform": []
+ },
+ {
+  "id": "Q27",
+  "title": "Gate that was slipped",
+  "file": "questions.py",
+  "labels": [
+   "Deployment",
+   "Gate",
+   "GateResult",
+   "Incident"
+  ],
+  "relationships": [
+   "ABOUT",
+   "CAUSED",
+   "MISSED",
+   "OF_GATE"
+  ],
+  "platform": [
+   "Fact",
+   "SUPERSEDES"
+  ]
+ },
+ {
+  "id": "Q28",
+  "title": "On call and approver",
+  "file": "questions.py",
+  "labels": [
+   "Approval",
+   "ApprovalRequest",
+   "Asset",
+   "Change",
+   "OnCall",
+   "Person",
+   "Team"
+  ],
+  "relationships": [
+   "COVERS",
+   "DECIDED_BY",
+   "DECIDES",
+   "MODIFIES",
+   "OWNS",
+   "REQUESTS",
+   "STAFFED_BY"
+  ],
+  "platform": []
+ },
+ {
+  "id": "Q29",
+  "title": "Stale answers",
+  "file": "questions.py",
+  "labels": [],
+  "relationships": [],
+  "platform": [
+   "Answer",
+   "CITES",
+   "Fact",
+   "SUPERSEDES"
+  ]
+ },
+ {
+  "id": "Q30",
+  "title": "Scorecard",
+  "file": "questions.py",
+  "labels": [
+   "Enterprise",
+   "Measure",
+   "MeasureValue"
+  ],
+  "relationships": [
+   "ABOUT",
+   "FOR_ENTERPRISE",
+   "OF_MEASURE"
+  ],
+  "platform": [
+   "Fact",
+   "SUPERSEDES"
+  ]
+ },
+ {
+  "id": "Q31",
+  "title": "Fix first",
+  "file": "questions.py",
+  "labels": [
+   "Opportunity",
+   "Team"
+  ],
+  "relationships": [
+   "ABOUT",
+   "OWNS"
+  ],
+  "platform": [
+   "Fact",
+   "SUPERSEDES"
+  ]
+ },
+ {
+  "id": "Q32",
+  "title": "Links to review",
+  "file": "questions.py",
+  "labels": [
+   "ProposedLink",
+   "Review"
+  ],
+  "relationships": [
+   "LINK_FROM",
+   "LINK_TO",
+   "REVIEWS"
+  ],
+  "platform": []
+ },
+ {
+  "id": "Q33",
+  "title": "Declined approvals",
+  "file": "questions.py",
+  "labels": [
+   "Approval",
+   "ApprovalRequest"
+  ],
+  "relationships": [
+   "DECIDED_BY",
+   "DECIDES",
+   "REQUESTED_BY",
+   "REQUESTS"
+  ],
+  "platform": []
+ },
+ {
+  "id": "Q34",
+  "title": "Numeral to Fact",
+  "file": "questions.py",
+  "labels": [],
+  "relationships": [],
+  "platform": [
+   "Answer",
+   "CITES",
+   "Fact"
+  ]
+ },
+ {
+  "id": "Q35",
+  "title": "Waiting approvals",
+  "file": "questions.py",
+  "labels": [
+   "ApprovalRequest",
+   "OnCall",
+   "Team"
+  ],
+  "relationships": [
+   "ASSIGNED_TO",
+   "COVERS",
+   "REQUESTS",
+   "STAFFED_BY"
+  ],
+  "platform": []
+ },
+ {
+  "id": "Q36",
+  "title": "Evidence gaps",
+  "file": "questions.py",
+  "labels": [
+   "Application",
+   "Control",
+   "Evidence",
+   "Obligation",
+   "Regulation"
+  ],
+  "relationships": [
+   "APPLIES_TO",
+   "EVIDENCES",
+   "EVIDENCE_FOR",
+   "IMPOSES",
+   "SATISFIES"
+  ],
+  "platform": []
+ },
+ {
+  "id": "QS",
+  "title": "Shared service reach",
+  "file": "questions.py",
+  "labels": [
+   "Component"
+  ],
+  "relationships": [
+   "CALLS",
+   "PART_OF"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X01",
+  "title": "Service to utility feed",
+  "file": "questions_x.py",
+  "labels": [
+   "Application",
+   "Asset",
+   "CloudResource",
+   "Component",
+   "DataStore",
+   "NetworkDevice",
+   "Rack",
+   "Server",
+   "VirtualMachine",
+   "Volume"
+  ],
+  "relationships": [
+   "ALLOCATED_FROM",
+   "CONNECTED_TO",
+   "DELIVERS",
+   "FEEDS",
+   "HOSTED_ON",
+   "INSTALLED_IN",
+   "IN_REGION",
+   "MEMBER_OF_CLUSTER",
+   "PART_OF",
+   "POWERS_RACK",
+   "RUNS_ON",
+   "STORES_IN"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X02",
+  "title": "Change, end to end",
+  "file": "questions_x.py",
+  "labels": [
+   "Application",
+   "Asset",
+   "BusinessService",
+   "Cluster",
+   "Component",
+   "Contract",
+   "DataStore",
+   "EquipmentClass",
+   "Hall",
+   "NetworkDevice",
+   "Rack",
+   "Row",
+   "SLA",
+   "Server",
+   "Site",
+   "StorageSystem",
+   "Tenant",
+   "VirtualMachine",
+   "Volume"
+  ],
+  "relationships": [
+   "ALLOCATED_FROM",
+   "CALLS",
+   "CONNECTED_TO",
+   "CONTRACT_AT",
+   "COOLS_RACK",
+   "COOLS_ROW",
+   "DELIVERS",
+   "FEEDS",
+   "HALL_HAS_ROW",
+   "HAS_CONTRACT",
+   "HAS_SLA",
+   "HOSTED_ON",
+   "INSTALLED_IN",
+   "LEASES",
+   "MEMBER_OF_CLUSTER",
+   "OF_CLASS",
+   "PART_OF",
+   "POWERS_RACK",
+   "ROW_HAS_RACK",
+   "RUNS_ON",
+   "SITE_HAS_HALL",
+   "SLA_FOR",
+   "STORES_IN"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X03",
+  "title": "Hidden single network path",
+  "file": "questions_x.py",
+  "labels": [
+   "Application",
+   "BusinessService",
+   "Component",
+   "NetworkDevice",
+   "Server"
+  ],
+  "relationships": [
+   "CONNECTED_TO",
+   "DELIVERS",
+   "PART_OF",
+   "RUNS_ON"
+  ],
+  "platform": [
+   "Fact"
+  ]
+ },
+ {
+  "id": "X04",
+  "title": "Cooling loss reach",
+  "file": "questions_x.py",
+  "labels": [
+   "Application",
+   "Component",
+   "Rack",
+   "Server"
+  ],
+  "relationships": [
+   "DR_RUNS_ON",
+   "INSTALLED_IN",
+   "PART_OF"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X05",
+  "title": "DR on the same grid",
+  "file": "questions_x.py",
+  "labels": [
+   "Application",
+   "Site"
+  ],
+  "relationships": [
+   "DR_AT",
+   "PRIMARY_AT"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X06",
+  "title": "Critical without DR",
+  "file": "questions_x.py",
+  "labels": [
+   "Application"
+  ],
+  "relationships": [
+   "DR_AT",
+   "PART_OF",
+   "PRIMARY_AT"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X07",
+  "title": "Recovery options",
+  "file": "questions_x.py",
+  "labels": [
+   "Application",
+   "Component",
+   "Server",
+   "Site"
+  ],
+  "relationships": [
+   "DR_AT",
+   "DR_RUNS_ON",
+   "INSTALLED_IN",
+   "PART_OF",
+   "PRIMARY_AT"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X08",
+  "title": "Personal data abroad",
+  "file": "questions_x.py",
+  "labels": [
+   "Component",
+   "DataCategory",
+   "DataStore"
+  ],
+  "relationships": [
+   "HOLDS",
+   "HOSTED_ON",
+   "IN_REGION",
+   "PART_OF",
+   "STORES_IN"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X09",
+  "title": "Exploited vulnerability to service",
+  "file": "questions_x.py",
+  "labels": [
+   "Component",
+   "Team",
+   "Vulnerability"
+  ],
+  "relationships": [
+   "AFFECTS_LIB",
+   "DELIVERS",
+   "OWNS",
+   "PART_OF",
+   "USES_LIBRARY"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X10",
+  "title": "Failure forecast against spares",
+  "file": "questions_x.py",
+  "labels": [
+   "Asset",
+   "Forecast",
+   "SparePart",
+   "Warranty",
+   "WorkOrder"
+  ],
+  "relationships": [
+   "ADDRESSES",
+   "COVERED_BY",
+   "FORECAST_FOR",
+   "NEEDS_PART"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X11",
+  "title": "Licence to renegotiate",
+  "file": "questions_x.py",
+  "labels": [
+   "Application",
+   "Decision",
+   "Licence"
+  ],
+  "relationships": [
+   "DECIDES_ON",
+   "LICENSED_UNDER"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X12",
+  "title": "Retire decided, still running",
+  "file": "questions_x.py",
+  "labels": [
+   "Application",
+   "ApprovalRequest",
+   "Component",
+   "Decision"
+  ],
+  "relationships": [
+   "DECIDES_ON",
+   "PART_OF",
+   "REQUESTS",
+   "RUNS_ON",
+   "STORES_IN"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X13",
+  "title": "Source identity conflicts",
+  "file": "questions_x.py",
+  "labels": [
+   "Server",
+   "SourceRecord"
+  ],
+  "relationships": [
+   "FROM_SYSTEM",
+   "IDENTIFIES"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X14",
+  "title": "Commissioning gaps",
+  "file": "questions_x.py",
+  "labels": [
+   "Asset",
+   "CommissioningTest",
+   "Hall",
+   "Snag"
+  ],
+  "relationships": [
+   "LOCATED_AT",
+   "SNAG_ON",
+   "TESTS"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X15",
+  "title": "Place a GPU rack load",
+  "file": "questions_x.py",
+  "labels": [
+   "Asset",
+   "Hall",
+   "Rack",
+   "RedundancyGroup",
+   "Reservation"
+  ],
+  "relationships": [
+   "HALL_HAS_ROW",
+   "IN_GROUP",
+   "RESERVES",
+   "ROW_HAS_RACK"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X16",
+  "title": "Change inside a freeze",
+  "file": "questions_x.py",
+  "labels": [
+   "Application",
+   "Asset",
+   "Change",
+   "ChangeWindow",
+   "Component",
+   "Contract",
+   "FreezePeriod",
+   "Hall",
+   "Rack",
+   "Row",
+   "Server",
+   "Site",
+   "Tenant"
+  ],
+  "relationships": [
+   "CONTRACT_AT",
+   "FREEZES",
+   "HALL_HAS_ROW",
+   "HAS_CONTRACT",
+   "INSTALLED_IN",
+   "LEASES",
+   "MODIFIES",
+   "PART_OF",
+   "ROW_HAS_RACK",
+   "RUNS_ON",
+   "SCHEDULED_IN",
+   "SITE_HAS_HALL"
+  ],
+  "platform": [
+   "Fact"
+  ]
+ },
+ {
+  "id": "X17",
+  "title": "Prediction to approval",
+  "file": "questions_x.py",
+  "labels": [
+   "AgentIdentity",
+   "ApprovalRequest",
+   "Forecast",
+   "OnCall",
+   "Recommendation"
+  ],
+  "relationships": [
+   "ASSIGNED_TO",
+   "BASED_ON",
+   "COVERS",
+   "FORECAST_FOR",
+   "LEADS_TO",
+   "PROPOSED",
+   "REQUESTS",
+   "STAFFED_BY"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X18",
+  "title": "Telemetry blind spots",
+  "file": "questions_x.py",
+  "labels": [
+   "Asset",
+   "Change",
+   "EquipmentClass"
+  ],
+  "relationships": [
+   "MODIFIES",
+   "OF_CLASS",
+   "POINT_OF"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X19",
+  "title": "SLA at risk",
+  "file": "questions_x.py",
+  "labels": [
+   "Contract",
+   "SLA",
+   "SLO"
+  ],
+  "relationships": [
+   "HAS_SLA",
+   "SLA_FOR",
+   "SLO_FOR"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X20",
+  "title": "Log retention gaps",
+  "file": "questions_x.py",
+  "labels": [
+   "Component",
+   "LogSource",
+   "Obligation"
+  ],
+  "relationships": [
+   "APPLIES_TO",
+   "LOGS_FROM",
+   "PART_OF"
+  ],
+  "platform": []
+ },
+ {
+  "id": "X21",
+  "title": "Reach of a code change",
+  "file": "questions_x.py",
+  "labels": [
+   "Application",
+   "BatchJob",
+   "Component",
+   "DbTable",
+   "PullRequest",
+   "ReplayRun",
+   "Symbol"
+  ],
+  "relationships": [
+   "CALLS_SYMBOL",
+   "CHANGES_FILE",
+   "DEFINES",
+   "DELIVERS",
+   "IMPLEMENTS",
+   "PART_OF",
+   "REPLAYS",
+   "RUNS_SYMBOL",
+   "STORES_IN",
+   "TABLE_IN",
+   "VERIFIES",
+   "WRITES"
+  ],
+  "platform": []
+ }
+]

@@ -1,11 +1,11 @@
 'use client';
 import { useState } from 'react';
 import {
-  BarChart2, Activity, Leaf, Server, DollarSign,
+  BarChart2, Activity, Leaf, Server, IndianRupee,
   FileText, Clock, Database, Settings,
 } from 'lucide-react';
 
-const ICON_MAP = { BarChart2, Activity, Leaf, Server, DollarSign, FileText, Clock, Database, Settings };
+const ICON_MAP = { BarChart2, Activity, Leaf, Server, DollarSign: IndianRupee, FileText, Clock, Database, Settings };
 
 export default function ToggleListCard({ title, items = [], viewAllHref }) {
   const [enabled, setEnabled] = useState(() => items.map(i => i.enabled ?? false));

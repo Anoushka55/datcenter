@@ -1,4 +1,5 @@
 'use client';
+import { inrUsdM } from '@/lib/inr';
 import { ShoppingCart, ClipboardCheck, Truck, Warehouse, PackageCheck } from 'lucide-react';
 
 const STAGE_ICONS = {
@@ -53,7 +54,7 @@ export default function FlowPipeline({ stages = [], onStageClick }) {
 
               {/* Value */}
               <p style={{ fontSize: 10, color: '#6B7280', textAlign: 'center', whiteSpace: 'nowrap' }}>
-                ${stage.valueMM.toFixed(1)}M
+                {inrUsdM(stage.valueMM)}
               </p>
 
               {/* Delta chip */}

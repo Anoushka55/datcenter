@@ -2,7 +2,7 @@
 export const IC_KPIS = [
   { key: 'activeInsights',    label: 'Active Insights',        value: '432',     delta: '↑18% vs last month',  up: true,  iconKey: 'activity',    color: '#0077C8', bg: 'rgba(0,119,200,0.15)',    seed: 11 },
   { key: 'criticalRecs',      label: 'Critical Recommendations',value: '27',      delta: '↑8 vs last month',    up: true,  iconKey: 'shieldAlert', color: '#EF4444', bg: 'rgba(239,68,68,0.15)',    seed: 22 },
-  { key: 'potentialSavings',  label: 'Potential Savings (YTD)',  value: '$24.7M', delta: '↑12.6% vs last month', up: true,  iconKey: 'zap',        color: '#00A36C', bg: 'rgba(0,163,108,0.15)',    seed: 33 },
+  { key: 'potentialSavings',  label: 'Potential Savings (YTD)',  value: '₹207.5 crore', delta: '↑12.6% vs last month', up: true,  iconKey: 'zap',        color: '#00A36C', bg: 'rgba(0,163,108,0.15)',    seed: 33 },
   { key: 'riskScore',         label: 'Risk Score (Overall)',     value: '68',     unit: '/100', sublabel: 'Medium Risk', delta: '', up: false, iconKey: 'shieldAlert', color: '#F59E0B', bg: 'rgba(245,158,11,0.15)', seed: 44 },
   { key: 'assetsAtRisk',      label: 'Assets at Risk',           value: '346',    delta: '↓5% vs last month',   up: false, iconKey: 'building',   color: '#EF4444', bg: 'rgba(239,68,68,0.15)',    seed: 55 },
   { key: 'modelsRunning',     label: 'Models Running',           value: '15',     delta: '↑2 vs last month',    up: true,  iconKey: 'layers',     color: '#7C3AED', bg: 'rgba(124,58,237,0.15)',   seed: 66 },

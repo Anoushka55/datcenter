@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import {
-  Globe2, Building2, RefreshCw, Truck, CircleDollarSign,
+  Globe2, Building2, RefreshCw, Truck, IndianRupee,
   Brain, Wrench, Link2, BarChart3, ShieldCheck, Satellite,
   Zap, ChevronLeft, ChevronRight, ArrowRight, X,
 } from 'lucide-react';
@@ -12,7 +12,7 @@ const MODULES = [
   { id: 'real-estate-explorer', label: 'Real Estate Explorer', icon: Building2,        href: '/eai/real-estate-explorer' },
   { id: 'asset-lifecycle',      label: 'Asset Lifecycle',      icon: RefreshCw,        href: '/eai/asset-lifecycle'      },
   { id: 'supply-chain',         label: 'Supply Chain',         icon: Truck,            href: '/eai/supply-chain'         },
-  { id: 'finops-esg',           label: 'FinOps & ESG',         icon: CircleDollarSign, href: '/eai/finops-esg'           },
+  { id: 'finops-esg',           label: 'FinOps & ESG',         icon: IndianRupee, href: '/eai/finops-esg'           },
   { id: 'intelligence-center',  label: 'Intelligence Center',  icon: Brain,            href: '/eai/intelligence-center'  },
   { id: 'risk-signals',         label: 'Risk Signals',         icon: Satellite,        href: '/eai/risk-signals'         },
   { id: 'operations-hub',       label: 'Operations Hub',       icon: Wrench,           href: '/eai/operations-hub'       },
