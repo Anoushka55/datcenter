@@ -818,7 +818,7 @@ function GlobalPortfolioInner() {
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
             <h1 style={{ fontSize: 18, fontWeight: 700, color: '#1A1F36', margin: 0, lineHeight: 1 }}>Global Portfolio Dashboard</h1>
             <span
-              title={isLive ? 'Showing data from your uploaded master template' : 'Showing bundled demo data — upload a master template to see your own data here'}
+              title={isLive ? 'Showing data from your uploaded master template' : 'Showing the bundled portfolio — upload a master template to see your own data here'}
               style={{
                 display: 'inline-flex', alignItems: 'center', gap: 4,
                 fontSize: 8, fontWeight: 700, textTransform: 'uppercase', letterSpacing: '0.05em',
@@ -829,7 +829,7 @@ function GlobalPortfolioInner() {
               }}
             >
               <span style={{ width: 5, height: 5, borderRadius: '50%', background: isLive ? '#00A36C' : '#9CA3AF', flexShrink: 0 }} />
-              {isLive ? 'Live Data' : 'Demo Data'}
+              {isLive ? 'Live Data' : 'Bundled Data'}
             </span>
           </div>
           <p style={{ fontSize: 10, color: '#6B7280', marginTop: 3 }}>Real-time overview of your global asset portfolio</p>

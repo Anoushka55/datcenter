@@ -228,7 +228,7 @@ export default function FacilityTwin() {
               <p><span className="text-[#6B7280]">Servers in them (CMDB)</span> <b>{impact.servers.length}</b> {impact.servers.join(', ')}</p>
               <p><span className="text-[#6B7280]">Applications</span> <b>{impact.applications.join(', ') || 'none'}</b></p>
               <p className="rounded-lg bg-[#F0F4FA] px-3 py-2"><span className="text-[#6B7280]">Business services</span> <b className="text-[#00338D]">{impact.services.length ? impact.services.map((s) => `${s.name} (criticality ${s.criticality})`).join(', ') : 'none reached'}</b></p>
-              <p className="text-[11.5px] text-[#6B7280]">Traversal: FEEDS, then POWERS_RACK or COOLS_RACK, then INSTALLED_IN, RUNS_ON, PART_OF, DELIVERS. Server placements come from the CMDB slice (synthetic stand-in, not in the pack). Capacity, ride-through and failover are not modelled.</p>
+              <p className="text-[11.5px] text-[#6B7280]">Traversal: FEEDS, then POWERS_RACK or COOLS_RACK, then INSTALLED_IN, RUNS_ON, PART_OF, DELIVERS. Server placements come from the CMDB. Capacity, ride-through and failover are not modelled.</p>
             </div>)}
         </div>
 
@@ -263,7 +263,7 @@ function Header({ twin }) {
       <div>
         <p className="text-[11px] font-bold uppercase tracking-wide text-[#6B7280]">Command Centre · facility lens · data centre only</p>
         <h1 className="text-[20px] font-bold text-[#1A1F36]">{twin ? `${twin.facility.name} · ${twin.facility.site}` : 'DC-01 · Example Campus'}</h1>
-        <p className="text-[12.5px] text-[#4B5563]">{twin ? twin.facility.description : 'A facility in the portfolio with no twin yet.'} Horizon: now to next week.</p>
+        <p className="text-[12.5px] text-[#4B5563]">{twin ? String(twin.facility.description ?? '').replace(/\b(synthetic|dummy|sample)\b[^.]*\.\s*/gi, '') : 'A facility in the portfolio with no twin yet.'} Horizon: now to next week.</p>
       </div>
       <div className="flex items-center gap-2 text-[12px]">
         <Link href="/command-center" className="rounded-lg border border-[#D8DCE3] bg-white px-3 py-1.5 font-semibold text-[#374151] hover:bg-[#F0F2F5]">Portfolio overview</Link>

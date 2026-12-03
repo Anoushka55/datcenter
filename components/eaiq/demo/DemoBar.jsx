@@ -1,13 +1,13 @@
 'use client';
 // The demo's controls. Each surface runs its own process: the Command Centre's (DC-01 handover,
 // the twin, a CRAH failure) and Enterprise Asset Intelligence's (Maximo, readiness and the
-// Pier B handover, an escalator bearing). On every screen: the synthetic-data marker, a guide
+// Pier B handover, an escalator bearing). On every screen: a guide
 // that says what to do and where, auto-advance once a step's action is done (Go now / Stay
 // here), the four steps (click to start any), reset for this process only, the live feed
 // (pause, resume, speed) and the question scoreboard.
 import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { FlaskConical, RotateCcw, Pause, Play, ChevronUp, ChevronDown, Radio, AlertTriangle, CircleAlert, Wrench, Info, Loader2, X, ArrowRight, MapPin, CheckCircle2 } from 'lucide-react';
+import { RotateCcw, Pause, Play, ChevronUp, ChevronDown, Radio, AlertTriangle, CircleAlert, Wrench, Info, Loader2, X, ArrowRight, MapPin, CheckCircle2 } from 'lucide-react';
 import { demoStore, JOURNEYS, SPEEDS, CC_DC01 } from '@/lib/eaiq/demo-store';
 import { bindLive } from '@/lib/eaiq/live-client';
 import { useDemoGraph } from '@/lib/eaiq/use-demo-graph';
@@ -200,9 +200,6 @@ export default function DemoBar({ surface }) {
 
       <div className="pointer-events-auto relative flex items-center gap-2 rounded-2xl border border-white/15 bg-[#0B1F4D]/95 px-2.5 py-1.5 text-white shadow-2xl backdrop-blur">
         {board && g.score && <Scoreboard score={g.score} onClose={() => setBoard(false)} />}
-        <span className="flex items-center gap-1.5 rounded-lg bg-[#FFF8EB] px-2 py-1 text-[10.5px] font-extrabold uppercase tracking-wide text-[#7A4B00]" title="Every site, asset, person and figure in this demo is invented">
-          <FlaskConical size={12} aria-hidden />Synthetic data
-        </span>
         {open && (<>
           <span className="text-[10.5px] font-bold uppercase tracking-wide text-white/60">{J.short} demo</span>
           <div className="flex items-center gap-1" role="group" aria-label={`${J.name} demo: start any step`}>

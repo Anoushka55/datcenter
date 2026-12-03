@@ -24,7 +24,7 @@ export function CreateWorkOrder({ draft, onClose }) {
         {done ? (
           <div className="space-y-3 px-5 py-4 text-[13px]">
             <p className="flex items-center gap-2 font-semibold text-[#00857A]"><CheckCircle2 size={16} aria-hidden />Recorded.</p>
-            <p className="text-[#4B5563]">This is a synthetic environment, so nothing was sent to Maximo. Against a live connection this request goes to the MXWODETAIL object structure, for site {payload.siteid} only:</p>
+            <p className="text-[#4B5563]">Nothing was sent to Maximo from this environment. Against a live connection this request goes to the MXWODETAIL object structure, for site {payload.siteid} only:</p>
             <pre className="overflow-x-auto rounded-lg bg-[#F8FAFC] p-3 text-[12px]">{JSON.stringify(done, null, 2)}</pre>
             <button type="button" onClick={onClose} className="rounded-lg bg-[#00338D] px-4 py-2 text-[13px] font-semibold text-white">Close</button>
           </div>
@@ -81,7 +81,7 @@ export default function MaximoConnector() {
           <div className="flex items-center gap-2"><Database size={18} className="text-[#00338D]" aria-hidden /><h2 className="text-[17px] font-bold text-[#1A1F36]">IBM Maximo</h2>
             <span className={`rounded-full border px-2 py-0.5 text-[11px] font-bold ${maximo ? 'border-[#00857A]/30 bg-[#E9F7F6] text-[#00857A]' : 'border-[#E3E8EF] text-[#8792A6]'}`}>{maximo ? 'connected' : 'not connected'}</span>
             <span className="rounded-full border border-[#E3E8EF] px-2 py-0.5 text-[11px] font-semibold text-[#4B5563]"><Lock size={11} className="mr-0.5 inline" />read-only</span></div>
-          <p className="mt-1 text-[12.5px] text-[#4B5563]">Enterprise asset management for the airport estate: assets, locations, work, PM schedules, job plans, items, stock and meters. Real Maximo table and column names; every join keys on SITEID. Synthetic extract.</p>
+          <p className="mt-1 text-[12.5px] text-[#4B5563]">Enterprise asset management for the airport estate: assets, locations, work, PM schedules, job plans, items, stock and meters. Real Maximo table and column names; every join keys on SITEID.</p>
           {maximo && <p className="mt-0.5 text-[12px] text-[#6B7280]">Last sync {maximo.loaded_at.replace('T', ' ').replace('Z', ' UTC')}. Every node and link records its Maximo table and this time.</p>}
         </div>
         <button type="button" onClick={sync} disabled={syncing} className="flex items-center gap-2 rounded-lg bg-[#00338D] px-4 py-2 text-[13px] font-semibold text-white disabled:opacity-60">

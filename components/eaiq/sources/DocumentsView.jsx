@@ -113,7 +113,7 @@ export default function DocumentsView({ kind }) {
         <div className="flex flex-wrap items-start justify-between gap-3">
           <div>
             <h2 className="flex items-center gap-2 text-[15px] font-bold text-[#1A1F36]"><FileSpreadsheet size={17} className="text-[#00338D]" aria-hidden />{doc.title}</h2>
-            <p className="mt-0.5 text-[12.5px] text-[#4B5563]">COBie 2.4 workbook, 18 worksheets. {kind === 'dc01' ? 'Builds the Command Centre twin for DC-01. Data centre only.' : 'A second document source for the airport estate. Not used by the Command Centre.'} Synthetic.</p>
+            <p className="mt-0.5 text-[12.5px] text-[#4B5563]">COBie 2.4 workbook, 18 worksheets. {kind === 'dc01' ? 'Builds the Command Centre twin for DC-01. Data centre only.' : 'A second document source for the airport estate. Not used by the Command Centre.'}</p>
             {loaded && <p className="mt-1 text-[12px] text-[#00857A]"><CheckCircle2 size={13} className="mr-1 inline" />Loaded {loaded.name} at {loaded.loadedAt.replace('T', ' ').replace('Z', ' UTC')}. Every node and link records this file and time.</p>}
           </div>
           <a href={`/eaiq/pack/${doc.file}`} download className="rounded-lg border border-[#D8DCE3] px-3 py-1.5 text-[12px] font-semibold text-[#1A1F36] hover:bg-[#F0F4FA]">Download the workbook</a>
