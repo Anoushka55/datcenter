@@ -7,7 +7,7 @@
 // (pause, resume, speed) and the question scoreboard.
 import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
-import { RotateCcw, Pause, Play, ChevronUp, ChevronDown, Radio, AlertTriangle, CircleAlert, Wrench, Info, Loader2, X, ArrowRight, MapPin, CheckCircle2 } from 'lucide-react';
+import { LayoutDashboard, RotateCcw, Pause, Play, ChevronUp, ChevronDown, Radio, AlertTriangle, CircleAlert, Wrench, Info, Loader2, X, ArrowRight, MapPin, CheckCircle2 } from 'lucide-react';
 import { demoStore, JOURNEYS, SPEEDS, CC_DC01 } from '@/lib/eaiq/demo-store';
 import { bindLive } from '@/lib/eaiq/live-client';
 import { useDemoGraph } from '@/lib/eaiq/use-demo-graph';
@@ -115,11 +115,12 @@ export default function DemoBar({ surface }) {
   const [here, setHere] = useState('');
   const [count, setCount] = useState(null);
   const me = g[j];
+  const classic = !!g.classic?.[j];
   const sc = g.scores?.[j];
   const live = g.live;
   const liveHere = live.owner === j && me.step === 4;
   const step = stepOf(g, j);
-  const moment = momentOf(g, j, pathname === '/eai/real-estate-explorer');
+  const moment = classic ? null : momentOf(g, j, pathname === '/eai/real-estate-explorer');
   const mine = liveHere ? g.events.filter((e) => e.surface === surface && e.level !== 'info' && live.tick - e.t <= 20 && live.tick >= e.t).slice(0, 2) : [];
 
   // where we are (path and query), kept current as the page changes its own query string
@@ -140,6 +141,9 @@ export default function DemoBar({ surface }) {
     } finally { setBusy(null); }
   };
   const reset = () => { demoStore.getState().reset(j); router.push(J.steps[0].home); };
+  const DEFAULT_HOME = j === 'cc' ? '/command-center' : '/eai/global-portfolio';
+  const toDefault = () => { demoStore.getState().setClassic(j, true); router.push(DEFAULT_HOME); };
+  const toSteps = () => { demoStore.getState().setClassic(j, false); router.push(step.where); if (step.scroll) scrollToId(step.scroll); };
   const switchOver = () => router.push(JOURNEYS[other].steps[Math.max(0, g[other].step - 1)].home);
   const goNow = () => { setCount(null); if (moment.nav) { router.push(moment.nav); scrollToId('pier-twin'); } else go(moment.to); };
 
@@ -157,6 +161,18 @@ export default function DemoBar({ surface }) {
 
   // the live step ends once this process's part of the replay has played
   useEffect(() => { if (liveHere && !me.done && (live.tick >= J.live.end || live.ended)) demoStore.getState().finish(j); }, [liveHere, me.done, live.tick, live.ended]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  if (classic) {
+    return (
+      <div className="pointer-events-none fixed bottom-3 left-1/2 z-[90] -translate-x-1/2" data-demo-bar data-journey={j} data-classic>
+        <div className="pointer-events-auto flex items-center gap-2 rounded-2xl border border-white/15 bg-[#0B1F4D]/95 px-3 py-1.5 text-[11.5px] text-white shadow-2xl backdrop-blur">
+          <LayoutDashboard size={13} className="text-white/70" aria-hidden />
+          <span className="font-semibold text-white/85">Default view · {J.name}</span>
+          <button type="button" onClick={toSteps} className="flex items-center gap-1 rounded-lg bg-white px-2.5 py-1 font-semibold text-[#00338D] hover:bg-[#E8F1FB]">Back to guided steps<ArrowRight size={12} /></button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div className="pointer-events-none fixed bottom-3 left-1/2 z-[90] flex -translate-x-1/2 flex-col items-center gap-2" data-demo-bar data-journey={j}>
@@ -229,6 +245,7 @@ export default function DemoBar({ surface }) {
           </>)}
           <span className="h-5 w-px bg-white/20" />
           <button type="button" onClick={reset} className="flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-semibold text-white/85 hover:bg-white/10" title={`Reset ${J.name} to step 1 (the other surface is untouched)`}><RotateCcw size={13} />Reset</button>
+          <button type="button" onClick={toDefault} className="flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-semibold text-white/85 hover:bg-white/10" title={`Show the original ${J.name} screens and figures, without the guided steps`}><LayoutDashboard size={13} />Default view</button>
         </>)}
         <button type="button" onClick={() => setOpen((v) => !v)} aria-label={open ? 'Collapse demo controls' : 'Expand demo controls'} className="rounded-lg p-1 text-white/70 hover:bg-white/10">{open ? <ChevronDown size={14} /> : <ChevronUp size={14} />}</button>
       </div>

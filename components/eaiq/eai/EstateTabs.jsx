@@ -1,10 +1,14 @@
 'use client';
 // Enterprise Asset Intelligence modules show the estate the graph actually holds (from
-// connected sources) beside the portfolio overview each module shipped with.
-import { useState } from 'react';
+// connected sources) beside the portfolio overview each module shipped with. In the default
+// view (the demo bar's "Default view") the portfolio overview opens first.
+import { useEffect, useState } from 'react';
+import { useDemo } from '@/lib/eaiq/demo-store';
 
 export default function EstateTabs({ title, estate, children }) {
+  const classic = useDemo((s) => s.classic?.eai);
   const [tab, setTab] = useState('estate');
+  useEffect(() => { setTab(classic ? 'sample' : 'estate'); }, [classic]);
   return (
     <div className="flex min-h-full flex-col">
       <div className="flex flex-shrink-0 items-center gap-2 border-b border-[#E2E8F0] bg-white px-5 py-2">
