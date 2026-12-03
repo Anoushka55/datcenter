@@ -37,7 +37,7 @@ export default function CommandCenterPage() {
             <div className="flex flex-wrap items-center justify-between gap-2 px-4 pt-3">
               <span className="text-[11px] text-[#94A3B8]">Nexus Data Infrastructure · as of {timeLabel(model.asOf)}</span>
               <Link href="/command-center?facility=DC-01" className="flex items-center gap-1.5 rounded-lg border border-[#00338D]/30 bg-white px-3 py-1 text-[12px] font-semibold text-[#00338D] hover:bg-[#F0F4FA]">
-                Facility lens: DC-01 · Example Campus <ArrowRight size={13} aria-hidden />
+                Facility lens: DC-01 <ArrowRight size={13} aria-hidden />
               </Link>
             </div>
             <KPIStrip kpis={model.kpis} />

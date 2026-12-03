@@ -1,14 +1,16 @@
 'use client';
-// The DC-01 digital twin in 3D: floors, rooms, racks, cooling and plant from the handover
-// (laid out by lib/eaiq/twin-layout.js), coloured by live state. Racks show their inlet
-// temperature where a sensor is bound; racks carrying the baggage reconciliation servers are
-// blue; a stopped CRAH and the racks it cools pulse red. Click a hall to select it.
+// A building's digital twin in 3D: floors, rooms and equipment from its handover (laid out by
+// lib/eaiq/twin-layout.js). Used for DC-01 in the Command Centre, coloured by live state (rack
+// inlets, the baggage reconciliation racks, a stopped CRAH and the racks it cools), and for
+// Terminal 2 Pier B in Enterprise Asset Intelligence, where units with a handover data problem
+// are outlined. Click a hall to select it (DC-01).
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { CameraControls, Edges, Html } from '@react-three/drei';
 import { Box, Layers } from 'lucide-react';
 
-const COL = {
+export const COL = {
+  baggage: '#F97316', fids: '#22D3EE', vertical: '#A78BFA', bridge: '#CBD5E1', flag: '#FBBF24',
   bg: '#0D1A33', slab: '#172744', room: '#1F3358', hall: '#24416F', hallSel: '#2E5A9A', edge: '#5F7FB0', edgeSel: '#7DD3FC',
   rackBody: '#2A3446', rackBrs: '#1D4ED8', capNone: '#64748B', ok: '#22D3A7', warn: '#F5A623', alarm: '#FF4D4D',
   crah: '#38BDF8', cdu: '#818CF8', power: '#E0A100', cooling: '#3B82F6', misc: '#8792A6', busway: '#B98B2E', free: '#94A3B8',
@@ -26,7 +28,7 @@ function Pulse({ color, children, on }) {
 function Item({ it, y0, state, onHover, hovered }) {
   const y = y0 + (it.y ?? 0);
   if (it.kind === 'rack') {
-    const s = state.racks[it.id] ?? {};
+    const s = state.racks?.[it.id] ?? {};
     const cap = s.level === 'alarm' ? COL.alarm : s.level === 'warn' ? COL.warn : s.level === 'ok' ? COL.ok : COL.capNone;
     const hot = s.level === 'alarm' || (state.crahDown && s.impacted);
     return (
@@ -34,7 +36,7 @@ function Item({ it, y0, state, onHover, hovered }) {
         <mesh position={[0, it.h / 2, 0]} castShadow>
           <boxGeometry args={[it.w * 0.94, it.h, it.d * 0.96]} />
           <meshStandardMaterial color={s.brs ? COL.rackBrs : COL.rackBody} roughness={0.55} metalness={0.3} />
-          {hovered && <Edges color="#FFFFFF" />}
+          {hovered ? <Edges color="#FFFFFF" /> : state.flags?.has(it.id) && <Edges color={COL.flag} />}
         </mesh>
         <mesh position={[0, it.h + 0.04, 0]}>
           <boxGeometry args={[it.w * 0.94, 0.08, it.d * 0.96]} />
@@ -48,7 +50,7 @@ function Item({ it, y0, state, onHover, hovered }) {
     <mesh position={[it.x, y + it.h / 2, it.z]} onPointerOver={(e) => { e.stopPropagation(); onHover(it); }} onPointerOut={() => onHover(null)} castShadow>
       <boxGeometry args={[it.w, it.h, it.d]} />
       {stopped ? <Pulse color={COL.alarm} on /> : <meshStandardMaterial color={color} roughness={0.6} metalness={0.2} />}
-      {hovered && <Edges color="#FFFFFF" />}
+      {hovered ? <Edges color="#FFFFFF" /> : state.flags?.has(it.id) && <Edges color={COL.flag} />}
     </mesh>
   );
 }
@@ -111,8 +113,13 @@ function Rig({ target, low }) {
   return <CameraControls ref={ref} makeDefault minDistance={6} maxDistance={220} maxPolarAngle={Math.PI / 2.05} />;
 }
 
-export default function Twin3D({ layout: L, state, hall, onHall, unplaced = [] }) {
-  const hallFloor = L.rooms.find((r) => r.name === hall)?.floor ?? L.floors[1]?.name;
+const DC_LEGEND = [
+  { title: 'Rack inlet', items: [[COL.ok, 'normal'], [COL.warn, 'warning'], [COL.alarm, 'alarm'], [COL.capNone, 'no sensor']] },
+  { title: 'Units', items: [[COL.rackBrs, 'Baggage reconciliation rack'], [COL.crah, 'CRAH'], [COL.cdu, 'CDU'], [COL.power, 'power'], [COL.cooling, 'cooling plant'], [COL.free, 'free position']] },
+];
+
+export default function Twin3D({ layout: L, state = {}, hall, onHall, unplaced = [], title = 'Digital twin · DC-01', legend = DC_LEGEND, startFloor, unitWord = 'racks' }) {
+  const hallFloor = L.rooms.find((r) => r.name === hall)?.floor ?? startFloor ?? L.floors[1]?.name;
   const [view, setView] = useState(hallFloor);                // a floor name, or 'all'
   const [frame, setFrame] = useState('hall');                 // 'hall' | 'floor'
   const [hover, setHover] = useState(null);
@@ -123,7 +130,8 @@ export default function Twin3D({ layout: L, state, hall, onHall, unplaced = [] }
   const shown = all ? L.floors : L.floors.filter((f) => f.name === view);
   const target = useMemo(() => {
     const { w, d } = L.footprint;
-    if (all) return [w / 2, (L.floors.length - 1) * FLOOR_GAP / 2, d / 2, 95];
+    const big = Math.max(w, d);
+    if (all) return [w / 2, (L.floors.length - 1) * FLOOR_GAP / 2, d / 2, Math.max(95, big * 1.2)];
     const r = L.rooms.find((x) => x.name === hall && x.floor === view);
     if (frame === 'hall' && r) {
       // frame the rack pods (placed and free positions), with room for the nearest walls
@@ -133,28 +141,29 @@ export default function Twin3D({ layout: L, state, hall, onHall, unplaced = [] }
       const [x0, x1, z0, z1] = [Math.min(...xs), Math.max(...xs), Math.min(...zs), Math.max(...zs)];
       return [(x0 + x1) / 2, 1, (z0 + z1) / 2, Math.max(11, Math.max(x1 - x0, z1 - z0) * 2.4)];
     }
-    return [w / 2, 0, d / 2, 70];
+    return [w / 2, 0, d / 2, Math.max(70, big * 0.75)];
   }, [all, view, frame, hall, L]);
 
-  const hs = hover && (hover.kind === 'rack' ? state.racks[hover.id] : null);
-  const fLabel = (f) => f.name.replace('DC01-', '').replace('-', ' · ');
+  const hs = hover && (hover.kind === 'rack' ? state.racks?.[hover.id] : null);
+  const fLabel = (f) => f.name.replace(/^[A-Z0-9]+-(?=L\d)/, '').replace('-', ' · ');
+  const nRacks = L.items.filter((i) => i.kind === 'rack').length;
   return (
     <div className="overflow-hidden rounded-2xl border border-[#E3E8EF] bg-white" data-twin3d>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E3E8EF] px-4 py-2.5">
-        <h3 className="flex items-center gap-2 text-[13px] font-bold text-[#1A1F36]"><Box size={15} className="text-[#00338D]" aria-hidden />Digital twin · DC-01
-          <span className="text-[11px] font-normal text-[#6B7280]">built from the handover: {L.floors.length} floors, {L.rooms.length} rooms, {L.items.filter((i) => i.kind === 'rack').length} racks, {L.items.filter((i) => i.kind !== 'rack').length} other units</span></h3>
+        <h3 className="flex items-center gap-2 text-[13px] font-bold text-[#1A1F36]"><Box size={15} className="text-[#00338D]" aria-hidden />{title}
+          <span className="text-[11px] font-normal text-[#6B7280]">built from the handover: {L.floors.length} floors, {L.rooms.length} rooms, {unitWord === 'racks' ? `${nRacks} racks, ${L.items.length - nRacks} other units` : `${L.items.length} units`}</span></h3>
         <div className="flex flex-wrap items-center gap-1 text-[11.5px]">
           <Layers size={13} className="text-[#6B7280]" aria-hidden />
           {[...L.floors.map((f) => [f.name, fLabel(f)]), ['all', 'Whole building']].map(([k, t]) => (
             <button key={k} type="button" onClick={() => { setView(k); setFrame(k === hallFloor ? 'hall' : 'floor'); }} aria-pressed={view === k}
               className={`rounded-md px-2 py-1 font-semibold ${view === k ? 'bg-[#00338D] text-white' : 'text-[#374151] hover:bg-[#F0F2F5]'}`}>{t}</button>))}
-          {!all && view === hallFloor && (
+          {!all && hall && view === hallFloor && (
             <button type="button" onClick={() => setFrame((x) => (x === 'hall' ? 'floor' : 'hall'))} className="ml-1 rounded-md border border-[#D8DCE3] px-2 py-1 font-semibold text-[#00338D] hover:bg-[#F0F4FA]">
               {frame === 'hall' ? 'Show whole floor' : 'Zoom to hall'}</button>)}
         </div>
       </div>
       <div className="relative h-[520px]" style={{ background: COL.bg }}>
-        <Canvas shadows camera={{ fov: 40, position: [80, 70, 90], near: 0.5, far: 900 }} onPointerMissed={() => setHover(null)}>
+        <Canvas shadows camera={{ fov: 40, position: [80, 70, 90], near: 0.5, far: 1500 }} onPointerMissed={() => setHover(null)}>
           <color attach="background" args={[COL.bg]} />
           <ambientLight intensity={0.7} />
           <directionalLight position={[60, 90, 40]} intensity={1.3} castShadow />
@@ -166,10 +175,11 @@ export default function Twin3D({ layout: L, state, hall, onHall, unplaced = [] }
         </Canvas>
 
         <div className="pointer-events-none absolute left-3 top-3 rounded-lg bg-[#0B1530]/85 px-3 py-2 text-[11px] text-[#CBD5E1]">
-          <p className="mb-1 font-bold uppercase tracking-wide text-[#94A3B8]">Rack inlet</p>
-          {[[COL.ok, 'normal'], [COL.warn, 'warning'], [COL.alarm, 'alarm'], [COL.capNone, 'no sensor']].map(([c, t]) => <p key={t} className="flex items-center gap-1.5"><span className="h-2 w-3 rounded-sm" style={{ background: c }} />{t}</p>)}
-          <p className="mt-1.5 mb-1 font-bold uppercase tracking-wide text-[#94A3B8]">Units</p>
-          {[[COL.rackBrs, 'Baggage reconciliation rack'], [COL.crah, 'CRAH'], [COL.cdu, 'CDU'], [COL.power, 'power'], [COL.cooling, 'cooling plant'], [COL.free, 'free position']].map(([c, t]) => <p key={t} className="flex items-center gap-1.5"><span className="h-2 w-3 rounded-sm" style={{ background: c }} />{t}</p>)}
+          {legend.map((grp, gi) => (
+            <div key={grp.title} className={gi ? 'mt-1.5' : ''}>
+              <p className="mb-1 font-bold uppercase tracking-wide text-[#94A3B8]">{grp.title}</p>
+              {grp.items.map(([c, t, outline]) => <p key={t} className="flex items-center gap-1.5"><span className="h-2 w-3 rounded-sm" style={outline ? { border: `1.5px solid ${c}` } : { background: c }} />{t}</p>)}
+            </div>))}
         </div>
 
         {state.crahDown?.size > 0 && (
@@ -183,10 +193,12 @@ export default function Twin3D({ layout: L, state, hall, onHall, unplaced = [] }
             <p className="text-[#4B5563]">{hover.category} · {hover.room}</p>
             {hover.kind === 'rack' && <p>{hs?.temp !== undefined ? `Inlet ${hs.temp.toFixed(1)} °C` : 'No inlet sensor bound'}{hs?.brs ? ' · carries Baggage reconciliation servers' : ''}{hs?.impacted ? ' · cooled by DC01-CRAH-001' : ''}</p>}
             {hover.kind === 'crah' && state.crahDown?.has(hover.id) && <p className="font-semibold text-[#B3261E]">Stopped</p>}
+            {(hover.installed || hover.serial) && <p className="text-[#4B5563]">{hover.installed ? `Installed ${hover.installed}` : ''}{hover.serial ? ` · serial ${hover.serial}` : ' · no serial number'}</p>}
+            {state.flags?.has(hover.id) && <p className="font-semibold text-[#B26B00]">{state.flags.get(hover.id)}</p>}
           </div>)}
 
         <p className="pointer-events-none absolute bottom-3 right-3 max-w-[420px] text-right text-[10.5px] leading-snug text-[#94A3B8]">
-          Drag to orbit, scroll to zoom, click a hall to select it. Rooms are laid out from their floor and area; equipment from the room it is recorded in.
+          Drag to orbit, scroll to zoom{onHall ? ', click a hall to select it' : ''}. Rooms are laid out from their floor and area; equipment from the room it is recorded in.
           {unplaced.length ? ` Not drawn: ${unplaced.join(', ')} (floor never issued).` : ''}
         </p>
       </div>

@@ -43,7 +43,7 @@ export default function CcConnectors() {
           <h3 className="flex items-center gap-2 text-[14px] font-bold text-[#1A1F36]"><Radio size={16} className="text-[#00338D]" aria-hidden />Live telemetry · Server-Sent Events</h3>
           <p className="mt-1 text-[12.5px] text-[#4B5563]">Deterministic replay: 240 frames at 5-second intervals, 14 points, 8 scripted events. One-way, a plain route handler (<code>/api/eaiq/telemetry</code>), reconnects by itself from the last frame.</p>
           <p className="mt-2 text-[12.5px]"><b>Bound in DC-01:</b> DC01-CRAH-001 supply air and six rack inlets in Hall L01-01 (DC01-RK-001, 006, 011, 016, 021, 026). Point bindings are configuration, declared in <code>lib/eaiq/telemetry.js</code>.</p>
-          <p className="mt-1 text-[12.5px] text-[#4B5563]">{liveOn ? `Streaming: frame ${g.live.tick + 1} of 240${g.live.paused ? ', paused' : ''}.` : 'Not streaming. The feed starts at step 4 of the Command Centre demo.'}</p>
+          <p className="mt-1 text-[12.5px] text-[#4B5563]">{liveOn ? `Streaming: frame ${g.live.tick + 1} of 240${g.live.paused ? ', paused' : ''}.` : 'Not streaming. The feed starts at step 4.'}</p>
         </div>
       </section>
 

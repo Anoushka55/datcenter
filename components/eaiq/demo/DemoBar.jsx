@@ -44,7 +44,7 @@ function stepOf(g, j) {
       : { where: DOCS, place: 'Integrations · Documents', text: 'Click “Use COBie_DC01_handover.xlsx”, or drop the workbook on the box.', action: true };
     if (step === 3) return { where: CC_DC01, place: 'Command Centre · DC-01', text: 'The twin is lit: halls and racks placed, headroom computable, impact returns Baggage reconciliation.', next: 4 };
     return done
-      ? { where: CC_DC01, place: 'Command Centre · DC-01', text: 'Command Centre story complete. Run it again, or switch to the Enterprise Asset Intelligence demo.', end: true }
+      ? { where: CC_DC01, place: 'Command Centre · DC-01', text: 'Command Centre story complete. Run it again, or switch to Enterprise Asset Intelligence.', end: true }
       : { where: CC_DC01, place: 'Command Centre · DC-01', text: 'Live: DC01-CRAH-001 stops, rack inlets in Hall L01-01 follow, impact reaches Baggage reconciliation.' };
   }
   if (step === 1) return { where: '/eai/global-portfolio', place: 'EAI · Global Portfolio', text: 'Cold. No asset register: the portfolio, lifecycle and supply chain have nothing real to show.', next: 2 };
@@ -52,20 +52,21 @@ function stepOf(g, j) {
     ? { where: HUB, place: 'EAI · Integration Hub', text: 'Maximo is in. The reconciliation found the planted problems: walk through them.', done: true }
     : { where: HUB, place: 'EAI · Integration Hub', text: 'Click “Connect and sync” on the IBM Maximo card.', action: true };
   if (step === 3) return g.pierb
-    ? { where: HUB, place: 'EAI · Integration Hub', scroll: 'documents', text: 'Pier B now has geometry. The rest of the estate is still asset data only.', done: true }
+    ? { where: '/eai/real-estate-explorer', place: 'EAI · Real Estate Explorer', scroll: 'pier-twin', text: 'Pier B now has geometry: its digital twin is in the Real Estate Explorer, with units that carry handover data problems outlined. The rest of the estate is still asset data only.', done: true }
     : { where: HUB, place: 'EAI · Integration Hub', scroll: 'readiness', text: 'Readiness: asset data yes, geometry no. 3,754 records are a database, not a twin. Then click “Use COBie_T2_PierB_handover.xlsx” under Documents.', action: true };
   return done
-    ? { where: '/eai/asset-lifecycle', place: 'EAI · Asset Lifecycle', text: 'Enterprise Asset Intelligence story complete. Run it again, or switch to the Command Centre demo.', end: true }
+    ? { where: '/eai/asset-lifecycle', place: 'EAI · Asset Lifecycle', text: 'Enterprise Asset Intelligence story complete. Run it again, or switch to the Command Centre.', end: true }
     : { where: '/eai/asset-lifecycle', place: 'EAI · Asset Lifecycle', text: 'Live: escalator bearing vibration and temperature rise together, then a work order is proposed.' };
 }
 
 /** An automatic move this process will make on its own, with a countdown. */
-function momentOf(g, j) {
+function momentOf(g, j, onExplorer) {
   const { step, held } = g[j];
   let m = null;
   if (j === 'cc' && step === 2 && g.dc01) m = { key: 'cc2', label: '3 · The twin lights up', secs: 10, to: 3 };
   if (j === 'eai' && step === 2 && g.maximo) m = { key: 'eai2', label: '3 · Still not a twin', secs: 15, to: 3, scroll: 'reconciliation' };
-  if (j === 'eai' && step === 3 && g.pierb) m = { key: 'eai3', label: '4 · Go live: escalator', secs: 10, to: 4 };
+  if (j === 'eai' && step === 3 && g.pierb && !onExplorer) m = { key: 'eai3', label: 'Pier B digital twin', secs: 6, nav: '/eai/real-estate-explorer', scroll: null };
+  if (j === 'eai' && step === 3 && g.pierb && onExplorer) m = { key: 'eai3b', label: '4 · Go live: escalator', secs: 25, to: 4 };
   return m && !held.includes(m.key) ? m : null;
 }
 
@@ -117,7 +118,7 @@ export default function DemoBar({ surface }) {
   const live = g.live;
   const liveHere = live.owner === j && me.step === 4;
   const step = stepOf(g, j);
-  const moment = momentOf(g, j);
+  const moment = momentOf(g, j, pathname === '/eai/real-estate-explorer');
   const mine = liveHere ? g.events.filter((e) => e.surface === surface && e.level !== 'info' && live.tick - e.t <= 20 && live.tick >= e.t).slice(0, 2) : [];
 
   // where we are (path and query), kept current as the page changes its own query string
@@ -139,7 +140,7 @@ export default function DemoBar({ surface }) {
   };
   const reset = () => { demoStore.getState().reset(j); router.push(J.steps[0].home); };
   const switchOver = () => router.push(JOURNEYS[other].steps[Math.max(0, g[other].step - 1)].home);
-  const goNow = () => { setCount(null); go(moment.to); };
+  const goNow = () => { setCount(null); if (moment.nav) { router.push(moment.nav); scrollToId('pier-twin'); } else go(moment.to); };
 
   // the countdown for an automatic move
   const runRef = useRef(null);
@@ -171,7 +172,7 @@ export default function DemoBar({ surface }) {
         <div className="pointer-events-auto flex w-[860px] max-w-[94vw] items-center gap-3 rounded-2xl border border-[#00338D]/25 bg-white px-3 py-2 text-[12.5px] text-[#1A1F36] shadow-xl" data-demo-guide>
           <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#00338D] text-[12px] font-bold text-white">{me.step}</span>
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-bold uppercase tracking-wide text-[#6B7280]">{J.name} demo · step {me.step} of 4 · {J.steps[me.step - 1]?.title}{(step.done || step.end) && <CheckCircle2 size={12} className="ml-1 inline text-[#00857A]" />}</p>
+            <p className="text-[11px] font-bold uppercase tracking-wide text-[#6B7280]">{J.name} · step {me.step} of 4 · {J.steps[me.step - 1]?.title}{(step.done || step.end) && <CheckCircle2 size={12} className="ml-1 inline text-[#00857A]" />}</p>
             <p className={step.action ? 'font-semibold text-[#00338D]' : ''}>{step.text}</p>
           </div>
           {!onPlace && here && (
@@ -193,7 +194,7 @@ export default function DemoBar({ surface }) {
           ) : step.end ? (
             <div className="flex flex-shrink-0 items-center gap-1.5">
               <button type="button" onClick={reset} className={btn}><RotateCcw size={13} />Run it again</button>
-              <button type="button" onClick={switchOver} className="flex items-center gap-1 rounded-lg border border-[#00338D] px-2.5 py-1.5 text-[12px] font-semibold text-[#00338D] hover:bg-[#F0F4FA]">{JOURNEYS[other].short} demo<ArrowRight size={13} /></button>
+              <button type="button" onClick={switchOver} className="flex items-center gap-1 rounded-lg border border-[#00338D] px-2.5 py-1.5 text-[12px] font-semibold text-[#00338D] hover:bg-[#F0F4FA]">Switch to {JOURNEYS[other].short}<ArrowRight size={13} /></button>
             </div>
           ) : null}
         </div>)}
@@ -201,8 +202,8 @@ export default function DemoBar({ surface }) {
       <div className="pointer-events-auto relative flex items-center gap-2 rounded-2xl border border-white/15 bg-[#0B1F4D]/95 px-2.5 py-1.5 text-white shadow-2xl backdrop-blur">
         {board && g.score && <Scoreboard score={g.score} onClose={() => setBoard(false)} />}
         {open && (<>
-          <span className="text-[10.5px] font-bold uppercase tracking-wide text-white/60">{J.short} demo</span>
-          <div className="flex items-center gap-1" role="group" aria-label={`${J.name} demo: start any step`}>
+          <span className="text-[10.5px] font-bold uppercase tracking-wide text-white/60">{J.short} steps</span>
+          <div className="flex items-center gap-1" role="group" aria-label={`${J.name}: start any step`}>
             {J.steps.map((b) => (
               <button key={b.n} type="button" onClick={() => go(b.n)} title={`Start step ${b.n}: ${b.title}`} aria-current={me.step === b.n ? 'step' : undefined}
                 className={`flex h-7 min-w-7 items-center justify-center rounded-lg px-1.5 text-[11.5px] font-bold transition-colors ${me.step === b.n ? 'bg-white text-[#00338D]' : me.step > b.n ? 'bg-white/20 text-white' : 'text-white/60 hover:bg-white/10'}`}>
@@ -226,7 +227,7 @@ export default function DemoBar({ surface }) {
             </div>
           </>)}
           <span className="h-5 w-px bg-white/20" />
-          <button type="button" onClick={reset} className="flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-semibold text-white/85 hover:bg-white/10" title={`Reset the ${J.name} demo to cold (the other demo is untouched)`}><RotateCcw size={13} />Reset</button>
+          <button type="button" onClick={reset} className="flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-semibold text-white/85 hover:bg-white/10" title={`Reset ${J.name} to step 1 (the other surface is untouched)`}><RotateCcw size={13} />Reset</button>
         </>)}
         <button type="button" onClick={() => setOpen((v) => !v)} aria-label={open ? 'Collapse demo controls' : 'Expand demo controls'} className="rounded-lg p-1 text-white/70 hover:bg-white/10">{open ? <ChevronDown size={14} /> : <ChevronUp size={14} />}</button>
       </div>

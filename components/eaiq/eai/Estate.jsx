@@ -10,6 +10,34 @@ import { useDemoGraph, inr, fmt } from '@/lib/eaiq/use-demo-graph';
 import Readiness from '@/components/eaiq/sources/Readiness';
 import DocumentsView from '@/components/eaiq/sources/DocumentsView';
 import MaximoConnector, { CreateWorkOrder } from './MaximoConnector';
+import dynamic from 'next/dynamic';
+import { layoutBuilding } from '@/lib/eaiq/twin-layout';
+
+const Twin3D = dynamic(() => import('@/components/eaiq/cc/Twin3D'), { ssr: false, loading: () => <div className="h-[570px] animate-pulse rounded-2xl bg-[#0D1A33]" /> });
+const PIER_LEGEND = [
+  { title: 'Units', items: [['#F97316', 'baggage handling'], ['#A78BFA', 'escalator, lift, travelator'], ['#CBD5E1', 'boarding bridge'], ['#22D3EE', 'flight information display'], ['#3B82F6', 'HVAC and pumps'], ['#E0A100', 'power'], ['#38BDF8', 'comms room cooling'], ['#64748B', 'equipment rack']] },
+  { title: 'Handover data', items: [['#FBBF24', 'unit with a data problem', true]] },
+];
+
+/** Terminal 2 Pier B in 3D, from its handover: the only part of the airport estate with geometry. */
+function PierTwin({ pierb }) {
+  const layout = useMemo(() => layoutBuilding(pierb.rows), [pierb]);
+  const flags = useMemo(() => {
+    const m = new Map();
+    for (const p of pierb.res.problems) if (p.row) m.set(p.row, m.has(p.row) ? `${m.get(p.row)}; ${p.problem}` : p.problem);
+    return m;
+  }, [pierb]);
+  const drawn = new Set(layout.items.map((i) => i.id));
+  const flaggedDrawn = [...flags.keys()].filter((k) => drawn.has(k)).length;
+  const notDrawn = pierb.rows.Space.filter((sp) => !layout.floors.some((f) => f.name === String(sp.FloorName).trim())).map((sp) => String(sp.Name).trim());
+  return (
+    <div id="pier-twin" className="space-y-2">
+      <Twin3D layout={layout} title="Digital twin · Terminal 2 Pier B" legend={PIER_LEGEND} unitWord="units" startFloor="B-L02-Departures"
+        state={{ flags }} unplaced={notDrawn} />
+      <p className="text-[12px] text-[#4B5563]">{fmt(layout.items.length)} units from {pierb.name} in the room the handover records them in; {flaggedDrawn} of them are outlined because their handover record has a problem (hover for which). {flags.size - flaggedDrawn} more problem records name a room or type that does not exist, so they cannot be drawn. The handover's placement points put most units on another floor's elevation, so rooms are laid out by area, not by those points. Maximo holds no geometry for the rest of the estate.</p>
+    </div>
+  );
+}
 
 const card = 'rounded-2xl border border-[#E2E8F0] bg-white p-4';
 
@@ -72,7 +100,7 @@ export function EstatePortfolio() {
                 <td>Airport terminal</td><td className="tabular-nums">{fmt(t.assets)}</td><td className="tabular-nums">{inr(t.replace_inr)}</td><td className="tabular-nums">{fmt(t.open_wo)}</td><td className="tabular-nums">{fmt(t.past_life)}</td>
                 <td className="text-[11.5px] text-[#6B7280]">{t.id === 'EIA-T2' && g.pierb ? 'Pier B geometry' : 'asset data only'}</td>
                 <td><Link href={`/eai/real-estate-explorer?site=${t.id}`} className="text-[12px] font-semibold text-[#00338D]">Explore</Link></td></tr>))}
-            <tr className="bg-[#F8FAFC]"><td className="py-2 font-semibold"><Server size={13} className="mr-1.5 inline text-[#00338D]" />DC-01 Data Hall Building <span className="text-[11px] text-[#6B7280]">Example Campus</span></td>
+            <tr className="bg-[#F8FAFC]"><td className="py-2 font-semibold"><Server size={13} className="mr-1.5 inline text-[#00338D]" />DC-01 Data Hall Building</td>
               <td>Data centre</td><td className="tabular-nums">{tw ? fmt(g.dc01.res.graph.node_types.Asset + g.dc01.res.graph.node_types.Rack) : '—'}</td><td className="text-[11.5px] text-[#6B7280]">{tw ? 'handover carries no costs' : '—'}</td><td>—</td><td>—</td>
               <td className="text-[11.5px]">{tw ? <span className="font-semibold text-[#00857A]">{tw.halls.length} halls, {tw.racks.placed} racks</span> : <span className="text-[#B26B00]">not built</span>}</td>
               <td><Link href="/command-center?facility=DC-01" className="flex items-center gap-1 text-[12px] font-bold text-[#00338D]">Command Centre <ArrowRight size={12} /></Link></td></tr>
@@ -122,14 +150,14 @@ export function EstateExplorer() {
         <p className="text-[12.5px] text-[#4B5563]">Site, terminal, pier, level, room and storeroom, as Maximo nests them. An asset references its current location and can move. The data centre is one facility in the portfolio: open it to run it in the Command Centre.</p></div>
       <div className="grid gap-4 xl:grid-cols-[1.4fr_1fr]">
         <div className={card}>
-          <h2 className="mb-2 flex items-center gap-2 text-[14px] font-bold text-[#1A1F36]"><Plane size={15} className="text-[#00338D]" />Example International Airport</h2>
+          <h2 className="mb-2 flex items-center gap-2 text-[14px] font-bold text-[#1A1F36]"><Plane size={15} className="text-[#00338D]" />International Airport</h2>
           {root ? <LocNode n={root} kids={kids} depth={0} open={open} toggle={toggle} /> : <NotConnected what="the airport's locations are unknown" />}
           {v && <p className="mt-2 text-[11.5px] text-[#6B7280]">{fmt(v.totals.locations)} locations. Struck through: decommissioned, yet {g.maximo.reconciliation.findings.find((f) => f.id === 'M02').count} assets are still recorded in them.</p>}
         </div>
         <div className="space-y-4">
           <Link href="/command-center?facility=DC-01" className="block rounded-2xl border-2 border-[#00338D]/30 bg-white p-4 hover:shadow-md">
             <p className="flex items-center gap-2 text-[14px] font-bold text-[#1A1F36]"><Server size={16} className="text-[#00338D]" />DC-01 Data Hall Building <ArrowRight size={14} className="ml-auto text-[#00338D]" /></p>
-            <p className="text-[12px] text-[#4B5563]">Example Campus · data centre · one facility in this portfolio</p>
+            <p className="text-[12px] text-[#4B5563]">Data centre · one facility in this portfolio</p>
             <p className="mt-2 text-[12.5px]">{tw ? <>{tw.floors.length} floors, {tw.halls.length} halls, {tw.racks.placed} racks in the twin. <b className="text-[#00338D]">Open in the Command Centre</b> for live operations.</> : <>No twin yet: its handover has not been loaded. <b className="text-[#00338D]">Open in the Command Centre</b> to see what is missing.</>}</p>
           </Link>
           <div className={card}>
@@ -140,6 +168,10 @@ export function EstateExplorer() {
           </div>
         </div>
       </div>
+      {g.pierb ? <PierTwin pierb={g.pierb} /> : (
+        <div className="rounded-2xl border border-dashed border-[#C9CFD8] bg-white p-6 text-center text-[12.5px] text-[#6B7280]">
+          No digital twin for the airport yet: Maximo has assets and locations but no geometry. Load the Terminal 2 Pier B handover under <Link href="/eai/integration-hub#documents" className="font-semibold text-[#00338D]">Documents</Link> to build one for the pier.
+        </div>)}
     </div>
   );
 }
@@ -197,7 +229,7 @@ export function EstateLifecycle() {
           <div className="rounded-2xl border-2 border-[#E0A100]/40 bg-white p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="flex items-center gap-2 text-[14px] font-bold text-[#1A1F36]"><Activity size={15} className="text-[#00338D]" />Live condition · Escalator 1 (EIA01 / A100921), Terminal 1 Pier B</h2>
-              <span className="text-[11.5px] text-[#6B7280]">{g.live.started ? (g.live.paused ? 'paused' : 'over SSE') : 'press Start in the demo bar'}</span>
+              <span className="text-[11.5px] text-[#6B7280]">{g.live.started ? (g.live.paused ? 'paused' : 'over SSE') : 'starts at step 4'}</span>
             </div>
             <div className="mt-2 grid gap-4 md:grid-cols-2">
               <Line values={(hist['ESC-01-VIB'] ?? []).map((x) => x.v)} warn={pts['ESC-01-VIB']?.warn ?? 4.5} alarm={pts['ESC-01-VIB']?.alarm ?? 7.1} unit="mm/s" label="Vibration" />

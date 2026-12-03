@@ -281,7 +281,7 @@ function Header({ twin }) {
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>
         <p className="text-[11px] font-bold uppercase tracking-wide text-[#6B7280]">Command Centre · facility lens · data centre only</p>
-        <h1 className="text-[20px] font-bold text-[#1A1F36]">{twin ? `${twin.facility.name} · ${twin.facility.site}` : 'DC-01 · Example Campus'}</h1>
+        <h1 className="text-[20px] font-bold text-[#1A1F36]">{twin ? twin.facility.name : 'DC-01'}</h1>
         <p className="text-[12.5px] text-[#4B5563]">{twin ? String(twin.facility.description ?? '').replace(/\b(synthetic|dummy|sample)\b[^.]*\.\s*/gi, '') : 'A facility in the portfolio with no twin yet.'} Horizon: now to next week.</p>
       </div>
       <div className="flex items-center gap-2 text-[12px]">
