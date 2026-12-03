@@ -102,7 +102,7 @@ export default function DocumentsView({ kind }) {
       await demoStore.getState().loadDoc(kind, file, (s) => { reached = [...reached, s]; setStage(s); });
       for (const [s] of STAGES) { setStage(s); await wait(450); setDone((d) => [...d, s]); }
       setStage(null);
-      if (kind === 'dc01') demoStore.getState().advance(4);
+      demoStore.getState().advance(kind === 'dc01' ? 'cc' : 'eai', kind === 'dc01' ? 2 : 3);
     } catch (e) { setErr(e.message); setStage(null); }
   };
 

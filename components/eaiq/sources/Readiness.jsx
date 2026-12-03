@@ -14,7 +14,7 @@ const STATE = {
 /** scope 'dc01': the data centre (Command Centre); 'estate': the airport estate (EAI). */
 export function readiness(g, scope) {
   const dc = g.dc01?.res; const pb = g.pierb?.res; const mx = g.maximo;
-  const liveOn = g.beat >= 6 && g.live.started;
+  const liveOn = g.live.started && g.live.owner === (scope === 'dc01' ? 'cc' : 'eai');
   if (scope === 'dc01') {
     const n = dc?.graph.node_types ?? {};
     return [

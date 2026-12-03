@@ -193,7 +193,7 @@ export function EstateLifecycle() {
           <Kpi label="Replacement value" value={inr(v.totals.replace_inr)} sub="Maximo REPLACECOST" />
           <Kpi label="Install dates in the future" value={fmt(g.maximo.reconciliation.findings.find((f) => f.id === 'M06').count)} sub="Lifecycle dates wrong before they start" tone="text-[#B3261E]" />
         </div>
-        {g.beat >= 6 && (
+        {g.live.owner === 'eai' && (
           <div className="rounded-2xl border-2 border-[#E0A100]/40 bg-white p-4">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="flex items-center gap-2 text-[14px] font-bold text-[#1A1F36]"><Activity size={15} className="text-[#00338D]" />Live condition · Escalator 1 (EIA01 / A100921), Terminal 1 Pier B</h2>

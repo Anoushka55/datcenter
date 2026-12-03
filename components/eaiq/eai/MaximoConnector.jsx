@@ -69,7 +69,7 @@ export default function MaximoConnector() {
     es.addEventListener('reconciliation', (m) => setRecon(JSON.parse(m.data)));
     es.addEventListener('done', () => {
       es.close();
-      fetch('/api/eaiq/maximo').then((r) => r.json()).then((full) => { demoStore.getState().setMaximo(full); demoStore.getState().advance(2); setSyncing(false); });
+      fetch('/api/eaiq/maximo').then((r) => r.json()).then((full) => { demoStore.getState().setMaximo(full); demoStore.getState().advance('eai', 2); setSyncing(false); });
     });
     es.addEventListener('error', () => { es.close(); setSyncing(false); });
   };

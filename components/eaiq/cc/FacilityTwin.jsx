@@ -85,7 +85,7 @@ export default function FacilityTwin() {
   const [, bump] = useState(0);
 
   useEffect(() => { fetch('/api/eaiq/telemetry/points').then((r) => r.json()).then((d) => { setPoints(d.points); setFirst(d.first); }); }, []);
-  useEffect(() => { if (tw && g.beat === 4) demoStore.getState().advance(5); }, [tw, g.beat]);
+  useEffect(() => { if (tw && g.cc.step === 2) demoStore.getState().advance('cc', 3); }, [tw, g.cc.step]);
   useEffect(() => {
     if (!g.frame) { hist.current = {}; return; }
     for (const r of g.frame.readings) {
@@ -105,7 +105,7 @@ export default function FacilityTwin() {
   if (!tw) {
     return (
       <div className="space-y-4 px-5 py-5">
-        <Header beat={g.beat} />
+        <Header />
         <Coverage items={[
           { id: 'no-handover', tone: 'gap', title: 'No handover loaded for DC-01', detail: 'No spaces, no halls, no power or cooling chain. The Command Centre has no geometry to place anything on.' },
           { id: 'cmdb-pending', tone: 'gap', title: `${g.cmdb.pending.length} servers in the CMDB name racks the graph cannot place`, detail: `${g.cmdb.pending.map((p) => p.rack).join(', ')}: the racks are not in the graph yet.`, href: '/integrations?view=connectors' },
@@ -132,7 +132,7 @@ export default function FacilityTwin() {
 
   return (
     <div className="space-y-4 px-5 py-5 pb-28">
-      <Header beat={g.beat} twin={tw} />
+      <Header twin={tw} />
       <Coverage items={cov} />
 
       <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-5">
@@ -233,7 +233,7 @@ export default function FacilityTwin() {
         </div>
 
         <div className="rounded-2xl border border-[#E3E8EF] bg-white p-4">
-          <h3 className="flex items-center gap-2 text-[13px] font-bold text-[#1A1F36]"><Activity size={15} className="text-[#00338D]" aria-hidden />Live · Hall L01-01 <span className="text-[11px] font-normal text-[#6B7280]">{g.beat >= 6 && g.live.started ? (g.live.paused ? 'paused' : 'over SSE') : 'starts at beat 6; last reading at binding shown'}</span></h3>
+          <h3 className="flex items-center gap-2 text-[13px] font-bold text-[#1A1F36]"><Activity size={15} className="text-[#00338D]" aria-hidden />Live · Hall L01-01 <span className="text-[11px] font-normal text-[#6B7280]">{g.live.owner === 'cc' && g.live.started ? (g.live.paused ? 'paused' : 'over SSE') : 'starts at step 4; last reading at binding shown'}</span></h3>
           <div className="mt-2 divide-y divide-[#F0F2F5]">
             {CC_POINTS.map(([p, b]) => {
               const P = pt(p); const vals = (hist.current[p] ?? []).map((x) => x.v);
@@ -257,7 +257,7 @@ export default function FacilityTwin() {
   );
 }
 
-function Header({ beat, twin }) {
+function Header({ twin }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-3">
       <div>

@@ -1,13 +1,15 @@
 'use client';
-// The demo's controls, on every screen of both surfaces: the synthetic-data marker, a guide
-// that says what to do at each beat and where, auto-advance once a beat's action is done
-// (with Go now / Stay here), the six beats (click to start any beat), reset to cold, the live
-// feed (pause, resume, speed), the question scoreboard, and live alerts for this surface.
+// The demo's controls. Each surface runs its own process: the Command Centre's (DC-01 handover,
+// the twin, a CRAH failure) and Enterprise Asset Intelligence's (Maximo, readiness and the
+// Pier B handover, an escalator bearing). On every screen: the synthetic-data marker, a guide
+// that says what to do and where, auto-advance once a step's action is done (Go now / Stay
+// here), the four steps (click to start any), reset for this process only, the live feed
+// (pause, resume, speed) and the question scoreboard.
 import { useEffect, useRef, useState } from 'react';
 import { usePathname, useRouter } from 'next/navigation';
 import { FlaskConical, RotateCcw, Pause, Play, ChevronUp, ChevronDown, Radio, AlertTriangle, CircleAlert, Wrench, Info, Loader2, X, ArrowRight, MapPin, CheckCircle2 } from 'lucide-react';
-import { demoStore, BEATS, SPEEDS } from '@/lib/eaiq/demo-store';
-import { bindLive, skipTo } from '@/lib/eaiq/live-client';
+import { demoStore, JOURNEYS, SPEEDS, CC_DC01 } from '@/lib/eaiq/demo-store';
+import { bindLive } from '@/lib/eaiq/live-client';
 import { useDemoGraph } from '@/lib/eaiq/use-demo-graph';
 
 let booted = false;
@@ -29,32 +31,42 @@ const LEVEL = {
   info: ['bg-white border-[#D8DCE3] text-[#374151]', Info],
 };
 const clock = (sec) => `${String(Math.floor(sec / 60)).padStart(2, '0')}:${String(sec % 60).padStart(2, '0')}`;
-const CC_DC01 = '/command-center?facility=DC-01';
+const DOCS = '/integrations?view=documents';
+const HUB = '/eai/integration-hub';
 
-/** What the presenter does at each step, and where. `match` decides whether we are on the right screen. */
-function stepOf(g) {
-  const b = g.beat;
-  if (b === 1) return { where: '/eai/global-portfolio', place: 'EAI · Global Portfolio', text: 'Cold. Both surfaces are honestly thin: no asset register, no twin, impact returns null.', next: 2 };
-  if (b === 2) return g.maximo
-    ? { where: '/eai/integration-hub', place: 'EAI · Integration Hub', text: 'Maximo is in. The reconciliation found the planted problems: walk through them.', done: true }
-    : { where: '/eai/integration-hub', place: 'EAI · Integration Hub', text: 'Click “Connect and sync” on the IBM Maximo card.', action: true };
-  if (b === 3) return { where: '/eai/integration-hub', place: 'EAI · Integration Hub', scroll: 'readiness', text: 'Readiness: asset data yes, geometry no. 3,754 records are a database, not a twin.', next: 4 };
-  if (b === 4) return g.dc01
-    ? { where: '/integrations?view=documents', place: 'Integrations · Documents', text: 'Mapping report: nodes and links created, what did not map and why, which screens now have data.', done: true }
-    : { where: '/integrations?view=documents', place: 'Integrations · Documents', text: 'Click “Use COBie_DC01_handover.xlsx”, or drop the workbook on the box.', action: true };
-  if (b === 5) return { where: CC_DC01, place: 'Command Centre · DC-01', text: 'The twin is lit: halls and racks placed, headroom computable, impact returns Baggage reconciliation.', next: 6 };
-  if (g.autoPhase === 'escalator') return { where: '/eai/asset-lifecycle', place: 'EAI · Asset Lifecycle', text: 'Live: escalator bearing vibration and temperature rise together, then a work order is proposed.' };
-  if (g.autoPhase === 'crah') return { where: CC_DC01, place: 'Command Centre · DC-01', text: 'Live: DC01-CRAH-001 stops, rack inlets in Hall L01-01 follow, impact reaches Baggage reconciliation.' };
-  return { where: CC_DC01, place: 'Command Centre · DC-01', text: 'Story complete. Reset to run it again, or click any beat to start from there.', end: true };
+/** What the presenter does at this step of this process, and where. */
+function stepOf(g, j) {
+  const { step, done } = g[j];
+  if (j === 'cc') {
+    if (step === 1) return { where: CC_DC01, place: 'Command Centre · DC-01', text: 'Cold. DC-01 is in the portfolio but has no twin: no spaces, no halls, no power or cooling chain, and impact returns nothing.', next: 2 };
+    if (step === 2) return g.dc01
+      ? { where: DOCS, place: 'Integrations · Documents', text: 'Mapping report: nodes and links created, what did not map and why, which screens now have data.', done: true }
+      : { where: DOCS, place: 'Integrations · Documents', text: 'Click “Use COBie_DC01_handover.xlsx”, or drop the workbook on the box.', action: true };
+    if (step === 3) return { where: CC_DC01, place: 'Command Centre · DC-01', text: 'The twin is lit: halls and racks placed, headroom computable, impact returns Baggage reconciliation.', next: 4 };
+    return done
+      ? { where: CC_DC01, place: 'Command Centre · DC-01', text: 'Command Centre story complete. Run it again, or switch to the Enterprise Asset Intelligence demo.', end: true }
+      : { where: CC_DC01, place: 'Command Centre · DC-01', text: 'Live: DC01-CRAH-001 stops, rack inlets in Hall L01-01 follow, impact reaches Baggage reconciliation.' };
+  }
+  if (step === 1) return { where: '/eai/global-portfolio', place: 'EAI · Global Portfolio', text: 'Cold. No asset register: the portfolio, lifecycle and supply chain have nothing real to show.', next: 2 };
+  if (step === 2) return g.maximo
+    ? { where: HUB, place: 'EAI · Integration Hub', text: 'Maximo is in. The reconciliation found the planted problems: walk through them.', done: true }
+    : { where: HUB, place: 'EAI · Integration Hub', text: 'Click “Connect and sync” on the IBM Maximo card.', action: true };
+  if (step === 3) return g.pierb
+    ? { where: HUB, place: 'EAI · Integration Hub', scroll: 'documents', text: 'Pier B now has geometry. The rest of the estate is still asset data only.', done: true }
+    : { where: HUB, place: 'EAI · Integration Hub', scroll: 'readiness', text: 'Readiness: asset data yes, geometry no. 3,754 records are a database, not a twin. Then click “Use COBie_T2_PierB_handover.xlsx” under Documents.', action: true };
+  return done
+    ? { where: '/eai/asset-lifecycle', place: 'EAI · Asset Lifecycle', text: 'Enterprise Asset Intelligence story complete. Run it again, or switch to the Command Centre demo.', end: true }
+    : { where: '/eai/asset-lifecycle', place: 'EAI · Asset Lifecycle', text: 'Live: escalator bearing vibration and temperature rise together, then a work order is proposed.' };
 }
 
-/** An automatic move the demo will make on its own, with a countdown. */
-function momentOf(g) {
+/** An automatic move this process will make on its own, with a countdown. */
+function momentOf(g, j) {
+  const { step, held } = g[j];
   let m = null;
-  if (g.beat === 2 && g.maximo) m = { key: 'b2', label: '3 · Still not a twin', secs: 15, to: 3 };
-  else if (g.beat === 4 && g.dc01) m = { key: 'b4', label: '5 · The twin lights up', secs: 10, to: 5 };
-  else if (g.beat === 6 && g.autoPhase === 'escalator' && g.live.tick >= 152) m = { key: 'esc', label: 'CRAH failure in the Command Centre', secs: 15, crah: true };
-  return m && !g.held.includes(m.key) ? m : null;
+  if (j === 'cc' && step === 2 && g.dc01) m = { key: 'cc2', label: '3 · The twin lights up', secs: 10, to: 3 };
+  if (j === 'eai' && step === 2 && g.maximo) m = { key: 'eai2', label: '3 · Still not a twin', secs: 15, to: 3, scroll: 'reconciliation' };
+  if (j === 'eai' && step === 3 && g.pierb) m = { key: 'eai3', label: '4 · Go live: escalator', secs: 10, to: 4 };
+  return m && !held.includes(m.key) ? m : null;
 }
 
 function Scoreboard({ score, onClose }) {
@@ -86,8 +98,13 @@ const scrollToId = (id, tries = 12) => {
   else if (tries) setTimeout(() => scrollToId(id, tries - 1), 250);
 };
 
+const btn = 'flex flex-shrink-0 items-center gap-1 rounded-lg bg-[#00338D] px-3 py-1.5 text-[12px] font-semibold text-white disabled:opacity-60';
+
 export default function DemoBar({ surface }) {
   useBoot();
+  const j = surface === 'cc' ? 'cc' : 'eai';
+  const other = j === 'cc' ? 'eai' : 'cc';
+  const J = JOURNEYS[j];
   const router = useRouter();
   const pathname = usePathname();
   const g = useDemoGraph();
@@ -96,11 +113,12 @@ export default function DemoBar({ surface }) {
   const [board, setBoard] = useState(false);
   const [here, setHere] = useState('');
   const [count, setCount] = useState(null);
+  const me = g[j];
   const live = g.live;
-  const step = stepOf(g);
-  const moment = momentOf(g);
-  const mine = g.events.filter((e) => e.surface === surface && e.level !== 'info' && live.tick - e.t <= 20 && live.tick >= e.t).slice(0, 2);
-  const elsewhere = g.events.filter((e) => e.surface !== surface && (e.level === 'critical' || e.level === 'action')).length;
+  const liveHere = live.owner === j && me.step === 4;
+  const step = stepOf(g, j);
+  const moment = momentOf(g, j);
+  const mine = liveHere ? g.events.filter((e) => e.surface === surface && e.level !== 'info' && live.tick - e.t <= 20 && live.tick >= e.t).slice(0, 2) : [];
 
   // where we are (path and query), kept current as the page changes its own query string
   useEffect(() => {
@@ -114,22 +132,20 @@ export default function DemoBar({ surface }) {
   const go = async (n) => {
     setBusy(n);
     try {
-      await demoStore.getState().goTo(n);
-      if (n === 6) skipTo(110);
-      router.push(BEATS[n - 1].home);
-      if (n === 3) scrollToId('readiness');
+      await demoStore.getState().goTo(j, n);
+      router.push(J.steps[n - 1].home);
+      if (j === 'eai' && n === 3) scrollToId('readiness');
     } finally { setBusy(null); }
   };
-  const toCrah = () => { demoStore.getState().setPhase('crah'); router.push(CC_DC01); skipTo(166); };
-  const reset = () => { demoStore.getState().reset(); router.push(BEATS[0].home); };
-  const goNow = () => { setCount(null); if (moment.crah) toCrah(); else go(moment.to); };
+  const reset = () => { demoStore.getState().reset(j); router.push(J.steps[0].home); };
+  const switchOver = () => router.push(JOURNEYS[other].steps[Math.max(0, g[other].step - 1)].home);
+  const goNow = () => { setCount(null); go(moment.to); };
 
-  // the countdown for an automatic move; the live feed pauses while it runs
+  // the countdown for an automatic move
   const runRef = useRef(null);
   useEffect(() => {
     if (!moment) { setCount(null); return undefined; }
-    if (moment.crah && !live.paused) demoStore.getState().setLive({ paused: true });
-    if (moment.key === 'b2') scrollToId('reconciliation');
+    if (moment.scroll) scrollToId(moment.scroll);
     setCount(moment.secs);
     runRef.current = moment;
     const t = setInterval(() => setCount((c) => (c === null ? null : c - 1)), 1000);
@@ -137,13 +153,11 @@ export default function DemoBar({ surface }) {
   }, [moment?.key]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { if (count === 0 && runRef.current) { runRef.current = null; goNow(); } }, [count]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // beat 6 ends after the CRAH situation is raised
-  useEffect(() => { if (g.beat === 6 && g.autoPhase === 'crah' && live.tick >= 194) demoStore.getState().setPhase('done'); }, [g.beat, g.autoPhase, live.tick]);
-  // landing on beat 3 scrolls to the readiness position
-  useEffect(() => { if (g.beat === 3 && pathname === '/eai/integration-hub') scrollToId('readiness'); }, [g.beat, pathname]);
+  // the live step ends once this process's part of the replay has played
+  useEffect(() => { if (liveHere && !me.done && (live.tick >= J.live.end || live.ended)) demoStore.getState().finish(j); }, [liveHere, me.done, live.tick, live.ended]); // eslint-disable-line react-hooks/exhaustive-deps
 
   return (
-    <div className="pointer-events-none fixed bottom-3 left-1/2 z-[90] flex -translate-x-1/2 flex-col items-center gap-2" data-demo-bar>
+    <div className="pointer-events-none fixed bottom-3 left-1/2 z-[90] flex -translate-x-1/2 flex-col items-center gap-2" data-demo-bar data-journey={j}>
       {mine.map((e) => {
         const [cls, Icon] = LEVEL[e.level] ?? LEVEL.info;
         return (
@@ -155,9 +169,9 @@ export default function DemoBar({ surface }) {
 
       {open && (
         <div className="pointer-events-auto flex w-[860px] max-w-[94vw] items-center gap-3 rounded-2xl border border-[#00338D]/25 bg-white px-3 py-2 text-[12.5px] text-[#1A1F36] shadow-xl" data-demo-guide>
-          <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#00338D] text-[12px] font-bold text-white">{g.beat}</span>
+          <span className="flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-[#00338D] text-[12px] font-bold text-white">{me.step}</span>
           <div className="min-w-0 flex-1">
-            <p className="text-[11px] font-bold uppercase tracking-wide text-[#6B7280]">Step {g.beat} of 6 · {BEATS[g.beat - 1]?.title}{step.done && <CheckCircle2 size={12} className="ml-1 inline text-[#00857A]" />}</p>
+            <p className="text-[11px] font-bold uppercase tracking-wide text-[#6B7280]">{J.name} demo · step {me.step} of 4 · {J.steps[me.step - 1]?.title}{(step.done || step.end) && <CheckCircle2 size={12} className="ml-1 inline text-[#00857A]" />}</p>
             <p className={step.action ? 'font-semibold text-[#00338D]' : ''}>{step.text}</p>
           </div>
           {!onPlace && here && (
@@ -168,18 +182,19 @@ export default function DemoBar({ surface }) {
             <div className="flex flex-shrink-0 items-center gap-1.5">
               <span className="text-[12px] text-[#4B5563]">Next: <b>{moment.label}</b> in <b className="tabular-nums">{count}s</b></span>
               <button type="button" onClick={goNow} className="rounded-lg bg-[#00338D] px-2.5 py-1.5 text-[12px] font-semibold text-white">Go now</button>
-              <button type="button" onClick={() => { runRef.current = null; demoStore.getState().hold(moment.key); setCount(null); }} className="rounded-lg border border-[#D8DCE3] px-2.5 py-1.5 text-[12px] font-semibold text-[#374151]">Stay here</button>
+              <button type="button" onClick={() => { runRef.current = null; demoStore.getState().hold(j, moment.key); setCount(null); }} className="rounded-lg border border-[#D8DCE3] px-2.5 py-1.5 text-[12px] font-semibold text-[#374151]">Stay here</button>
             </div>
           ) : step.next ? (
-            <button type="button" onClick={() => go(step.next)} disabled={busy} className="flex flex-shrink-0 items-center gap-1 rounded-lg bg-[#00338D] px-3 py-1.5 text-[12px] font-semibold text-white disabled:opacity-60">
-              {busy ? <Loader2 size={13} className="animate-spin" /> : null}Next: {BEATS[step.next - 1].title}<ArrowRight size={13} />
+            <button type="button" onClick={() => go(step.next)} disabled={!!busy} className={btn}>
+              {busy ? <Loader2 size={13} className="animate-spin" /> : null}Next: {J.steps[step.next - 1].title}<ArrowRight size={13} />
             </button>
-          ) : g.held.length && step.done ? (
-            <button type="button" onClick={() => go(g.beat + 1)} className="flex flex-shrink-0 items-center gap-1 rounded-lg bg-[#00338D] px-3 py-1.5 text-[12px] font-semibold text-white">Next: {BEATS[g.beat]?.title}<ArrowRight size={13} /></button>
-          ) : g.beat === 6 && g.autoPhase === 'escalator' && g.held.includes('esc') ? (
-            <button type="button" onClick={toCrah} className="flex flex-shrink-0 items-center gap-1 rounded-lg bg-[#00338D] px-3 py-1.5 text-[12px] font-semibold text-white">Next: CRAH failure<ArrowRight size={13} /></button>
+          ) : step.done ? (
+            <button type="button" onClick={() => go(me.step + 1)} disabled={!!busy} className={btn}>Next: {J.steps[me.step]?.title}<ArrowRight size={13} /></button>
           ) : step.end ? (
-            <button type="button" onClick={reset} className="flex flex-shrink-0 items-center gap-1 rounded-lg bg-[#00338D] px-3 py-1.5 text-[12px] font-semibold text-white"><RotateCcw size={13} />Run it again</button>
+            <div className="flex flex-shrink-0 items-center gap-1.5">
+              <button type="button" onClick={reset} className={btn}><RotateCcw size={13} />Run it again</button>
+              <button type="button" onClick={switchOver} className="flex items-center gap-1 rounded-lg border border-[#00338D] px-2.5 py-1.5 text-[12px] font-semibold text-[#00338D] hover:bg-[#F0F4FA]">{JOURNEYS[other].short} demo<ArrowRight size={13} /></button>
+            </div>
           ) : null}
         </div>)}
 
@@ -189,10 +204,11 @@ export default function DemoBar({ surface }) {
           <FlaskConical size={12} aria-hidden />Synthetic data
         </span>
         {open && (<>
-          <div className="flex items-center gap-1" role="group" aria-label="Demo beats: start any beat">
-            {BEATS.map((b) => (
-              <button key={b.n} type="button" onClick={() => go(b.n)} title={`Start beat ${b.n}: ${b.title}`} aria-current={g.beat === b.n ? 'step' : undefined}
-                className={`flex h-7 min-w-7 items-center justify-center rounded-lg px-1.5 text-[11.5px] font-bold transition-colors ${g.beat === b.n ? 'bg-white text-[#00338D]' : g.beat > b.n ? 'bg-white/20 text-white' : 'text-white/60 hover:bg-white/10'}`}>
+          <span className="text-[10.5px] font-bold uppercase tracking-wide text-white/60">{J.short} demo</span>
+          <div className="flex items-center gap-1" role="group" aria-label={`${J.name} demo: start any step`}>
+            {J.steps.map((b) => (
+              <button key={b.n} type="button" onClick={() => go(b.n)} title={`Start step ${b.n}: ${b.title}`} aria-current={me.step === b.n ? 'step' : undefined}
+                className={`flex h-7 min-w-7 items-center justify-center rounded-lg px-1.5 text-[11.5px] font-bold transition-colors ${me.step === b.n ? 'bg-white text-[#00338D]' : me.step > b.n ? 'bg-white/20 text-white' : 'text-white/60 hover:bg-white/10'}`}>
                 {busy === b.n ? <Loader2 size={12} className="animate-spin" /> : b.n}
               </button>))}
           </div>
@@ -201,7 +217,7 @@ export default function DemoBar({ surface }) {
             <span className="block text-[10px] uppercase tracking-wide text-white/60">Questions answerable</span>
             <span className="block whitespace-nowrap text-[13px] font-bold tabular-nums">{g.score ? `${g.score.answerable} of ${g.score.total}` : '…'}<span className="ml-1.5 text-[11px] font-semibold text-white/70">· inputs {g.score?.inputs_pct ?? '…'}%</span></span>
           </button>
-          {g.beat >= 6 && (<>
+          {liveHere && (<>
             <span className="h-5 w-px bg-white/20" />
             <div className="flex items-center gap-1.5">
               <Radio size={13} className={live.started && !live.paused && !live.ended ? 'animate-pulse text-[#5CE1A4]' : 'text-white/50'} aria-hidden />
@@ -210,11 +226,10 @@ export default function DemoBar({ surface }) {
               <select value={live.speed} onChange={(e) => demoStore.getState().setLive({ speed: Number(e.target.value) })} aria-label="Replay speed" className="rounded-md bg-white/10 px-1 py-0.5 text-[11px] text-white">
                 {SPEEDS.map((x) => <option key={x} value={x} className="text-black">{x}×</option>)}
               </select>
-              {elsewhere > 0 && <span className="rounded-md bg-[#B3261E] px-1.5 py-0.5 text-[10.5px] font-bold" title="Critical alerts on the other surface">{elsewhere} on {surface === 'cc' ? 'EAI' : 'Command Centre'}</span>}
             </div>
           </>)}
           <span className="h-5 w-px bg-white/20" />
-          <button type="button" onClick={reset} className="flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-semibold text-white/85 hover:bg-white/10" title="Reset to cold"><RotateCcw size={13} />Reset</button>
+          <button type="button" onClick={reset} className="flex items-center gap-1 rounded-lg px-2 py-1 text-[11.5px] font-semibold text-white/85 hover:bg-white/10" title={`Reset the ${J.name} demo to cold (the other demo is untouched)`}><RotateCcw size={13} />Reset</button>
         </>)}
         <button type="button" onClick={() => setOpen((v) => !v)} aria-label={open ? 'Collapse demo controls' : 'Expand demo controls'} className="rounded-lg p-1 text-white/70 hover:bg-white/10">{open ? <ChevronDown size={14} /> : <ChevronUp size={14} />}</button>
       </div>
