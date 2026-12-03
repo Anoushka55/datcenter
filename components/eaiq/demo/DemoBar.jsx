@@ -70,13 +70,13 @@ function momentOf(g, j, onExplorer) {
   return m && !held.includes(m.key) ? m : null;
 }
 
-function Scoreboard({ score, onClose }) {
+function Scoreboard({ score, where, onClose }) {
   return (
     <div className="absolute bottom-[calc(100%+10px)] left-1/2 w-[640px] max-w-[92vw] -translate-x-1/2 rounded-2xl border border-[#D8DCE3] bg-white p-4 text-[#1A1F36] shadow-2xl">
       <div className="flex items-start justify-between gap-3">
         <div>
-          <p className="text-[15px] font-bold">Acceptance questions the graph can answer: {score.answerable} of {score.total}</p>
-          <p className="mt-0.5 text-[12px] text-[#4B5563]">A question counts when every node type and link its query reads is present in the graph. {score.inputs_pct}% of all the inputs the 36 questions read are in place. Presence is necessary, not proof: the question still has to be run.</p>
+          <p className="text-[15px] font-bold">{where}: acceptance questions answerable from its own sources: {score.answerable} of {score.total}</p>
+          <p className="mt-0.5 text-[12px] text-[#4B5563]">A question counts when every node type and link its query reads is present. Across all {score.total} questions, {score.inputs_pct}% of the node types and links they read are in place from this surface's sources alone. Presence is necessary, not proof: the question still has to be run.</p>
         </div>
         <button type="button" onClick={onClose} aria-label="Close" className="rounded-lg p-1 text-[#6B7280] hover:bg-[#F0F2F5]"><X size={15} /></button>
       </div>
@@ -115,6 +115,7 @@ export default function DemoBar({ surface }) {
   const [here, setHere] = useState('');
   const [count, setCount] = useState(null);
   const me = g[j];
+  const sc = g.scores?.[j];
   const live = g.live;
   const liveHere = live.owner === j && me.step === 4;
   const step = stepOf(g, j);
@@ -200,7 +201,7 @@ export default function DemoBar({ surface }) {
         </div>)}
 
       <div className="pointer-events-auto relative flex items-center gap-2 rounded-2xl border border-white/15 bg-[#0B1F4D]/95 px-2.5 py-1.5 text-white shadow-2xl backdrop-blur">
-        {board && g.score && <Scoreboard score={g.score} onClose={() => setBoard(false)} />}
+        {board && sc && <Scoreboard score={sc} where={J.name} onClose={() => setBoard(false)} />}
         {open && (<>
           <span className="text-[10.5px] font-bold uppercase tracking-wide text-white/60">{J.short} steps</span>
           <div className="flex items-center gap-1" role="group" aria-label={`${J.name}: start any step`}>
@@ -213,7 +214,7 @@ export default function DemoBar({ surface }) {
           <span className="h-5 w-px bg-white/20" />
           <button type="button" onClick={() => setBoard((v) => !v)} className="rounded-lg px-2 py-1 text-left hover:bg-white/10" title="Acceptance questions the graph can answer now">
             <span className="block text-[10px] uppercase tracking-wide text-white/60">Questions answerable</span>
-            <span className="block whitespace-nowrap text-[13px] font-bold tabular-nums">{g.score ? `${g.score.answerable} of ${g.score.total}` : '…'}<span className="ml-1.5 text-[11px] font-semibold text-white/70">· inputs {g.score?.inputs_pct ?? '…'}%</span></span>
+            <span className="block whitespace-nowrap text-[13px] font-bold tabular-nums">{sc ? `${sc.answerable} of ${sc.total}` : '…'}<span className="ml-1.5 text-[11px] font-semibold text-white/70">· {sc?.inputs_pct ?? '…'}% of the data they need</span></span>
           </button>
           {liveHere && (<>
             <span className="h-5 w-px bg-white/20" />
