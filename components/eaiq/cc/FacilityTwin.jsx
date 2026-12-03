@@ -10,6 +10,10 @@ import { useDemoGraph, fmt } from '@/lib/eaiq/use-demo-graph';
 import { demoStore } from '@/lib/eaiq/demo-store';
 import { impactOf, INLET_LIMIT_C } from '@/lib/eaiq/dc-twin';
 import { BINDINGS } from '@/lib/eaiq/telemetry';
+import { layoutTwin } from '@/lib/eaiq/twin-layout';
+import dynamic from 'next/dynamic';
+
+const Twin3D = dynamic(() => import('./Twin3D'), { ssr: false, loading: () => <div className="h-[570px] animate-pulse rounded-2xl bg-[#0D1A33]" /> });
 
 const TONE = { gap: 'border-[#E0A100]/40 bg-[#FFF8EB] text-[#7A4B00]', stale: 'border-[#E0A100]/40 bg-[#FFF8EB] text-[#7A4B00]', fresh: 'border-[#00857A]/30 bg-[#E9F7F6] text-[#00574F]' };
 const CC_POINTS = Object.entries(BINDINGS).filter(([, b]) => b.surface === 'cc');
@@ -101,6 +105,7 @@ export default function FacilityTwin() {
   const crahEvent = g.events.find((e) => e.surface === 'cc' && e.level === 'critical' && e.targets?.includes('DC01-CRAH-001'));
   const impact = useMemo(() => (g.G ? impactOf(g.G, `AST-${impactSel}`) : null), [g.G, impactSel]);
   const crahImpact = useMemo(() => (g.G ? impactOf(g.G, 'AST-DC01-CRAH-001') : null), [g.G]);
+  const layout = useMemo(() => (tw && g.dc01 ? layoutTwin(g.dc01.rows, tw) : null), [tw, g.dc01]);
 
   if (!tw) {
     return (
@@ -130,6 +135,18 @@ export default function FacilityTwin() {
   const unplacedSpaces = new Set(tw.floors.flatMap((f) => f.spaces.filter((s) => !s.placed).map((s) => s.name)));
   const cov = tw.coverage.map((c) => (c.id === 'no-rack-sensing' || c.id === 'chain-age' ? { ...c, href: '/integrations?view=connectors' } : c));
 
+  // what the 3D twin colours: inlet state per rack, BRS racks, the stopped CRAH and the racks it cools
+  const impacted = new Set(crahImpact.racks);
+  const twinState = { racks: {}, crahDown: new Set(crahEvent ? ['DC01-CRAH-001'] : []) };
+  for (const h of tw.halls) for (const r of h.racks) {
+    const p = CC_POINTS.find(([, b]) => b.rack === r)?.[0]; const v = p ? reading(p) : undefined; const P = p ? pt(p) : null;
+    const level = v === undefined || !P ? null : v >= P.alarm ? 'alarm' : v >= P.warn ? 'warn' : 'ok';
+    const brs = !!(g.G && (g.G.inn.get(`RACK-${r}`) ?? []).some((e) => e[1] === 'INSTALLED_IN'));
+    twinState.racks[r] = { temp: v, level, brs, impacted: impacted.has(r) };
+  }
+  twinState.impactedCount = impacted.size;
+  twinState.brsAtRisk = [...impacted].filter((r) => twinState.racks[r]?.brs).length;
+
   return (
     <div className="space-y-4 px-5 py-5 pb-28">
       <Header twin={tw} />
@@ -142,6 +159,8 @@ export default function FacilityTwin() {
         <Tile icon={ThermometerSun} label="Cooling performance" value={maxInlet === null ? '—' : `${maxInlet.toFixed(1)} °C`} sub={maxInlet === null ? 'No reading yet' : `Highest bound rack inlet in Hall L01-01, limit ${INLET_LIMIT_C} °C (A1). ${g.frame ? 'Live' : 'Last reading at binding'}.`} tone={maxInlet >= INLET_LIMIT_C ? 'text-[#B3261E]' : 'text-[#00857A]'} />
         <Tile icon={Network} label="Impact assessment" value={crahImpact.services.length ? crahImpact.services.map((s) => s.name).join(', ') : 'null'} sub={`If DC01-CRAH-001 fails: ${crahImpact.racks.length} racks at risk, ${crahImpact.servers.length} servers, ${crahImpact.services.length} service`} tone="text-[#00338D]" />
       </div>
+
+      {layout && <Twin3D layout={layout} state={twinState} hall={hall.name} onHall={setHallSel} unplaced={tw.halls_unplaced.map((h) => h.name)} />}
 
       <div className="grid gap-4 xl:grid-cols-[300px_1fr]">
         <div className="rounded-2xl border border-[#E3E8EF] bg-white p-4">
